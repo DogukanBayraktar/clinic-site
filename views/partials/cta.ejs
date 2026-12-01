@@ -1,0 +1,14 @@
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta reveal">
+      <div class="cta__copy">
+        <h2><%= typeof heading !== 'undefined' ? heading : 'Muayene için randevu oluşturun.' %></h2>
+        <p>Beklentilerinizi birlikte değerlendirelim; size uygun seçenekleri ve süreci açıkça konuşalım.</p>
+      </div>
+      <div class="cta__actions">
+        <a href="/iletisim#randevu" class="btn btn-primary">Randevu Al</a>
+        <a href="tel:<%= site.phone.replace(/\s/g,'') %>" class="btn btn-ghost">Hemen Ara</a>
+      </div>
+    </div>
+  </div>
+</section>

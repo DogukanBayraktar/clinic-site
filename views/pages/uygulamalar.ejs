@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { heading: 'Uygulamalar', lead: 'Yedi ana alanda uygulamalar. İlgilendiğiniz başlığı seçin, süreç hakkında bilgi alın.' }) %>
+<nav class="subnav" aria-label="Uygulama kategorileri"><div class="container">
+  <% categories.forEach(c => { %><a class="chip" href="#<%= c.slug %>"><%= c.name %></a><% }) %>
+</div></nav>
+<section class="section"><div class="container apps">
+  <% categories.forEach(c => { %>
+  <article class="app" id="<%= c.slug %>">
+    <a class="app__media" href="/uygulamalar/<%= c.slug %>" tabindex="-1" aria-hidden="true"><div class="ph"><img src="/images/clinic.jpg" alt="<%= c.name %>"></div></a>
+    <div>
+      <h2><%= c.name %></h2>
+      <p><%= c.text %></p>
+      <a href="/uygulamalar/<%= c.slug %>" class="btn btn-ghost">Detayları İncele</a>
+    </div>
+  </article>
+  <% }) %>
+</div></section>
+<%- include('../partials/cta', { heading: 'Hangisi size uygun, birlikte belirleyelim.' }) %>
+<%- include('../partials/footer') %>

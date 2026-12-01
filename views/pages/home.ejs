@@ -1,0 +1,194 @@
+<%- include('../partials/header') %>
+
+<section class="hero hero--dark">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1>Doğal, dengeli ve size özel.</h1>
+      <p class="lead">Her uygulama muayene ile başlar. Beklentilerinizi, seçeneklerinizi ve olası riskleri açıkça konuşarak birlikte karar veririz.</p>
+      <div class="btns">
+        <a href="/iletisim#randevu" class="btn btn-primary">Randevu Al</a>
+        <a href="#uygulamalar" class="btn btn-ghost">Uygulamaları Keşfet</a>
+      </div>
+    </div>
+    <div class="hero__media" data-parallax>
+      <div class="arch"><div class="ph"><img src="/images/doctor.jpg" alt="<%= site.doctor %>"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint after-hero">
+  <div class="container split">
+    <div class="reveal"><div class="ph"><img src="/images/doctor.jpg" alt="<%= site.doctor %>"></div></div>
+    <div class="reveal">
+      <h2><%= site.doctor %></h2>
+      <p class="lead">Estetik ve Plastik Cerrahi Uzmanı</p>
+      <ul class="facts">
+        <li>Eğitim bilgisi buraya eklenecek</li>
+        <li>Deneyim ve üyelikler buraya eklenecek</li>
+        <li>Kısa biyografi buraya eklenecek</li>
+      </ul>
+      <a href="/hakkimda" class="btn btn-ghost">Detayları Gör</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="uygulamalar">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <h2>Uygulamalar</h2>
+        <p>İlgilendiğiniz alanı seçin, yöntemler ve süreç hakkında bilgi alın.</p>
+      </div>
+      <a href="/uygulamalar" class="btn btn-ghost">Tümünü Gör</a>
+    </div>
+    <div class="showcase reveal">
+      <ul class="showcase__list">
+        <% categories.forEach((c, i) => { %>
+        <li><a href="/uygulamalar/<%= c.slug %>" class="<%= i === 0 ? 'is-active' : '' %>">
+          <div class="showcase__thumb ph"><img src="/images/clinic.jpg" alt="<%= c.name %>"></div>
+          <span><%= c.name %></span><small><%= c.text %></small>
+        </a></li>
+        <% }) %>
+      </ul>
+      <div class="showcase__stage" aria-hidden="true">
+        <% categories.forEach((c, i) => { %>
+        <a class="showcase__panel <%= i === 0 ? 'is-active' : '' %>" href="/uygulamalar/<%= c.slug %>" tabindex="-1">
+          <div class="ph"><img src="/images/clinic.jpg" alt="<%= c.name %>"></div>
+          <div class="showcase__cap"><strong><%= c.name %></strong><span>Detayları İncele</span></div>
+        </a>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="surec">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Tedavi yolculuğu</h2>
+      <p>İlk görüşmeden kontrole kadar her adımı birlikte planlarız.</p>
+    </div>
+    <ol class="journey stagger">
+      <% journey.forEach((s, i) => { %>
+      <li>
+        <span class="journey__badge" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+        <span class="journey__tag"><%= s.tag %></span>
+        <h3><%= s.title %></h3>
+        <p><%= s.text %></p>
+      </li>
+      <% }) %>
+    </ol>
+    <p class="journey__note">Her adım muayenede birlikte belirlenir; süre kişiden kişiye değişir.</p>
+  </div>
+</section>
+
+<section class="section" id="sonuclar">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Öncesi / Sonrası</h2>
+      <p>Uygulamalara ait örnekleri slider ile inceleyebilirsiniz.</p>
+    </div>
+    <div class="slider" data-slider>
+      <div class="compare-slider">
+        <% gallery.forEach(g => { %>
+        <figure class="compare compare-slider__item reveal">
+          <div class="ph"><img src="/images/clinic.jpg" alt="<%= g.category %>"></div>
+          <figcaption><%= g.category %></figcaption>
+        </figure>
+        <% }) %>
+      </div>
+      <div class="slider__nav">
+        <button type="button" class="slider__btn" data-slider-prev aria-label="Önceki örnek">←</button>
+        <button type="button" class="slider__btn" data-slider-next aria-label="Sonraki örnek">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container why-split">
+    <div class="section-head reveal"><h2>Neden bizi tercih etmelisiniz?</h2><p>Süreç boyunca ne yapıldığını ve neden yapıldığını bilmeniz gerekir.</p></div>
+    <div class="rows stagger">
+      <div><h3>Uzmanlık ve deneyim</h3><p>Alanında eğitimli ve deneyimli bir uzman tarafından değerlendirme.</p></div>
+      <div><h3>Kişiye özel değerlendirme</h3><p>Her kişinin yapısı farklıdır, plan da ona göre yapılır.</p></div>
+      <div><h3>Modern teknolojiler</h3><p>Güncel ekipman ve yöntemlerle çalışma.</p></div>
+      <div><h3>Hasta odaklı yaklaşım</h3><p>Sorularınıza zaman ayrılır, acele edilmez.</p></div>
+      <div><h3>Şeffaf bilgilendirme</h3><p>Süreç, seçenekler ve riskler açıkça anlatılır.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="blog-vitrin">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <h2>Blog</h2>
+        <p>Muayene öncesi merak ettikleriniz için kısa bilgilendirmeler.</p>
+      </div>
+      <a href="/blog" class="btn btn-ghost">Tüm Yazılar</a>
+    </div>
+    <div class="grid grid--cats">
+      <% posts.slice(0, 3).forEach((p, i) => { %>
+      <a class="post-card <%= i === 0 ? 'post-card--featured' : '' %>" href="/blog/<%= p.slug %>">
+        <div class="ph post-card__media"><img src="/images/blog.jpg" alt="<%= p.title %>"></div>
+        <div class="post-card__body">
+          <div class="post-card__meta">
+            <span class="tag"><%= p.category %></span>
+            <time datetime="<%= p.date %>"><%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
+          </div>
+          <h3><%= p.title %></h3>
+          <p><%= p.excerpt %></p>
+          <span class="post-card__link">Yazıyı Oku <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="video-band" id="video">
+  <div class="container">
+    <div class="section-head section-head--light reveal">
+      <span class="section-head__eyebrow">Videolar</span>
+      <h2>Süreci videolardan izleyin</h2>
+      <p>Kısa bilgilendirme videolarını buradan, dilediğiniz sırayla izleyebilirsiniz.</p>
+    </div>
+    <div class="slider video-slider-wrap" data-slider>
+      <div class="video-slider">
+        <% videos.forEach(v => { %>
+        <figure class="video-slide reveal">
+          <div class="video-stage">
+            <% if (v.videoUrl) { %>
+            <video controls preload="metadata" src="<%= v.videoUrl %>" aria-label="<%= v.title %>"></video>
+            <% } else { %>
+            <div class="video-placeholder">
+              <span class="video-placeholder__play" aria-hidden="true">▶</span>
+              <strong>Video eklendiğinde burada oynatılacak</strong>
+              <small>Panelden video yüklendiğinde bu alan otomatik güncellenir.</small>
+            </div>
+            <% } %>
+          </div>
+        </figure>
+        <% }) %>
+      </div>
+      <div class="slider__nav">
+        <button type="button" class="slider__btn" data-slider-prev aria-label="Önceki video">←</button>
+        <button type="button" class="slider__btn" data-slider-next aria-label="Sonraki video">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sss">
+  <div class="container why-split">
+    <div class="section-head reveal"><h2>Sık sorulan sorular</h2><p>Aklınıza takılanların bir kısmını burada yanıtladık.</p></div>
+    <div class="faq reveal">
+      <% faqs.forEach(f => { %>
+      <details><summary><%= f.q %></summary><p><%= f.a %></p></details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

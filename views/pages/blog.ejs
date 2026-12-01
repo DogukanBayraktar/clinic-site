@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { heading: 'Blog', lead: 'Bilgilendirici yazılar ve güncel içerikler.' }) %>
+<nav class="subnav blog-filter" aria-label="Blog kategori filtresi"><div class="container">
+  <button type="button" class="chip is-on" data-filter="all">Tümü</button>
+  <% [...new Set(posts.map(p => p.category))].forEach(cat => { %>
+  <button type="button" class="chip" data-filter="<%= cat %>"><%= cat %></button>
+  <% }) %>
+</div></nav>
+<section class="section"><div class="container">
+  <div class="section-head reveal">
+    <h2>Son yazılar</h2>
+    <p>Süreç, bakım ve muayene ile ilgili genel bilgilendirmeler.</p>
+  </div>
+  <div class="grid grid--cats">
+    <% posts.forEach((p, i) => { %>
+    <a class="post-card <%= i === 0 ? 'post-card--featured' : '' %>" data-cat="<%= p.category %>" href="/blog/<%= p.slug %>">
+      <div class="ph post-card__media"><img src="/images/blog.jpg" alt="<%= p.title %>"></div>
+      <div class="post-card__body">
+        <div class="post-card__meta">
+          <span class="tag"><%= p.category %></span>
+          <time datetime="<%= p.date %>"><%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
+        </div>
+        <h3><%= p.title %></h3>
+        <p><%= p.excerpt %></p>
+        <span class="post-card__link">Yazıyı Oku <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <% }) %>
+  </div>
+</div></section>
+<%- include('../partials/footer') %>

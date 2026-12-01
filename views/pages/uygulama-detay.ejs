@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { heading: c.name, lead: c.text }) %>
+<section class="section"><div class="container detail">
+  <div class="detail__main">
+    <div class="ph"><img src="/images/clinic.jpg" alt="<%= c.name %>"></div>
+    <div class="prose">
+      <h2><%= c.name %> hakkında</h2>
+      <p><%= c.text %></p>
+      <p><%= c.name %> uygulamalarında her hastanın anatomik yapısı, beklentisi ve yaşam tarzı farklıdır. Bu nedenle işlem öncesi detaylı bir muayene ile size en uygun yöntem, iyileşme süresi ve olası riskler şeffaf biçimde değerlendirilir.</p>
+      <p>Amaç; doğal, dengeli ve yüz/vücut oranlarıyla uyumlu bir sonuç elde etmektir. Kesin planlama muayene sırasında birlikte yapılır.</p>
+    </div>
+    <h2 style="margin-top:3rem">Süreç nasıl ilerler?</h2>
+    <ol class="steps">
+      <li><div><h3>Muayene</h3><p>Beklentileriniz dinlenir, size uygun seçenekler konuşulur.</p></div></li>
+      <li><div><h3>Planlama</h3><p>Yöntem, süre ve olası riskler açıkça anlatılır.</p></div></li>
+      <li><div><h3>Uygulama</h3><p>Plan doğrultusunda uygulama yapılır.</p></div></li>
+      <li><div><h3>Kontrol</h3><p>İyileşme süreci kontrollerle takip edilir.</p></div></li>
+    </ol>
+  </div>
+  <aside class="detail__side">
+    <span class="detail__eyebrow">Randevu & Bilgi</span>
+    <h3><%= c.name %> için muayene</h3>
+    <p>Sorularınızı yanıtlamak ve size uygun seçenekleri konuşmak için randevu oluşturun.</p>
+    <a href="/iletisim#randevu" class="btn btn-primary">Randevu Al</a>
+    <div class="detail__actions">
+      <a href="tel:<%= site.phone.replace(/\s/g,'') %>" class="btn btn-ghost">Ara</a>
+      <a href="https://wa.me/<%= site.whatsapp %>" class="btn btn-ghost" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="detail__hours">Çalışma saatleri: <%= site.hours %></div>
+  </aside>
+</div></section>
+<section class="section"><div class="container">
+  <div class="section-head">
+    <h2>Öncesi / Sonrası</h2>
+    <p>Bu uygulamaya ait örnekleri aşağıda görebilirsiniz.</p>
+  </div>
+  <div class="grid grid--cats">
+    <% cases.forEach(g => { %>
+    <figure class="compare">
+      <div class="ph"><img src="/images/clinic.jpg" alt="<%= g.category %>"></div>
+      <figcaption><%= g.category %></figcaption>
+    </figure>
+    <% }) %>
+  </div>
+</div></section>
+<section class="section section--tint"><div class="container">
+  <div class="section-head"><h2>Sık sorulan sorular</h2></div>
+  <div class="faq">
+    <details><summary>Süreç nasıl başlar?</summary><p>Muayene ile başlar. Beklentileriniz ve seçenekleriniz birlikte değerlendirilir.</p></details>
+    <details><summary>Her kişiye uygun mu?</summary><p>Uygunluk kişiden kişiye değişir ve muayenede belirlenir.</p></details>
+    <details><summary>İyileşme süreci nasıldır?</summary><p>Süre ve bakım önerileri kişiye göre farklılık gösterir; doktorunuz bilgilendirir.</p></details>
+  </div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="section-head"><h2>Diğer uygulamalar</h2></div>
+  <div class="related">
+    <% categories.filter(x => x.slug !== c.slug).slice(0, 3).forEach(x => { %>
+    <a class="rel" href="/uygulamalar/<%= x.slug %>"><h3><%= x.name %></h3><span>Detayları İncele</span></a>
+    <% }) %>
+  </div>
+</div></section>
+<%- include('../partials/footer') %>

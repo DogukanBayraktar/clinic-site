@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { heading: p.title, lead: p.excerpt }) %>
+<article class="section">
+  <div class="container container--narrow">
+    <div class="post-meta-bar">
+      <a href="/blog" class="post-back">← Tüm yazılar</a>
+      <div class="post-meta-bar__info">
+        <span class="tag"><%= p.category %></span>
+        <time datetime="<%= p.date %>"><%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
+        <span>· <%= p.minutes %> dk okuma</span>
+      </div>
+    </div>
+
+    <div class="ph post-hero">
+      <img src="/images/blog.jpg" alt="<%= p.title %>">
+    </div>
+
+    <div class="prose post-content">
+      <% p.body.forEach(par => { %>
+        <p><%= par %></p>
+      <% }) %>
+    </div>
+
+    <aside class="post-disclaimer">
+      <strong>Bilgilendirme:</strong> Bu yazı genel bilgilendirme amaçlıdır; kişisel muayene ve hekim değerlendirmesinin yerini tutmaz.
+    </aside>
+
+    <% const others = posts.filter(x => x.slug !== p.slug).slice(0, 2); %>
+    <% if (others.length) { %>
+    <div class="post-related">
+      <h2>Diğer yazılar</h2>
+      <div class="related">
+        <% others.forEach(x => { %>
+        <a class="rel" href="/blog/<%= x.slug %>">
+          <h3><%= x.title %></h3>
+          <span><%= x.minutes %> dk okuma →</span>
+        </a>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</article>
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

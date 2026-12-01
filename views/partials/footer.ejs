@@ -1,0 +1,32 @@
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <h3><%= site.doctor %></h3>
+        <p>Estetik ve Plastik Cerrahi Uzmanı.<br>Telefon: <a href="tel:<%= site.phone.replace(/\s/g,'') %>"><%= site.phone %></a></p>
+      </div>
+      <div>
+        <h3>Hızlı bağlantılar</h3>
+        <ul><li><a href="/hakkimda">Hakkımda</a></li><li><a href="/blog">Blog</a></li><li><a href="/#video">Videolar</a></li><li><a href="/iletisim">İletişim</a></li></ul>
+      </div>
+      <div>
+        <h3>Uygulamalar</h3>
+        <ul><% categories.slice(0,5).forEach(c => { %><li><a href="/uygulamalar/<%= c.slug %>"><%= c.name %></a></li><% }) %></ul>
+      </div>
+      <div>
+        <h3>Bilgilendirme</h3>
+        <ul><li><a href="/kvkk">KVKK ve gizlilik</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__bar"><span>© <%= new Date().getFullYear() %> <%= site.doctor %></span><span>Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; muayenenin yerini tutmaz.</span></div>
+  </div>
+</footer>
+<div class="mobile-bar" role="region" aria-label="Hızlı iletişim">
+  <a href="tel:<%= site.phone.replace(/\s/g,'') %>" class="mobile-bar__item">Ara</a>
+  <a href="https://wa.me/<%= site.whatsapp %>" rel="noopener" class="mobile-bar__item">WhatsApp</a>
+  <a href="/iletisim#randevu" class="mobile-bar__item mobile-bar__item--cta">Randevu Al</a>
+</div>
+<script src="/js/main.js?v=<%= locals.v || 1 %>" defer></script>
+</body>
+</html>

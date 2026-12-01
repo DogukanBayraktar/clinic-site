@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<%- include('../partials/pagehead', { heading: 'İletişim ve Randevu', lead: 'Formu doldurun, size en kısa sürede dönüş yapalım.' }) %>
+<section class="section"><div class="container split split--form">
+  <div class="prose">
+    <h2>İletişim bilgileri</h2>
+    <ul class="facts">
+      <li>Telefon: <a href="tel:<%= site.phone.replace(/\s/g,'') %>"><%= site.phone %></a></li>
+      <li>WhatsApp: <a href="https://wa.me/<%= site.whatsapp %>" rel="noopener">Mesaj gönder</a></li>
+      <li>E-posta: <a href="mailto:<%= site.email %>"><%= site.email %></a></li>
+      <li>Adres: <%= site.address %></li>
+      <li>Çalışma saatleri: <%= site.hours %></li>
+    </ul>
+    <div class="map">
+      <iframe title="Klinik konumu" src="https://maps.google.com/maps?q=<%= mapQuery %>&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <p class="map__note">Örnek konum gösteriliyor; gerçek adres tanımlandığında harita otomatik güncellenir.</p>
+  </div>
+  <div id="randevu">
+    <% if (ok) { %><div class="alert alert--ok" role="status">Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.</div><% } %>
+    <% if (errors.form) { %><div class="alert alert--err" role="alert"><%= errors.form %></div><% } %>
+    <form method="post" action="/iletisim#randevu" class="form" novalidate>
+      <label>Ad Soyad<input name="name" value="<%= values.name || '' %>" required autocomplete="name"><% if (errors.name) { %><em><%= errors.name %></em><% } %></label>
+      <label>Telefon<input name="phone" type="tel" value="<%= values.phone || '' %>" required autocomplete="tel"><% if (errors.phone) { %><em><%= errors.phone %></em><% } %></label>
+      <label>E-posta (isteğe bağlı)<input name="email" type="email" value="<%= values.email || '' %>" autocomplete="email"><% if (errors.email) { %><em><%= errors.email %></em><% } %></label>
+      <label>İlgilendiğiniz uygulama
+        <select name="topic"><option value="">Seçiniz</option>
+          <% categories.forEach(c => { %><option <%= values.topic === c.name ? 'selected' : '' %>><%= c.name %></option><% }) %>
+        </select></label>
+      <label>Mesaj<textarea name="message" rows="4"><%= values.message || '' %></textarea>
+        <small>Lütfen sağlık bilgilerinizi bu forma yazmayın; bunları muayenede paylaşabilirsiniz.</small></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="kvkk" value="1"> <span><a href="/kvkk" target="_blank">KVKK aydınlatma metnini</a> okudum ve onaylıyorum.</span></label>
+      <% if (errors.kvkk) { %><em><%= errors.kvkk %></em><% } %>
+      <button class="btn btn-primary" type="submit">Randevu Talebi Gönder</button>
+    </form>
+  </div>
+</div></section>
+<%- include('../partials/footer') %>

@@ -1,15 +1,119 @@
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { heading: 'Hakkımda', lead: 'Estetik ve Plastik Cerrahi Uzmanı ' + site.doctor }) %>
-<section class="section"><div class="container split">
-  <div><div class="ph"><img src="/images/doctor.jpg" alt="<%= site.doctor %>"></div></div>
-  <div class="prose">
-    <h2>Kısa biyografi</h2>
-    <p>Biyografi metni buraya eklenecek. Mesleki yaklaşımınızı, hasta ile iletişim tarzınızı ve çalışma prensiplerinizi anlatan 2-3 paragraf yeterlidir.</p>
-    <h3>Eğitim</h3>
-    <ul class="facts"><li>Tıp fakültesi bilgisi</li><li>Uzmanlık eğitimi bilgisi</li></ul>
-    <h3>Deneyim ve üyelikler</h3>
-    <ul class="facts"><li>Çalışılan kurumlar</li><li>Mesleki dernek üyelikleri</li></ul>
+<%- include('../partials/pagehead', { heading: 'Hakkımda', lead: site.specialty + ' — ' + cv.fullTitle }) %>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="ph"><img src="/images/doctor.jpg" alt="<%= cv.fullTitle %>"></div>
+    </div>
+    <div class="prose">
+      <h2><%= cv.fullTitle %></h2>
+      <% cv.bio.forEach(p => { %>
+      <p><%= p %></p>
+      <% }) %>
+      <ul class="facts">
+        <li><strong>Aktif Kurum:</strong> <%= cv.currentInstitution %></li>
+        <li><strong>Doğum Tarihi / Yeri:</strong> <%= cv.birth %></li>
+        <li><strong>Yabancı Dil:</strong> <%= cv.languages %></li>
+      </ul>
+    </div>
   </div>
-</div></section>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="cv-grid">
+      <div class="cv-card">
+        <h2>Eğitim ve Fellowship</h2>
+        <ul class="cv-timeline">
+          <% cv.education.forEach(e => { %>
+          <li>
+            <span class="tag"><%= e.period %></span>
+            <strong><%= e.title %></strong>
+            <small><%= e.detail %></small>
+          </li>
+          <% }) %>
+        </ul>
+        <div class="cv-thesis">
+          <span class="cv-thesis__label">Tıpta Uzmanlık Tezi</span>
+          <p><%= cv.thesis.title %></p>
+          <small><%= cv.thesis.meta %></small>
+        </div>
+      </div>
+
+      <div class="cv-card">
+        <h2>Çalıştığı Kurumlar</h2>
+        <ul class="cv-timeline">
+          <% cv.career.forEach(c => { %>
+          <li>
+            <span class="tag"><%= c.period %></span>
+            <strong><%= c.place %></strong>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Ödüller, Paneller ve Eğitimler</h2>
+      <p>Akademik ödüller, kongre konuşmaları ve mesleki sertifika programları.</p>
+    </div>
+    <div class="rows">
+      <div>
+        <h3>Ödüller</h3>
+        <ul class="facts cv-facts">
+          <% cv.awards.forEach(a => { %><li><%= a %></li><% }) %>
+        </ul>
+      </div>
+      <div>
+        <h3>Paneller ve Dersler</h3>
+        <ul class="facts cv-facts">
+          <% cv.panels.forEach(p => { %><li><%= p %></li><% }) %>
+        </ul>
+      </div>
+      <div>
+        <h3>Katıldığı Kurslar ve Eğitimler</h3>
+        <ul class="facts cv-facts">
+          <% cv.courses.forEach(c => { %><li><%= c %></li><% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="yayinlar">
+  <div class="container">
+    <div class="section-head">
+      <h2>Araştırma ve Yayınlar</h2>
+      <p>Ulusal ve uluslararası hakemli dergilerde yayımlanan makaleler, kitap bölümleri ve kongre bildirileri.</p>
+    </div>
+    <% const pubGroups = [
+      { title: 'I. SCI Dizininde Yayımlanan Makaleler', items: cv.publications.sci, open: true },
+      { title: 'II. Diğer Uluslararası Dergilerde Yayımlanan Makaleler', items: cv.publications.international },
+      { title: 'III. Ulusal Dizindeki Dergilerde Yayımlanan Makaleler', items: cv.publications.national },
+      { title: 'IV. Uluslararası Kitap Bölümleri', items: cv.publications.chapters },
+      { title: 'V. Katıldığı Sempozyum ve Kongreler', items: cv.publications.congresses },
+      { title: 'A. Sözlü Bildiriler', items: cv.publications.oral },
+      { title: 'B. Posterler', items: cv.publications.posters }
+    ]; %>
+    <div class="faq faq--wide">
+      <% pubGroups.forEach(g => { %>
+      <details <%= g.open ? 'open' : '' %>>
+        <summary><%= g.title %> (<%= g.items.length %>)</summary>
+        <ol class="cv-list">
+          <% g.items.forEach(item => { %>
+          <li><%= item %></li>
+          <% }) %>
+        </ol>
+      </details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
 <%- include('../partials/cta') %>
 <%- include('../partials/footer') %>

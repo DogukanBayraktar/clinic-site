@@ -5,9 +5,15 @@
     <div class="ph"><img src="/images/clinic.jpg" alt="<%= c.name %>"></div>
     <div class="prose">
       <h2><%= c.name %> hakkında</h2>
-      <p><%= c.text %></p>
-      <p><%= c.name %> uygulamalarında her hastanın anatomik yapısı, beklentisi ve yaşam tarzı farklıdır. Bu nedenle işlem öncesi detaylı bir muayene ile size en uygun yöntem, iyileşme süresi ve olası riskler şeffaf biçimde değerlendirilir.</p>
-      <p>Amaç; doğal, dengeli ve yüz/vücut oranlarıyla uyumlu bir sonuç elde etmektir. Kesin planlama muayene sırasında birlikte yapılır.</p>
+      <% (c.overview || [c.text]).forEach(par => { %>
+      <p><%= par %></p>
+      <% }) %>
+      <% if (c.procedures && c.procedures.length) { %>
+      <h3>Kapsanan başlıca işlemler</h3>
+      <ul class="facts">
+        <% c.procedures.forEach(proc => { %><li><%= proc %></li><% }) %>
+      </ul>
+      <% } %>
     </div>
     <h2 style="margin-top:3rem">Süreç nasıl ilerler?</h2>
     <ol class="steps">
@@ -18,9 +24,9 @@
     </ol>
   </div>
   <aside class="detail__side">
-    <span class="detail__eyebrow">Randevu & Bilgi</span>
+    <span class="detail__eyebrow"><%= site.hospital %> · <%= site.district %></span>
     <h3><%= c.name %> için muayene</h3>
-    <p>Sorularınızı yanıtlamak ve size uygun seçenekleri konuşmak için randevu oluşturun.</p>
+    <p><%= cv.fullTitle %> ile görüşmek ve size uygun seçenekleri değerlendirmek için randevu oluşturabilirsiniz.</p>
     <a href="/iletisim#randevu" class="btn btn-primary">Randevu Al</a>
     <div class="detail__actions">
       <a href="tel:<%= site.phone.replace(/\s/g,'') %>" class="btn btn-ghost">Ara</a>
@@ -46,9 +52,9 @@
 <section class="section section--tint"><div class="container">
   <div class="section-head"><h2>Sık sorulan sorular</h2></div>
   <div class="faq">
-    <details><summary>Süreç nasıl başlar?</summary><p>Muayene ile başlar. Beklentileriniz ve seçenekleriniz birlikte değerlendirilir.</p></details>
-    <details><summary>Her kişiye uygun mu?</summary><p>Uygunluk kişiden kişiye değişir ve muayenede belirlenir.</p></details>
-    <details><summary>İyileşme süreci nasıldır?</summary><p>Süre ve bakım önerileri kişiye göre farklılık gösterir; doktorunuz bilgilendirir.</p></details>
+    <% (c.faqs || []).forEach(f => { %>
+    <details><summary><%= f.q %></summary><p><%= f.a %></p></details>
+    <% }) %>
   </div>
 </div></section>
 <section class="section"><div class="container">

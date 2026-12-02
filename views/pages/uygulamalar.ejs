@@ -1,5 +1,5 @@
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { heading: 'Uygulamalar', lead: 'Yedi ana alanda uygulamalar. İlgilendiğiniz başlığı seçin, süreç hakkında bilgi alın.' }) %>
+<%- include('../partials/pagehead', { heading: 'Uygulamalar ve Tedaviler', lead: site.city + ' ' + site.hospital + ' bünyesinde altı ana alanda estetik, rekonstrüktif ve medikal uygulamalar.' }) %>
 <nav class="subnav" aria-label="Uygulama kategorileri"><div class="container">
   <% categories.forEach(c => { %><a class="chip" href="#<%= c.slug %>"><%= c.name %></a><% }) %>
 </div></nav>
@@ -10,6 +10,11 @@
     <div>
       <h2><%= c.name %></h2>
       <p><%= c.text %></p>
+      <% if (c.procedures && c.procedures.length) { %>
+      <ul class="facts">
+        <% c.procedures.forEach(proc => { %><li><%= proc %></li><% }) %>
+      </ul>
+      <% } %>
       <a href="/uygulamalar/<%= c.slug %>" class="btn btn-ghost">Detayları İncele</a>
     </div>
   </article>

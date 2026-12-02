@@ -1,28 +1,46 @@
 <!doctype html>
 <html lang="tr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title><%= title %></title>
-<meta name="description" content="<%= typeof description !== 'undefined' ? description : 'Kişiye özel değerlendirme ve şeffaf bilgilendirme ile estetik ve plastik cerrahi uygulamaları.' %>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/design-system.css?v=<%= locals.v || 1 %>">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    <%= title %>
+  </title>
+  <% const metaDesc=typeof description !=='undefined' ? description : `${cv.fullTitle} — ${site.hospital},
+    ${site.district}, ${site.city}. Kişiye özel değerlendirme ve şeffaf bilgilendirme ile estetik, rekonstrüktif ve
+    plastik cerrahi.`; %>
+    <meta name="description" content="<%= metaDesc %>">
+    <meta name="robots" content="index, follow">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<%= cv.fullTitle %>">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= metaDesc %>">
+    <% if (typeof schema !=='undefined' && schema) { %>
+      <script type="application/ld+json"><%- schema %></script>
+      <% } %>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/css/design-system.css?v=<%= locals.v || 1 %>">
 </head>
+
 <body>
-<header class="header">
-  <div class="container header__in">
-    <a href="/" class="brand"><%= site.doctor %><small>Estetik ve Plastik Cerrahi</small></a>
-    <button class="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><span></span></button>
-    <nav class="nav" id="nav">
-      <a href="/">Anasayfa</a>
-      <a href="/hakkimda">Hakkımda</a>
-      <a href="/uygulamalar">Uygulamalar</a>
-      <a href="/blog">Blog</a>
-      <a href="/iletisim">İletişim</a>
-      <a href="/iletisim#randevu" class="btn btn-primary">Randevu Al</a>
-    </nav>
-  </div>
-</header>
-<main>
+  <header class="header">
+    <div class="container header__in">
+      <a href="/" class="brand">
+        <%= site.doctor %><small>Plastik, Rekonstrüktif ve Estetik Cerrahi<%= site.credential %></small>
+      </a>
+      <button class="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav class="nav" id="nav">
+        <a href="/">Anasayfa</a>
+        <a href="/hakkimda">Hakkımda</a>
+        <a href="/uygulamalar">Uygulamalar</a>
+        <a href="/blog">Blog</a>
+        <a href="/iletisim">İletişim</a>
+        <a href="/iletisim#randevu" class="btn btn-primary">Bize Ulaşın</a>
+      </nav>
+    </div>
+  </header>
+  <main>

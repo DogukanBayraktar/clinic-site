@@ -9,13 +9,13 @@
       <p><%= par %></p>
       <% }) %>
       <% if (c.procedures && c.procedures.length) { %>
-      <h3>Kapsanan başlıca işlemler</h3>
+      <h2>Kapsanan başlıca işlemler</h2>
       <ul class="facts">
         <% c.procedures.forEach(proc => { %><li><%= proc %></li><% }) %>
       </ul>
       <% } %>
     </div>
-    <h2 style="margin-top:3rem">Süreç nasıl ilerler?</h2>
+    <h2 class="mt-lg">Süreç nasıl ilerler?</h2>
     <ol class="steps">
       <li><div><h3>Muayene</h3><p>Beklentileriniz dinlenir, size uygun seçenekler konuşulur.</p></div></li>
       <li><div><h3>Planlama</h3><p>Yöntem, süre ve olası riskler açıkça anlatılır.</p></div></li>
@@ -24,15 +24,16 @@
     </ol>
   </div>
   <aside class="detail__side">
-    <span class="detail__eyebrow"><%= site.hospital %> · <%= site.district %></span>
     <h3><%= c.name %> için muayene</h3>
     <p><%= cv.fullTitle %> ile görüşmek ve size uygun seçenekleri değerlendirmek için randevu oluşturabilirsiniz.</p>
     <a href="/iletisim#randevu" class="btn btn-primary">Randevu Al</a>
     <div class="detail__actions">
       <a href="tel:<%= site.phone.replace(/\s/g,'') %>" class="btn btn-ghost">Ara</a>
-      <a href="https://wa.me/<%= site.whatsapp %>" class="btn btn-ghost" rel="noopener">WhatsApp</a>
+      <a href="https://wa.me/<%= site.whatsapp %>" class="btn btn-wa" rel="noopener">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.68-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.37 9.37 0 0 1-1.44-5.01c0-5.18 4.22-9.4 9.42-9.4 2.51 0 4.87.98 6.64 2.76a9.33 9.33 0 0 1 2.75 6.65c0 5.18-4.22 9.4-9.4 9.4zm8-17.4A11.3 11.3 0 0 0 12.04 1C5.79 1 .7 6.08.7 12.33c0 2 .52 3.95 1.52 5.67L.6 24l6.14-1.61a11.3 11.3 0 0 0 5.3 1.35h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></svg>
+        WhatsApp
+      </a>
     </div>
-    <div class="detail__hours">Çalışma saatleri: <%= site.hours %></div>
   </aside>
 </div></section>
 <section class="section"><div class="container">
@@ -43,7 +44,7 @@
   <div class="grid grid--cats">
     <% cases.forEach(g => { %>
     <figure class="compare">
-      <div class="ph"><img src="/images/clinic.jpg" alt="<%= g.category %>"></div>
+      <div class="ph"><img src="/images/clinic.jpg" alt=""></div>
       <figcaption><%= g.category %></figcaption>
     </figure>
     <% }) %>
@@ -61,7 +62,15 @@
   <div class="section-head"><h2>Diğer uygulamalar</h2></div>
   <div class="related">
     <% categories.filter(x => x.slug !== c.slug).slice(0, 3).forEach(x => { %>
-    <a class="rel" href="/uygulamalar/<%= x.slug %>"><h3><%= x.name %></h3><span>Detayları İncele</span></a>
+    <a class="rel" href="/uygulamalar/<%= x.slug %>">
+      <div class="ph rel__media"><img src="/images/clinic.jpg" alt=""></div>
+      <div class="rel__body">
+        <span class="rel__eyebrow">Uygulama</span>
+        <h3><%= x.name %></h3>
+        <span class="rel__meta"><%= (x.procedures || []).length %> işlem</span>
+        <span class="rel__link">Detayları İncele <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
     <% }) %>
   </div>
 </div></section>

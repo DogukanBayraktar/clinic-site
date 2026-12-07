@@ -9,8 +9,17 @@ const site = {
   phone: '+90 553 984 55 00',
   whatsapp: '905539845500',
   email: 'selcuk_kendir@msn.com',
+  street: 'Atakent Mah. 219. Sk. No: 18 E1 Blok, Daire: 14',
   address: 'Atakent Mah. 219. Sk. No: 18 E1 Blok, Daire: 14 Küçükçekmece, İstanbul',
-  hours: 'Pazartesi - Cumartesi, 09:00 - 18:00'
+  hours: 'Pazartesi - Cumartesi, 09:00 - 18:00',
+  // Tek kaynak: hem görünen metin hem schema buradan üretilir.
+  openingHours: {
+    label: 'Pazartesi - Cumartesi',
+    opens: '09:00',
+    closes: '18:00',
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  },
+  legalUpdatedAt: '2026-12-01'
 };
 const categories = [
   {
@@ -18,7 +27,7 @@ const categories = [
     name: 'Burun Estetiği (Rinoplasti)',
     text: 'Yüz oranlarıyla uyumlu, nefes alma fonksiyonunu koruyan fonksiyonel ve estetik burun cerrahisi.',
     seoTitle: 'Burun Estetiği (Rinoplasti) — İstanbul Küçükçekmece',
-    seoDescription: 'Op. Dr. Münür Selçuk Kendir () ile İstanbul Acıbadem Atakent Hastanesi’nde fonksiyonel ve estetik burun ameliyatı (rinoplasti / septorinoplasti) hakkında bilgi alın.',
+    seoDescription: 'Op. Dr. Münür Selçuk Kendir ile İstanbul Acıbadem Atakent Hastanesi’nde fonksiyonel ve estetik burun ameliyatı (rinoplasti / septorinoplasti) hakkında bilgi alın.',
     procedures: [
       'Estetik ve Fonksiyonel Rinoplasti (Septorinoplasti)',
       'Burun Ucu Estetiği (Tip Plasti)',
@@ -148,16 +157,211 @@ const categories = [
 ];
 const posts = [
   {
+    slug: 'burun-estetigi-iyilesme-sureci',
+    title: 'Burun Estetiği Sonrası İyileşme: Hafta Hafta Ne Beklenir?',
+    category: 'Burun Estetiği',
+    minutes: 6,
+    date: '2026-12-05',
+    updated: '2026-12-05',
+    relatedCategory: 'burun-estetigi-rinoplasti',
+    excerpt: 'Rinoplasti sonrası ilk 24 saatten 12. aya kadar şişlik, morluk, atel, nefes alma ve günlük yaşama dönüş sürecinin hafta hafta özeti.',
+    body: [
+      'Burun estetiği (rinoplasti) sonrası iyileşme, kişinin cilt yapısına, kıkırdak özelliklerine ve uygulanan cerrahi tekniğe göre değişmekle birlikte belirli bir takvim izler. Bu yazıda İstanbul Küçükçekmece’deki Acıbadem Atakent Hastanesi’nde planlanan rinoplasti süreçlerinde hastalara sıkça anlatılan hafta hafta iyileşme beklentilerini özetliyoruz.',
+      { h: 'İlk 24–72 saat: en yoğun şişlik ve dinlenme dönemi' },
+      { p: 'Ameliyat sonrası ilk günlerde burun çevresinde şişlik, göz kapaklarında morluk ve hafif kanama olabilir. Bu dönemde baş yüksekte tutulur, soğuk uygulama önerilir ve ağır fiziksel aktiviteden kaçınılır.' },
+      { ul: [
+        'Başınızı iki yastıkla yüksekte tutun; mümkün olduğunca sırt üstü uyuyun.',
+        'Doktorunuzun önerdiği ağrı kesicileri kullanın; aspirin ve kan sulandırıcılardan kaçının.',
+        'Burun içi tampon varsa çıkarılma zamanını mutlaka hekiminize sorun.',
+        'Sıcak duş, sauna ve ağır egzersizleri ilk hafta erteleyin.'
+      ] },
+      { h: 'İlk hafta: atel ve kontroller' },
+      { p: 'Genellikle burun sırtında atel ve bantlar bulunur. İlk kontrol muayenesinde atel çıkarılır, dikişler ve burun içi iyileşme değerlendirilir. Bu dönemde burun tıkanıklığı hissi normaldir; burun içi ödem ve kabuklanma nefes almayı geçici olarak etkileyebilir.' },
+      { h: '2–3. haftalar: morlukların gerilemesi' },
+      { p: 'Göz çevresindeki morlukların büyük kısmı 2–3 hafta içinde solar. Şişlik ise daha yavaş geriler. Bu dönemde hafif yürüyüşlere başlanabilir; ancak darbe riski taşıyan sporlar ve yüzme için hekiminizin onayını almalısınız.' },
+      { h: '1–3. ay: şeklin belirginleşmesi' },
+      { p: 'Burun ucu ve sırtındaki ödem azaldıkça şekil daha net görünür hale gelir. Cilt kalınlığı fazla olan hastalarda bu süreç daha uzun olabilir. Bu dönemde sabırlı olmak ve sık sık ayna karşısında değerlendirme yapmamak önerilir.' },
+      { h: '6–12. ay: nihai sonuca yaklaşma' },
+      { p: 'Rinoplastide burnun nihai şekli çoğu hastada 6–12 ay içinde oturur. İnce ciltli hastalarda bu süre daha kısa, kalın ciltli ve revizyon cerrahisi geçiren hastalarda daha uzun olabilir.' },
+      { h: 'İyileşmeyi destekleyen günlük alışkanlıklar' },
+      { ul: [
+        'Sigara kullanımından uzak durun; sigara doku iyileşmesini ve damar dolaşımını olumsuz etkiler.',
+        'Bol su için, tuz tüketimini sınırlayarak ödemi azaltın.',
+        'Güneşten korunun; ilk aylarda yüksek faktörlü güneş koruyucu kullanın.',
+        'Gözlük kullanıyorsanız burun sırtına baskı yapmayan askı veya kontakt lens tercih edin.',
+        'Kontrol randevularınızı aksatmayın.'
+      ] },
+      { p: 'İyileşme süreci kişiye özeldir; burada verilen süreler genel bilgilendirme amaçlıdır. Burun estetiği planlaması ve kişisel iyileşme takviminiz için İstanbul Küçükçekmece’deki Acıbadem Atakent Hastanesi’nde muayene olabilirsiniz.' }
+    ],
+    faqs: [
+      { q: 'Rinoplasti sonrası ne zaman işe dönebilirim?', a: 'Masa başı işlerde genellikle 7–10 gün sonra, fiziksel efor gerektiren işlerde ise 3–4 hafta sonra dönüş planlanabilir. Kesin süre iyileşmenize ve hekiminizin değerlendirmesine bağlıdır.' },
+      { q: 'Burun estetiği sonrası gözlük takabilir miyim?', a: 'İlk 4–6 hafta gözlüğün burun sırtına baskı yapmaması önerilir. Bu dönemde kontakt lens veya özel askı kullanılabilir.' },
+      { q: 'Şişlik tamamen ne zaman geçer?', a: 'Belirgin şişlik 2–3 haftada azalır; burun ucundaki ince ödem ise cilt yapısına göre 6–12 aya kadar sürebilir.' }
+    ]
+  },
+  {
+    slug: 'blefaroplasti-goz-kapagi-estetigi',
+    title: 'Göz Kapağı Estetiği (Blefaroplasti) Kimler İçin Uygundur?',
+    category: 'Yüz Estetiği',
+    minutes: 5,
+    date: '2026-12-01',
+    updated: '2026-12-01',
+    relatedCategory: 'yuz-estetigi',
+    excerpt: 'Üst ve alt göz kapağı estetiğinin kimlere uygun olduğu, yaş aralığı, fonksiyonel faydaları, iz durumu ve iyileşme süreci.',
+    body: [
+      'Blefaroplasti, göz kapağındaki fazla deri ve yağ dokusunun alınarak daha dinlenmiş ve açık bir bakış elde edilmesini amaçlayan cerrahi bir işlemdir. Yalnızca estetik değil, görme alanını daraltan kapak sarkmalarında fonksiyonel bir düzeltme olarak da değerlendirilir.',
+      { h: 'Kimler için uygundur?' },
+      { ul: [
+        'Üst göz kapağında sarkma nedeniyle görme alanı daralan kişiler',
+        'Göz çevresinde torbalanma ve yorgun ifade şikayeti olanlar',
+        'Mimik çizgileri ve kapak fazlalığı nedeniyle makyaj uygulamakta zorlananlar',
+        'Genel sağlık durumu ameliyata uygun olan yetişkinler'
+      ] },
+      { p: 'Blefaroplasti çoğunlukla 35 yaş sonrası daha sık tercih edilse de, doğumsal veya ailesel kapak fazlalığı olan genç hastalarda da uygun endikasyon varsa değerlendirilebilir. Karar, göz hastalıkları ve plastik cerrahi açısından yapılan muayene ile verilir.' },
+      { h: 'Üst ve alt kapak arasındaki fark' },
+      { p: 'Üst kapak blefaroplastisi genellikle kapak sarkmasını ve fazla deriyi düzeltir. Alt kapak blefaroplastisi ise göz altı torbalarının ve deri gevşekliğinin giderilmesine odaklanır. İhtiyaca göre yalnızca üst, yalnızca alt veya kombine işlem planlanabilir.' },
+      { h: 'Fonksiyonel faydaları' },
+      { p: 'Ağır kapak sarkması görme alanını kısıtlayabilir, kaşları sürekli kaldırma ihtiyacı yaratabilir ve baş ağrısına yol açabilir. Uygun hastalarda blefaroplasti görme konforunu artırabilir ve göz çevresindeki yorgun görünümü azaltabilir.' },
+      { h: 'İz kalır mı?' },
+      { p: 'Üst kapak insizyonu doğal kapak kıvrımına yerleştirildiği için iz genellikle belirgin değildir ve zamanla solar. Alt kapakta ise insizyon göz kenarına yakın planlanır. İz iyileşmesi kişinin cilt yapısına ve bakımına göre değişir.' },
+      { h: 'İyileşme süreci' },
+      { ul: [
+        'İlk 24–48 saatte soğuk uygulama ve baş yüksekte dinlenme önerilir.',
+        'Dikişler genellikle 5–7 gün içinde alınır.',
+        'Morluk ve şişlik 1–2 haftada belirgin şekilde azalır.',
+        'Makyaj ve lens kullanımı için hekiminizin onayını bekleyin.',
+        'Güneşten korunma iz iyileşmesi için önemlidir.'
+      ] },
+      { p: 'Göz kapağı estetiği planlaması için İstanbul Küçükçekmece’deki Acıbadem Atakent Hastanesi’nde muayene olabilir; size uygun tekniği ve beklentilerinizi birlikte değerlendirebiliriz.' }
+    ],
+    faqs: [
+      { q: 'Blefaroplasti lokal anestezi ile yapılabilir mi?', a: 'Üst göz kapağı estetiği çoğu hastada lokal anestezi ve hafif sedasyon altında konforlu biçimde gerçekleştirilebilir. Alt kapak veya kombine işlemlerde genel anestezi tercih edilebilir.' },
+      { q: 'Göz kapağı estetiği kalıcı mıdır?', a: 'İşlemle alınan fazla deri ve yağ dokusu geri gelmez; ancak yaşlanma süreci devam ettiği için yıllar içinde yeni bir gevşeme olabilir. Sonuç genellikle uzun süre kalıcıdır.' },
+      { q: 'Ameliyat sonrası ne zaman makyaj yapabilirim?', a: 'İnsizyon bölgesi tam iyileşene kadar genellikle 1–2 hafta makyaj önerilmez. Hekiminiz iyileşmenizi değerlendirerek kesin zamanı belirler.' }
+    ]
+  },
+  {
+    slug: 'karin-germe-mi-liposuction-mi',
+    title: 'Karın Germe mi Liposuction mı? Hangi Durumda Hangisi?',
+    category: 'Vücut Şekillendirme',
+    minutes: 6,
+    date: '2026-11-28',
+    updated: '2026-11-28',
+    relatedCategory: 'vucut-sekillendirme',
+    excerpt: 'Karın germe ve liposuction arasındaki farklar, hangi hastada hangi yöntemin değerlendirildiği, iyileşme ve kalıcılık beklentileri.',
+    body: [
+      'Karın bölgesindeki şikayetler her hastada aynı nedenden kaynaklanmaz. Kimi hastada sorun bölgesel yağ birikimi, kiminde ise doğum veya kilo değişimi sonrası gevşeyen karın duvarı ve fazla deridir. Bu nedenle karın germe (abdominoplasti) ile liposuction birbirinin alternatifi değil, farklı sorunlara yönelen işlemlerdir.',
+      { h: 'Liposuction neyi düzeltir?' },
+      { p: 'Liposuction, cilt elastikiyeti iyi olan kişilerde bölgesel dirençli yağ dokusunu azaltmaya yönelir. Karın, bel, basen ve uyluk gibi alanlarda vücut konturunu dengelemeye yardımcı olur. Kilo verme yöntemi değildir; mevcut vücut ağırlığını koruyan hastalarda kontur iyileştirmesi amaçlanır.' },
+      { h: 'Karın germe neyi düzeltir?' },
+      { p: 'Karın germe, fazla derinin çıkarılması ve gevşemiş karın duvarı kaslarının onarılması işlemidir. Özellikle gebelik sonrası karın kaslarında ayrışma (diastazis rekti) ve deri fazlalığı olan hastalarda tercih edilir. Göbek çevresinin yeniden şekillendirilmesi de planlamaya dahil edilebilir.' },
+      { h: 'Hangi durumda hangisi değerlendirilir?' },
+      { ul: [
+        'Cilt elastikiyeti iyi ve yalnızca bölgesel yağ fazlalığı varsa liposuction öne çıkabilir.',
+        'Karın derisinde sarkma ve kas gevşekliği belirginse karın germe değerlendirilir.',
+        'Yağ fazlalığı ile deri sarkması bir aradaysa kombine planlama yapılabilir.',
+        'Belirgin kilo kaybı sonrası yaygın deri fazlalığında vücut germe işlemleri gündeme gelebilir.'
+      ] },
+      { h: 'İyileşme ve kalıcılık' },
+      { p: 'Liposuction sonrası ödem ve morluk birkaç haftada azalır; korse kullanımı önerilir. Karın germe ise daha kapsamlı bir ameliyat olduğu için dren, korse ve dikiş takibi gerektirir; iyileşme süresi genellikle daha uzundur. Her iki işlemde de sonucun korunması için dengeli beslenme ve düzenli hareket önemlidir.' },
+      { p: 'Karın bölgesi için hangi yöntemin uygun olduğu, muayenede cilt kalitesi, kas yapısı ve yağ dağılımı değerlendirilerek belirlenir. İstanbul Küçükçekmece’deki Acıbadem Atakent Hastanesi’nde kişiye özel planlama yapılabilir.' }
+    ],
+    faqs: [
+      { q: 'Liposuction kilo vermek için yapılır mı?', a: 'Hayır. Liposuction bir kilo verme yöntemi değildir; mevcut kiloya yakın hastalarda bölgesel yağ birikimini azaltarak vücut konturunu iyileştirmeyi amaçlar.' },
+      { q: 'Karın germe sonrası korse ne kadar kullanılır?', a: 'Genellikle 4–6 hafta medikal korse kullanımı önerilir. Süre işlemin kapsamına ve iyileşmenize göre hekiminiz tarafından belirlenir.' },
+      { q: 'İki işlem aynı ameliyatta yapılabilir mi?', a: 'Uygun hastalarda liposuction ve karın germe kombine edilebilir. Ancak ameliyat süresi ve iyileşme yükü arttığı için hasta sağlığı ve beklentileri dikkatle değerlendirilmelidir.' }
+    ]
+  },
+  {
+    slug: 'diep-flep-meme-rekonstruksiyonu',
+    title: 'DIEP Flep ile Meme Rekonstrüksiyonu: Kimler İçin Uygundur?',
+    category: 'Meme Cerrahisi',
+    minutes: 6,
+    date: '2026-11-24',
+    updated: '2026-11-24',
+    relatedCategory: 'meme-estetigi-ve-rekonstruksiyon',
+    excerpt: 'Meme kanseri sonrası kendi dokusuyla onarımda DIEP flep yöntemi, uygun hasta adayları, avantajları ve iyileşme süreci.',
+    body: [
+      'DIEP flep (Derin İnferior Epigastrik Perforatör flep), meme kanseri cerrahisi sonrası memenin hastanın kendi karın dokusuyla yeniden oluşturulduğu bir rekonstrüksiyon yöntemidir. Karın bölgesinden alınan deri ve yağ dokusu, mikrocerrahi ile bağlanan damarlar aracılığıyla göğüs bölgesine taşınır; karın kası korunmaya çalışılır.',
+      { h: 'DIEP flep kimler için uygundur?' },
+      { ul: [
+        'Meme kanseri nedeniyle mastektomi geçiren ve kendi dokusuyla onarım isteyen hastalar',
+        'Yeterli karın dokusu bulunan ve genel sağlık durumu uygun olan kişiler',
+        'İmplant kullanmak istemeyen veya implant için uygun olmayan hastalar',
+        'Radyoterapi sonrası doku iyileşmesi açısından değerlendirilmesi gereken olgular'
+      ] },
+      { p: 'DIEP flep, onkoloji ve plastik cerrahi ekiplerinin birlikte değerlendirmesiyle planlanır. Ameliyatın zamanlaması, hastalığın evresine ve tedavi takvimine göre belirlenir.' },
+      { h: 'Avantajları' },
+      { ul: [
+        'Doğal doku ile onarım sağlar; implant kullanımı gerekmez.',
+        'Zamanla yer çekimine uyum sağlayan, sıcak ve doğal his veren bir meme elde edilebilir.',
+        'Karın bölgesinde kontur iyileşmesi sağlayabilir.',
+        'Uzun vadede implant ile ilgili revizyon ihtiyacını azaltabilir.'
+      ] },
+      { h: 'Dikkat edilmesi gerekenler' },
+      { p: 'DIEP flep, mikrocerrahi deneyim gerektiren uzun süreli bir ameliyattır. Damar bağlantılarının yakın takibi için ameliyat sonrası hastane gözlemi önemlidir. Sigara kullanımı damar dolaşımını olumsuz etkilediği için iyileşme sürecinde bırakılması gerekir.' },
+      { h: 'İyileşme süreci' },
+      { p: 'Hastanede kalış süresi genellikle birkaç günü bulur; flep dolaşımı düzenli olarak izlenir. Karın ve göğüs bölgesinde iyileşme birkaç hafta sürer. Ağır kaldırma ve yoğun egzersizler için hekiminizin belirlediği süreye uyulmalıdır.' },
+      { p: 'Meme rekonstrüksiyonu kararı kişiye özeldir. İstanbul Küçükçekmece’deki Acıbadem Atakent Hastanesi’nde onkoloji ekibiyle birlikte değerlendirme yapılabilir.' }
+    ],
+    faqs: [
+      { q: 'DIEP flep ile meme onarımı meme kanseri ameliyatıyla aynı seansta yapılabilir mi?', a: 'Uygun hastalarda onkoloji ve plastik cerrahi ekibinin ortak değerlendirmesiyle eş zamanlı veya tedaviler tamamlandıktan sonra geç dönemde planlanabilir.' },
+      { q: 'DIEP flep sonrası karın kasları etkilenir mi?', a: 'DIEP flep, karın kasını korumaya çalışan bir tekniktir. Yine de her ameliyatta olduğu gibi karın bölgesinde geçici hassasiyet ve hareket kısıtlılığı olabilir.' },
+      { q: 'Meme başı ve areola yeniden yapılabilir mi?', a: 'Evet. Rekonstrüksiyonun tamamlayıcı aşamasında, uygun hastalarda meme başı ve areola yeniden oluşturulabilir.' }
+    ]
+  },
+  {
+    slug: 'botoks-dolgu-ilk-kez',
+    title: 'Botoks ve Dolgu: İlk Kez Yaptıracaklar İçin 8 Soru',
+    category: 'Medikal Estetik',
+    minutes: 5,
+    date: '2026-11-21',
+    updated: '2026-11-21',
+    relatedCategory: 'medikal-estetik',
+    excerpt: 'Botulinum toksin ve dermal dolgu arasındaki fark, etki süresi, güvenlik, doğal görünüm ve ilk uygulamada merak edilen 8 soru.',
+    body: [
+      'Botoks ve dolgu, cerrahi gerektirmeyen medikal estetik uygulamalar arasında en sık merak edilen iki işlemdir. Her ikisi de yüz estetiğinde kullanılsa da etki mekanizmaları, uygulama alanları ve süreleri farklıdır. İlk kez yaptıracaklar için en sık sorulan soruları derledik.',
+      { h: '1. Botoks ile dolgu arasındaki fark nedir?' },
+      { p: 'Botulinum toksin, mimik kaslarının geçici olarak gevşetilmesiyle kırışıklıkların görünümünü azaltır. Dermal dolgu ise hyalüronik asit gibi maddelerle hacim kaybını telafi eder veya dudak, çene gibi bölgelerde kontur oluşturur.' },
+      { h: '2. Etkisi ne kadar sürer?' },
+      { p: 'Botulinum toksin etkisi genellikle 4–6 ay, hyalüronik asit dolgular ise uygulama bölgesine göre 6–18 ay sürer. Kişinin metabolizması ve kullanılan ürün bu süreyi etkileyebilir.' },
+      { h: '3. İşlem ağrılı mıdır?' },
+      { p: 'Uygulamalar ince iğnelerle yapılır; çoğu hasta hafif bir batma hissi tarif eder. Gerektiğinde lokal anestezik krem kullanılabilir.' },
+      { h: '4. Ne kadar sürer ve günlük hayata dönüş?' },
+      { p: 'İşlem genellikle 15–30 dakika sürer. Çoğu kişi aynı gün günlük rutinine dönebilir; ilk 24 saat yoğun egzersiz, sauna ve yüz masajından kaçınılması önerilir.' },
+      { h: '5. Doğal görünüm korunabilir mi?' },
+      { p: 'Aşırı doz ve abartılı uygulamalardan kaçınmak, kişinin yüz anatomisini ve mimiklerini koruyarak planlama yapmak doğal sonucun temelidir. Amaç ifadeyi silmek değil, dengelemektir.' },
+      { h: '6. Kimler için uygun değildir?' },
+      { p: 'Gebelik ve emzirme dönemi, aktif cilt enfeksiyonu, bazı nöromüsküler hastalıklar ve içerik maddelerine alerji durumunda uygulama önerilmez. Sağlık öykünüz mutlaka muayenede paylaşılmalıdır.' },
+      { h: '7. Komplikasyon riski var mı?' },
+      { p: 'Geçici kızarıklık, şişlik, morluk ve nadiren asimetri görülebilir. Yüz damar ve sinir anatomisine hakim bir hekim tarafından yapılması riskleri azaltır.' },
+      { h: '8. Hangi sıklıkla tekrarlanmalıdır?' },
+      { p: 'Etki azaldıkça kişiye özel aralıklarla tekrar planlanır. Sık ve gereksiz uygulamalardan kaçınmak, cilt ve kas sağlığı açısından önemlidir.' },
+      { p: 'Medikal estetik uygulamalar İstanbul Küçükçekmece’deki Acıbadem Atakent Hastanesi’nde plastik cerrahi uzmanı değerlendirmesiyle planlanabilir.' }
+    ],
+    faqs: [
+      { q: 'Botoks ve dolgu aynı gün yapılabilir mi?', a: 'Uygun hastalarda ve doğru planlamayla aynı seansta uygulanabilir. Ancak bölge ve ürün seçimi hekimin muayenesine göre belirlenmelidir.' },
+      { q: 'Dolgu maddesi zamanla erir mi?', a: 'Hyalüronik asit dolgular zamanla vücut tarafından parçalanır. Kalıcılık ürüne, uygulama bölgesine ve kişiye göre değişir.' },
+      { q: 'İlk uygulamada hangi soruları sormalıyım?', a: 'Kullanılan ürünün içeriğini, onay durumunu, uygulayıcının deneyimini, olası yan etkileri ve kontrol planını sormalısınız.' }
+    ]
+  },
+  {
     slug: 'rinoplasti-fonksiyon-ve-estetik-denge',
     title: 'Burun Estetiğinde (Rinoplasti) Fonksiyon ve Doğal Görünüm',
     category: 'Burun Estetiği',
     minutes: 4,
     date: '2026-11-18',
+    updated: '2026-11-18',
+    relatedCategory: 'burun-estetigi-rinoplasti',
     excerpt: 'Septorinoplastide nefes alma sağlığı ve yüz oranları birlikte nasıl planlanır?',
     body: [
       'Burun estetiği (rinoplasti) yalnızca burnun dış şeklini küçültmek veya değiştirmek anlamına gelmez; yüzün orta hattında yer alan bu organın solunum görevini sağlıklı biçimde sürdürmesi en az görünümü kadar önemlidir. Bu nedenle günümüzde burun ameliyatları çoğunlukla septorinoplasti yaklaşımıyla, yani hem estetik hem fonksiyonel açıdan ele alınır.',
       'Muayene aşamasında burun derisinin kalınlığı, kıkırdak ve kemik çatının gücü, burun içi septum eğrilikleri ve konka (burun eti) boyutları birlikte incelenir. Ameliyat sırasında yapısal kıkırdak desteğinin korunması veya greftlerle güçlendirilmesi, uzun vadede burun ucu düşmesi ya da hava yolu daralması gibi sorunların önlenmesine yardımcı olur.',
       'Her hastanın yüz genişliği, alın-çene ilişkisi ve beklentisi farklıdır. Doğal sonuç, tek bir kalıp burun şekli uygulamak yerine kişinin kendi yüz hatlarıyla uyumlu, nefes alabilen ve abartıdan uzak bir oran yakalamaktır.'
+    ],
+    faqs: [
+      { q: 'Rinoplasti ile nefes alma sorunları aynı ameliyatta düzeltilebilir mi?', a: 'Evet. Septorinoplasti yaklaşımında estetik planlama ile septum deviasyonu ve hava yolu darlıklarına yönelik fonksiyonel onarım aynı seansta değerlendirilebilir.' },
+      { q: 'Doğal görünümlü burun için hangi teknikler kullanılır?', a: 'Kişinin kıkırdak yapısına göre destek greftleri, burun ucu şekillendirme ve ölçülü sırt değişiklikleri planlanır. Amaç yüz hatlarıyla uyumlu, aşırıya kaçmayan bir sonuçtur.' }
     ]
   },
   {
@@ -166,11 +370,17 @@ const posts = [
     category: 'Meme Cerrahisi',
     minutes: 5,
     date: '2026-11-08',
+    updated: '2026-11-08',
+    relatedCategory: 'meme-estetigi-ve-rekonstruksiyon',
     excerpt: 'Meme büyütme, küçültme ve DIEP flep ile onarımda kişiye uygun karar süreci.',
     body: [
       'Meme cerrahisi estetik amaçlı büyütme, küçültme ve dikleştirme işlemlerinin yanı sıra meme kanseri tedavisi sonrasında kaybedilen dokunun yeniden yapılandırıldığı rekonstrüktif ameliyatları da içerir. Hangi tekniğin uygun olduğu göğüs duvarı ölçümlerine, cilt kalitesine ve hastanın sağlık öyküsüne göre belirlenir.',
       'Estetik meme büyütmede silikon implant seçimi kadar implantın yerleştirileceği anatomik plan da önemlidir. Küçültme ve dikleştirme ameliyatlarında ise hastanın sırt-boyun ağrılarını hafifletmek ve meme başı duyusu ile dolaşımını koruyarak orantılı bir form oluşturmak hedeflenir.',
       'Onkolojik meme onarımında ise hastanın kendi karın dokusundan aktarılan serbest DIEP flep yöntemi veya radyoterapi planına göre şekillendirilen implant ve yağ grefti kombinasyonları değerlendirilir. Ayrıntılı muayene ile her seçeneğin avantajları ve iyileşme takvimi hastayla paylaşılır.'
+    ],
+    faqs: [
+      { q: 'Meme büyütmede implant mı yağ transferi mi tercih edilir?', a: 'Meme dokusu ve cilt elastikiyeti yeterliyse yağ transferi sınırlı hacim artışı sağlayabilir. Daha belirgin hacim için implant değerlendirilir. Seçim muayene bulgularına göre yapılır.' },
+      { q: 'DIEP flep kimler için uygundur?', a: 'Yeterli karın dokusu olan, genel sağlık durumu uygun ve kendi dokusuyla onarım isteyen hastalarda değerlendirilir. Onkoloji ve plastik cerrahi ekibinin ortak kararı gerekir.' }
     ]
   },
   {
@@ -179,14 +389,23 @@ const posts = [
     category: 'Mikrocerrahi',
     minutes: 4,
     date: '2026-10-28',
+    updated: '2026-10-28',
+    relatedCategory: 'rekonstruktif-cerrahi-ve-mikrocerrahi',
     excerpt: 'Flep cerrahisi, el yaralanmaları ve onarımlarda ameliyat sonrası takip süreci.',
     body: [
       'Rekonstrüktif plastik cerrahi; travmalar, tümör çıkarılması sonrası oluşan doku açıklıkları, el ve sinir yaralanmaları ya da kronik yaralar gibi hem sağlığı hem günlük işlevi etkileyen durumların onarımıyla ilgilenir. Mikrocerrahi teknikleri sayesinde milimetrik damar ve sinirlerin onarımı mümkün hale gelir.',
       'Bu tür ameliyatların başarısı kadar ameliyat sonrası bakım ve takip süreci de belirleyicidir. Aktarılan dokunun (flebin) dolaşımının yakından izlenmesi, sigara kullanımından kesinlikle uzak durulması ve enfeksiyon kontrolü iyileşmeyi doğrudan etkiler.',
       'El ve üst ekstremite cerrahisi sonrasında ise erken dönemde başlatılan kontrollü fizik tedavi ve rehabilitasyon programı, eklem hareket açıklığının ve tutma fonksiyonunun geri kazanılmasında temel rol oynar.'
+    ],
+    faqs: [
+      { q: 'Mikrocerrahi sonrası iyileşme neden yakın takip gerektirir?', a: 'Aktarılan dokunun damar dolaşımı ilk günlerde kritik önemdedir. Renk değişikliği veya ısı farkı gibi bulgular erken müdahale gerektirebilir.' },
+      { q: 'El cerrahisi sonrası fizik tedavi ne zaman başlar?', a: 'Ameliyatın türüne göre değişmekle birlikte, genellikle erken dönemde kontrollü hareket programı planlanır. Kesin zamanlama hekiminizin değerlendirmesine bağlıdır.' }
     ]
   }
 ];
+
+// Blog listelemede en güncel yazı başta olacak şekilde sırala.
+posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const videos = [
   { slug: 'estetik-ve-rekonstruktif-muayene', title: 'Plastik cerrahide ilk muayene nasıl yapılır?', category: 'Genel Bilgi', youtubeId: '', desc: 'Op. Dr. Münür Selçuk Kendir ile muayene ve planlama süreci.' },
   { slug: 'rinoplasti-sureci-hakkinda', title: 'Rinoplasti öncesi ve sonrası merak edilenler', category: 'Burun Estetiği (Rinoplasti)', youtubeId: '', desc: 'Fonksiyonel ve estetik burun cerrahisinde iyileşme takvimi.' },
@@ -208,13 +427,13 @@ const journey = [
 ];
 const faqs = [
   { q: 'Op. Dr. Münür Selçuk Kendir hangi hastanede hasta kabul etmektedir?', a: 'Op. Dr. Münür Selçuk Kendir, 2024 yılından itibaren İstanbul Küçükçekmece’deki Acıbadem Atakent Hastanesi Plastik, Rekonstrüktif ve Estetik Cerrahi Kliniği’nde hizmet vermektedir.' },
-  { q: ' unvanı ne anlama gelir?', a: ' (Fellow of the European Board of Plastic, Reconstructive and Aesthetic Surgery), Avrupa Plastik, Rekonstrüktif ve Estetik Cerrahi Yeterlilik Kurulu sınavlarını başarıyla tamamlayan uzmanlara verilen uluslararası yeterlilik unvanıdır.' },
+  { q: 'Yurt dışı eğitim ve klinik deneyimi var mı?', a: 'Uzmanlık eğitimi sırasında Belçika’daki Gent Üniversitesi Plastik ve Rekonstrüktif Cerrahi Bölümü’nde uluslararası fellowship programını tamamlamıştır. Bu deneyim, mikrocerrahi ve meme rekonstrüksiyonu alanındaki güncel tekniklerin klinik uygulamaya aktarılmasına katkı sağlar.' },
   { q: 'Hangi estetik ve rekonstrüktif cerrahi işlemleri yapılmaktadır?', a: 'Burun estetiği (rinoplasti), meme estetiği ve kanser sonrası meme rekonstrüksiyonu (DIEP flep/implant), yüz ve göz kapağı estetiği, karın germe ve liposuction gibi vücut şekillendirme işlemleri, el cerrahisi, mikrocerrahi ve medikal estetik uygulamaları yapılmaktadır.' },
   { q: 'İlk muayenede neler değerlendirilir ve fiyat nasıl belirlenir?', a: 'Muayenede anatomik özellikleriniz, tıbbi geçmişiniz ve beklentileriniz değerlendirilir. Uygulanacak işlem kapsamı, anestezi türü ve hastane süreci kişiye göre değiştiğinden maliyet bilgisi muayene sonrasında netleştirilir.' },
   { q: 'İstanbul dışından veya yurt dışından gelen hastalar için süreç nasıl planlanır?', a: 'İlk değerlendirme ve randevu planlaması için iletişim sayfasındaki form veya telefon üzerinden ön görüşme yapılabilir; kontrol takvimi hastanın seyahat planına göre düzenlenir.' }
 ];
 const cv = {
-  fullTitle: 'Op. Dr. Münür Selçuk Kendir, ',
+  fullTitle: 'Op. Dr. Münür Selçuk Kendir',
   birth: '13.10.1991 – Konya',
   languages: 'İngilizce (Akıcı)',
   currentInstitution: 'Acıbadem Atakent Hastanesi (2024–günümüz)',
@@ -227,7 +446,7 @@ const cv = {
   bio: [
     '1991 yılında Konya’da doğan Op. Dr. Münür Selçuk Kendir, Ankara Fen Lisesi’nin ardından 2009–2016 yılları arasında Hacettepe Üniversitesi Tıp Fakültesi (İngilizce) programından mezun olmuştur. Tıpta uzmanlık eğitimini 2017–2022 yılları arasında Necmettin Erbakan Üniversitesi Meram Tıp Fakültesi Plastik, Rekonstrüktif ve Estetik Cerrahi Anabilim Dalı’nda tamamlamıştır.',
     'Uzmanlık eğitimi sırasında Ocak–Mart 2022 döneminde Belçika’da Gent Üniversitesi Plastik ve Rekonstrüktif Cerrahi Bölümü’nde uluslararası fellowship programında bulunmuştur. Ardından Konya Şehir Hastanesi ve Ankara Abdurrahman Yurtaslan Onkoloji Eğitim ve Araştırma Hastanesi’nde görev yapmış; 2024 yılından itibaren Acıbadem Atakent Hastanesi’nde çalışmalarını sürdürmektedir.',
-    'European Board of Plastic, Reconstructive and Aesthetic Surgery () yeterliliğine sahip olan Dr. Kendir’in; mikrocerrahi, flep cerrahisi, meme rekonstrüksiyonu ve estetik cerrahi alanlarında ulusal ve uluslararası hakemli dergilerde yayımlanmış çok sayıda makalesi, kitap bölümü ve kongre bildirisi bulunmaktadır.'
+    'Avrupa’da plastik, rekonstrüktif ve estetik cerrahi alanında uluslararası eğitim ve klinik deneyim kazanan Dr. Kendir’in; mikrocerrahi, flep cerrahisi, meme rekonstrüksiyonu ve estetik cerrahi alanlarında ulusal ve uluslararası hakemli dergilerde yayımlanmış çok sayıda makalesi, kitap bölümü ve kongre bildirisi bulunmaktadır.'
   ],
   education: [
     { period: '2017 – 2022', title: 'Necmettin Erbakan Üniversitesi Meram Tıp Fakültesi', detail: 'Plastik, Rekonstrüktif ve Estetik Cerrahi AD (Tıpta Uzmanlık Eğitimi)' },
@@ -287,15 +506,15 @@ const cv = {
       'Ismayilzade M, Dadaci M, Kendir MS, Nursen HAB, Ince B. Application of Mechanical Negative Pressure Drainage (Cupping Method) for Venous Compromise in Flap Surgery. Selcuk Med J 2024;40(3): 129-133',
       'Zuhour M, Dadacı M, Kendir S. Malar fat pad flap for the reconstruction of the orbit: case report. Acta Haematol Oncol Turc. 2025;58(1):55-57',
       'Kendir MS, Karacor Altuntas Z. Evaluation of the efficacy and safety of bipolar cauterization of the orbicularis oculi muscle for the purpose of reshaping: A retrospective, controlled, clinical study. Northwestern Med J. 2026;6(1):312-20. https://doi.org/10.54307/2026.NWMJ.173',
-      'Kendir MS, Özaslan C, Dinçer B, Sagdic MF. Breast Reconstruction with Free DIEP Flap: Analysis of the First 14 Cases at an Oncology Branch Hospital. Acıbadem Üniversitesi Sağlık Bilimleri Dergisi 2026;17(2):'
+      'Kendir MS, Özaslan C, Dinçer B, Sagdic MF. Breast Reconstruction with Free DIEP Flap: Analysis of the First 14 Cases at an Oncology Branch Hospital. Acıbadem Üniversitesi Sağlık Bilimleri Dergisi 2026;17(2).'
     ],
     chapters: [
       'İnce B, Kendir MS. Üst ve alt ekstremitede sarkom rezeksiyonu sonrası yumuşak doku rekonstrüksiyonu. Aytekin K, Balta O, Eren MB, Kurnaz R, Zengin EÇ, editörler. Kemik Tümörleri. 1. Baskı. Ankara: Akademisyen; 2022. p.409-18.',
       'İnce B, Kendir MS. Yara bakımında vakum uygulamaları. Özbek S, editör. Plastik Cerrahide Genel Prensipler. 1. Baskı. Ankara: Türkiye Klinikleri; 2023. p.70-4.',
       'Kendir MS. Fasiyokütanöz Flepler. Yıldız K, Selimoglu MN, Evin N, editörler. Temel Flep Cerrahisi. 1. Baskı. Ankara: Akademisyen; 2023. p.53-60.',
-      'Dadaci, M., Kendir, M.S. (2025). Finger Replantation. In: Ince, B. (eds) Upper Extremity Reconstruction: From Simple to Cmplex. Springer, Cham. https://doi.org/10.1007/978-3-031-89288-2_24',
-      'Kendir, M.S. (2026). Examination of the Lower Extremities. In: Ince, B. (eds) Lower Extremity Reconstruction: From Simple to Cmplex. Springer, Cham. https://doi.org/10.1007/978-3-032-12753-2_1',
-      'Ercocen, A.R., Kendir, M.S. (2026). Approach to Lower Extremity Osteomyelitis. In: Ince, B. (eds) Lower Extremity Reconstruction: From Simple to Cmplex. Springer, Cham. https://doi.org/10.1007/978-3-032-12753-2_18'
+      'Dadaci, M., Kendir, M.S. (2025). Finger Replantation. In: Ince, B. (eds) Upper Extremity Reconstruction: From Simple to Complex. Springer, Cham. https://doi.org/10.1007/978-3-031-89288-2_24',
+      'Kendir, M.S. (2026). Examination of the Lower Extremities. In: Ince, B. (eds) Lower Extremity Reconstruction: From Simple to Complex. Springer, Cham. https://doi.org/10.1007/978-3-032-12753-2_1',
+      'Ercocen, A.R., Kendir, M.S. (2026). Approach to Lower Extremity Osteomyelitis. In: Ince, B. (eds) Lower Extremity Reconstruction: From Simple to Complex. Springer, Cham. https://doi.org/10.1007/978-3-032-12753-2_18'
     ],
     oral: [
       'Kendir MS, İnce B, Kılınç İ, Avunduk MC, Dadacı M. Trombositten Zengin Plazmadaki (PRP) Estradiol Seviyesi Androjenik Alopesi Tedavisi Etkinliğini Artırır mı? Türk Plastik, Rekonstrüktif ve Estetik Cerrahi Derneği 41. Ulusal Kurultayı – Asistan Bildiri Yarışması',

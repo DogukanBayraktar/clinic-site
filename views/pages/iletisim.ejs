@@ -17,21 +17,40 @@
     <p class="map__note"><%= site.address %></p>
   </div>
   <div id="randevu">
+    <% const fieldLabels = { name: 'Ad Soyad', phone: 'Telefon', email: 'E-posta', kvkk: 'KVKK onayı' }; %>
+    <% const errorList = Object.keys(errors).filter(k => k !== 'form' && fieldLabels[k]); %>
+
     <% if (ok) { %><div class="alert alert--ok" role="status">Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.</div><% } %>
     <% if (errors.form) { %><div class="alert alert--err" role="alert"><%= errors.form %></div><% } %>
+
+    <% if (errorList.length) { %>
+    <div class="form-summary" role="alert" tabindex="-1" id="form-summary">
+      <strong>Form gönderilemedi. Lütfen şu alanları kontrol edin:</strong>
+      <ul>
+        <% errorList.forEach(k => { %>
+        <li><a href="#f-<%= k %>"><%= fieldLabels[k] %></a>: <%= errors[k] %></li>
+        <% }) %>
+      </ul>
+    </div>
+    <% } %>
+
     <form method="post" action="/iletisim#randevu" class="form" novalidate>
-      <label>Ad Soyad<input name="name" value="<%= values.name || '' %>" required autocomplete="name"><% if (errors.name) { %><em><%= errors.name %></em><% } %></label>
-      <label>Telefon<input name="phone" type="tel" value="<%= values.phone || '' %>" required autocomplete="tel"><% if (errors.phone) { %><em><%= errors.phone %></em><% } %></label>
-      <label>E-posta (isteğe bağlı)<input name="email" type="email" value="<%= values.email || '' %>" autocomplete="email"><% if (errors.email) { %><em><%= errors.email %></em><% } %></label>
-      <label>İlgilendiğiniz uygulama
-        <select name="topic"><option value="">Seçiniz</option>
-          <% categories.forEach(c => { %><option <%= values.topic === c.name ? 'selected' : '' %>><%= c.name %></option><% }) %>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label for="f-name">Ad Soyad<input id="f-name" name="name" value="<%= values.name || '' %>" required autocomplete="name"
+          aria-invalid="<%= errors.name ? 'true' : 'false' %>"<% if (errors.name) { %> aria-describedby="err-name"<% } %>><% if (errors.name) { %><em id="err-name" role="alert"><%= errors.name %></em><% } %></label>
+      <label for="f-phone">Telefon<input id="f-phone" name="phone" type="tel" value="<%= values.phone || '' %>" required autocomplete="tel"
+          aria-invalid="<%= errors.phone ? 'true' : 'false' %>"<% if (errors.phone) { %> aria-describedby="err-phone"<% } %>><% if (errors.phone) { %><em id="err-phone" role="alert"><%= errors.phone %></em><% } %></label>
+      <label for="f-email">E-posta (isteğe bağlı)<input id="f-email" name="email" type="email" value="<%= values.email || '' %>" autocomplete="email"
+          aria-invalid="<%= errors.email ? 'true' : 'false' %>"<% if (errors.email) { %> aria-describedby="err-email"<% } %>><% if (errors.email) { %><em id="err-email" role="alert"><%= errors.email %></em><% } %></label>
+      <label for="f-topic">İlgilendiğiniz uygulama
+        <select id="f-topic" name="topic" aria-label="İlgilendiğiniz uygulama"><option value="">Seçiniz</option>
+          <% categories.forEach(c => { %><option value="<%= c.name %>" <%= values.topic === c.name ? 'selected' : '' %>><%= c.name %></option><% }) %>
         </select></label>
-      <label>Mesaj<textarea name="message" rows="4"><%= values.message || '' %></textarea>
+      <label for="f-message">Mesaj<textarea id="f-message" name="message" rows="4" aria-label="Mesajınız"><%= values.message || '' %></textarea>
         <small>Lütfen sağlık bilgilerinizi bu forma yazmayın; bunları muayenede paylaşabilirsiniz.</small></label>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check"><input type="checkbox" name="kvkk" value="1"> <span><a href="/kvkk" target="_blank">KVKK aydınlatma metnini</a> okudum ve onaylıyorum.</span></label>
-      <% if (errors.kvkk) { %><em><%= errors.kvkk %></em><% } %>
+      <div class="hp"><label>Web sitesi<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check" for="f-kvkk"><input id="f-kvkk" type="checkbox" name="kvkk" value="1" aria-invalid="<%= errors.kvkk ? 'true' : 'false' %>"<% if (errors.kvkk) { %> aria-describedby="err-kvkk"<% } %>> <span><a href="/kvkk" target="_blank" rel="noopener">KVKK aydınlatma metnini</a> okudum ve onaylıyorum.</span></label>
+      <% if (errors.kvkk) { %><em id="err-kvkk" role="alert"><%= errors.kvkk %></em><% } %>
       <button class="btn btn-primary" type="submit">Randevu Talebi Gönder</button>
     </form>
   </div>

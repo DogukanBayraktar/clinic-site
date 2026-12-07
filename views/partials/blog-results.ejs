@@ -1,0 +1,67 @@
+<% const blogUrl = (pageNo, cat) => {
+  const params = [];
+  if (searching) params.push('q=' + encodeURIComponent(searchQuery));
+  else if (cat) params.push('kategori=' + encodeURIComponent(cat));
+  if (pageNo > 1) params.push('sayfa=' + pageNo);
+  return '/blog' + (params.length ? '?' + params.join('&') : '');
+}; %>
+<div id="blog-results" data-total="<%= totalPosts %>" aria-busy="false">
+  <div class="section-head section-head--row">
+    <div>
+      <h2><%= searching ? 'Arama sonuçları' : (activeCategory || 'Son yazılar') %></h2>
+      <p>
+        <% if (searching) { %>
+        “<%= searchQuery %>” için <%= totalPosts %> yazı bulundu.
+        <% } else if (searchQuery) { %>
+        Arama için en az 2 karakter yazın.
+        <% } else if (activeCategory) { %>
+        <%= totalPosts %> yazı listeleniyor. <a href="/blog">Tüm yazıları gör</a>.
+        <% } else { %>
+        Süreç, bakım ve muayene ile ilgili genel bilgilendirmeler.
+        <% } %>
+      </p>
+    </div>
+    <% if (searching) { %><a class="btn btn-ghost" href="/blog">Aramayı temizle</a><% } %>
+  </div>
+
+  <% if (!posts.length) { %>
+  <p class="empty-state" role="status">
+    <% if (searching) { %>“<strong><%= searchQuery %></strong>” için blog yazısı bulunamadı. <a href="/blog">Tüm yazılara dön</a>.<% } else { %>Bu kategoride henüz yazı bulunmuyor. <a href="/blog">Tüm yazılara dön</a>.<% } %>
+  </p>
+  <% } else { %>
+  <div class="grid grid--posts">
+    <% posts.forEach(p => { %>
+    <a class="post-card" href="/blog/<%= p.slug %>">
+      <div class="ph post-card__media"><img src="/images/blog.jpg" alt=""></div>
+      <div class="post-card__body">
+        <div class="post-card__meta">
+          <span class="tag"><%= p.category %></span>
+          <time datetime="<%= p.date %>"><%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
+        </div>
+        <h3><%= p.title %></h3>
+        <p><%= p.excerpt %></p>
+        <span class="post-card__link">Yazıyı Oku <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <% if (totalPages > 1) { %>
+  <nav class="pagination" aria-label="Blog sayfaları">
+    <% if (currentPage > 1) { %>
+    <a class="pagination__link pagination__link--dir" href="<%= blogUrl(currentPage - 1, activeCategory) %>" rel="prev">← Önceki</a>
+    <% } %>
+    <% for (let i = 1; i <= totalPages; i++) { %>
+      <% if (i === currentPage) { %>
+      <span class="pagination__link is-on" aria-current="page"><%= i %></span>
+      <% } else { %>
+      <a class="pagination__link" href="<%= blogUrl(i, activeCategory) %>"><%= i %></a>
+      <% } %>
+    <% } %>
+    <% if (currentPage < totalPages) { %>
+    <a class="pagination__link pagination__link--dir" href="<%= blogUrl(currentPage + 1, activeCategory) %>" rel="next">Sonraki →</a>
+    <% } %>
+  </nav>
+  <% } %>
+</div>

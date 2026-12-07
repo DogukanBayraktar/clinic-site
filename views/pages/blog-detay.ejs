@@ -7,33 +7,75 @@
       <div class="post-meta-bar__info">
         <span class="tag"><%= p.category %></span>
         <time datetime="<%= p.date %>"><%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
+        <% if (p.updated && p.updated !== p.date) { %>
+        <span>· Güncelleme: <time datetime="<%= p.updated %>"><%= new Date(p.updated).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %></time></span>
+        <% } %>
         <span>· <%= p.minutes %> dk okuma</span>
       </div>
     </div>
 
     <div class="ph post-hero">
-      <img src="/images/blog.jpg" alt="<%= p.title %>">
+      <img src="/images/blog.jpg" alt="">
     </div>
 
     <div class="prose post-content">
-      <% p.body.forEach(par => { %>
-        <p><%= par %></p>
+      <% p.body.forEach(block => { %>
+        <% if (typeof block === 'string') { %>
+        <p><%= block %></p>
+        <% } else if (block.h) { %>
+        <h2><%= block.h %></h2>
+        <% } else if (block.ul) { %>
+        <ul class="post-list">
+          <% block.ul.forEach(li => { %><li><%= li %></li><% }) %>
+        </ul>
+        <% } else if (block.p) { %>
+        <p><%= block.p %></p>
+        <% } %>
       <% }) %>
     </div>
+
+    <% if (typeof relatedCat !== 'undefined' && relatedCat) { %>
+    <aside class="post-app">
+      <div>
+        <span class="post-app__eyebrow">İlgili uygulama</span>
+        <h2><%= relatedCat.name %></h2>
+        <p><%= relatedCat.text %></p>
+      </div>
+      <a class="btn btn-primary" href="/uygulamalar/<%= relatedCat.slug %>">Detayları İncele</a>
+    </aside>
+    <% } %>
+
+    <% if (p.faqs && p.faqs.length) { %>
+    <section class="post-faq" aria-labelledby="post-faq-title">
+      <h2 id="post-faq-title">Sık sorulan sorular</h2>
+      <div class="faq">
+        <% p.faqs.forEach(f => { %>
+        <details>
+          <summary><%= f.q %></summary>
+          <p><%= f.a %></p>
+        </details>
+        <% }) %>
+      </div>
+    </section>
+    <% } %>
 
     <aside class="post-disclaimer">
       <strong>Bilgilendirme:</strong> Bu yazı genel bilgilendirme amaçlıdır; kişisel muayene ve hekim değerlendirmesinin yerini tutmaz.
     </aside>
 
-    <% const others = posts.filter(x => x.slug !== p.slug).slice(0, 2); %>
-    <% if (others.length) { %>
+    <% if (related.length) { %>
     <div class="post-related">
-      <h2>Diğer yazılar</h2>
+      <h2>İlgili yazılar</h2>
       <div class="related">
-        <% others.forEach(x => { %>
+        <% related.forEach(x => { %>
         <a class="rel" href="/blog/<%= x.slug %>">
-          <h3><%= x.title %></h3>
-          <span><%= x.minutes %> dk okuma →</span>
+          <div class="ph rel__media"><img src="/images/blog.jpg" alt=""></div>
+          <div class="rel__body">
+            <span class="rel__eyebrow"><%= x.category %></span>
+            <h3><%= x.title %></h3>
+            <span class="rel__meta"><%= new Date(x.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %> · <%= x.minutes %> dk okuma</span>
+            <span class="rel__link">Yazıyı Oku <span aria-hidden="true">→</span></span>
+          </div>
         </a>
         <% }) %>
       </div>

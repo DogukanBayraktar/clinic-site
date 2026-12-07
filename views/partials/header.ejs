@@ -4,36 +4,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>
-    <%= title %>
-  </title>
-  <% const metaDesc=typeof description !=='undefined' ? description : `${cv.fullTitle} — ${site.hospital},
-    ${site.district}, ${site.city}. Kişiye özel değerlendirme ve şeffaf bilgilendirme ile estetik, rekonstrüktif ve
-    plastik cerrahi.`; %>
-    <meta name="description" content="<%= metaDesc %>">
-    <meta name="robots" content="index, follow">
-    <meta property="og:locale" content="tr_TR">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="<%= cv.fullTitle %>">
-    <meta property="og:title" content="<%= title %>">
-    <meta property="og:description" content="<%= metaDesc %>">
-    <% if (typeof schema !=='undefined' && schema) { %>
-      <script type="application/ld+json"><%- schema %></script>
-      <% } %>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="/css/design-system.css?v=<%= locals.v || 1 %>">
+  <title><%= title %></title>
+  <% const metaDesc = typeof description !== 'undefined' ? description : `${cv.fullTitle} — ${site.hospital}, ${site.district}, ${site.city}. Kişiye özel değerlendirme ve şeffaf bilgilendirme ile estetik, rekonstrüktif ve plastik cerrahi.`; %>
+  <% const shareImg = (typeof siteUrl !== 'undefined' ? siteUrl : '') + '/images/clinic.jpg'; %>
+  <meta name="description" content="<%= metaDesc %>">
+  <% if (typeof noindex !== 'undefined' && noindex) { %>
+  <meta name="robots" content="noindex, follow">
+  <% } else { %>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="<%= canonical %>">
+  <% } %>
+  <meta name="theme-color" content="#002D71">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="<%= cv.fullTitle %> — Blog" href="/rss.xml">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>">
+  <meta property="og:site_name" content="<%= cv.fullTitle %>">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= metaDesc %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:image" content="<%= shareImg %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="896">
+  <meta property="og:image:alt" content="<%= site.hospital %> — <%= site.district %>, <%= site.city %>">
+  <% if (typeof publishedTime !== 'undefined' && publishedTime) { %>
+  <meta property="article:published_time" content="<%= publishedTime %>">
+  <% } %>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= title %>">
+  <meta name="twitter:description" content="<%= metaDesc %>">
+  <meta name="twitter:image" content="<%= shareImg %>">
+  <% if (typeof schema !== 'undefined' && schema) { %>
+  <script type="application/ld+json"><%- schema %></script>
+  <% } %>
+  <link rel="stylesheet" href="/css/design-system.css?v=<%= locals.v || 1 %>">
 </head>
 
 <body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
   <header class="header">
     <div class="container header__in">
       <a href="/" class="brand">
         <%= site.doctor %><small>Plastik, Rekonstrüktif ve Estetik Cerrahi<%= site.credential %></small>
       </a>
-      <button class="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><span></span></button>
-      <nav class="nav" id="nav">
+      <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav class="nav" id="nav" aria-label="Ana menü">
         <a href="/">Anasayfa</a>
         <a href="/hakkimda">Hakkımda</a>
         <a href="/uygulamalar">Uygulamalar</a>
@@ -43,4 +59,4 @@
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main" tabindex="-1">

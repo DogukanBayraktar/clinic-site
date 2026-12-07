@@ -1,31 +1,29 @@
 <%- include('../partials/header') %>
 <%- include('../partials/pagehead', { heading: 'Blog', lead: 'Bilgilendirici yazılar ve güncel içerikler.' }) %>
-<nav class="subnav blog-filter" aria-label="Blog kategori filtresi"><div class="container">
-  <button type="button" class="chip is-on" data-filter="all">Tümü</button>
-  <% [...new Set(posts.map(p => p.category))].forEach(cat => { %>
-  <button type="button" class="chip" data-filter="<%= cat %>"><%= cat %></button>
+
+<% const blogUrl = (pageNo, cat) => {
+  const params = [];
+  if (cat) params.push('kategori=' + encodeURIComponent(cat));
+  if (pageNo > 1) params.push('sayfa=' + pageNo);
+  return '/blog' + (params.length ? '?' + params.join('&') : '');
+}; %>
+<% const allCount = blogCategories.reduce((n, c) => n + c.count, 0); %>
+
+<nav class="subnav blog-filter" aria-label="Blog kategori filtresi" data-blog-filter<%- searching ? ' hidden' : '' %>><div class="container">
+  <a class="chip <%= !activeCategory ? 'is-on' : '' %>" href="/blog"<%- !activeCategory ? ' aria-current="page"' : '' %>>Tümü <span class="chip__count"><%= allCount %></span></a>
+  <% blogCategories.forEach(cat => { %>
+  <a class="chip <%= activeCategory === cat.name ? 'is-on' : '' %>" href="<%= blogUrl(1, cat.name) %>"<%- activeCategory === cat.name ? ' aria-current="page"' : '' %>><%= cat.name %> <span class="chip__count"><%= cat.count %></span></a>
   <% }) %>
 </div></nav>
-<section class="section"><div class="container">
-  <div class="section-head reveal">
-    <h2>Son yazılar</h2>
-    <p>Süreç, bakım ve muayene ile ilgili genel bilgilendirmeler.</p>
-  </div>
-  <div class="grid grid--cats">
-    <% posts.forEach((p, i) => { %>
-    <a class="post-card <%= i === 0 ? 'post-card--featured' : '' %>" data-cat="<%= p.category %>" href="/blog/<%= p.slug %>">
-      <div class="ph post-card__media"><img src="/images/blog.jpg" alt="<%= p.title %>"></div>
-      <div class="post-card__body">
-        <div class="post-card__meta">
-          <span class="tag"><%= p.category %></span>
-          <time datetime="<%= p.date %>"><%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
-        </div>
-        <h3><%= p.title %></h3>
-        <p><%= p.excerpt %></p>
-        <span class="post-card__link">Yazıyı Oku <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <% }) %>
-  </div>
+
+<section class="section blog-list"><div class="container">
+  <form class="search search--blog" action="/blog" method="get" role="search" data-blog-search>
+    <label class="sr-only" for="blog-search">Blogda ara</label>
+    <input id="blog-search" type="search" name="q" value="<%= searchQuery %>" placeholder="Blogda ara: rinoplasti, iyileşme, DIEP…" autocomplete="off" data-blog-input>
+    <button type="submit" class="btn btn-primary">Ara</button>
+  </form>
+  <p class="sr-only" id="blog-live" role="status" aria-live="polite"></p>
+
+  <%- include('../partials/blog-results') %>
 </div></section>
 <%- include('../partials/footer') %>

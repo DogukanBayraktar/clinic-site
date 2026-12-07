@@ -1,9 +1,58 @@
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { heading: 'KVKK ve Gizlilik' }) %>
+<%- include('../partials/pagehead', { heading: 'KVKK Aydınlatma Metni', lead: 'Kişisel verilerinizin hangi amaçla, hangi hukuki sebebe dayanarak işlendiğini ve haklarınızı bu sayfada bulabilirsiniz.' }) %>
 <section class="section"><div class="container container--narrow prose">
-  <p class="note">Bu sayfanın metni örnektir. Yayına almadan önce bir hukuk danışmanı tarafından hazırlanmalı veya onaylanmalıdır.</p>
-  <h2>Toplanan veriler</h2><p>İletişim formunda yalnızca ad soyad, telefon, e-posta, ilgilenilen uygulama ve mesajınız alınır.</p>
-  <h2>Kullanım amacı</h2><p>Verileriniz yalnızca randevu ve bilgilendirme taleplerinizi yanıtlamak için kullanılır.</p>
-  <h2>Saklama ve haklarınız</h2><p>Saklama süresi ve KVKK kapsamındaki başvuru hakları burada belirtilecektir.</p>
+  <p class="note">Son güncelleme: <%= new Date(site.legalUpdatedAt).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' }) %></p>
+
+  <h2>1. Veri sorumlusu</h2>
+  <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu
+    <strong><%= cv.fullTitle %></strong>’dir. İletişim bilgileri: <%= site.address %> ·
+    Telefon: <a href="tel:<%= site.phone.replace(/\s/g,'') %>"><%= site.phone %></a> ·
+    E-posta: <a href="mailto:<%= site.email %>"><%= site.email %></a>.</p>
+
+  <h2>2. İşlenen kişisel veriler</h2>
+  <p>İletişim ve randevu formu aracılığıyla yalnızca şu veriler alınır: ad soyad, telefon numarası,
+    e-posta adresi (isteğe bağlı), ilgilendiğiniz uygulama ve mesajınız. Formda sağlık bilgilerinizi
+    paylaşmamanızı özellikle rica ederiz; bu bilgiler muayene sırasında ayrıca değerlendirilir.</p>
+
+  <h2>3. İşleme amaçları ve hukuki sebepler</h2>
+  <p>Verileriniz; randevu talebinizi yanıtlamak, sizinle iletişime geçmek ve talebinizi sonuçlandırmak
+    amacıyla işlenir. Bu işleme KVKK m.5/2-(c) (sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması)
+    ve m.5/2-(f) (meşru menfaat) hukuki sebeplerine dayanır. Formu doldurmanız bu metni okuduğunuz
+    anlamına gelir; onay kutucuğunu işaretleyerek verilerinizin belirtilen amaçla işlenmesine onay vermiş olursunuz.</p>
+
+  <h2>4. Toplama yöntemi</h2>
+  <p>Veriler, internet sitesindeki formun doldurulmasıyla elektronik ortamda toplanır. Kötüye kullanımı
+    önlemek amacıyla IP adresi yalnızca kısa süreli olarak (en fazla bir saat) sunucu belleğinde tutulur,
+    kalıcı olarak kaydedilmez.</p>
+
+  <h2>5. Aktarım</h2>
+  <p>Verileriniz; sitenin barındırılması ve teknik altyapısının sağlanması amacıyla hizmet aldığımız
+    tedarikçilerle ve yalnızca yetkili kamu kurum ve kuruluşlarının talebi hâlinde ilgili kurumlarla
+    paylaşılabilir. Veriler ticari amaçla üçüncü kişilerle paylaşılmaz. Sitede yer alan harita, Google
+    tarafından sağlanan bir gömme araçtır; harita yüklendiğinde Google’a teknik veriler (IP adresi gibi)
+    iletilebilir. Haritayı kullanmak zorunda değilsiniz; adres bilgisi sayfada ayrıca yer alır.</p>
+
+  <h2>6. Saklama süresi</h2>
+  <p>Randevu talebi verileri, talebin sonuçlandırılmasından itibaren en fazla <strong>1 yıl</strong>
+    saklanır ve süre sonunda silinir, yok edilir veya anonim hâle getirilir. Mevzuatta daha uzun bir
+    saklama süresi öngörülmesi hâlinde ilgili mevzuat hükümleri uygulanır.</p>
+
+  <h2>7. Çerezler</h2>
+  <p>Site, reklam veya analiz amacıyla çerez kullanmaz. Zorunlu teknik işleyiş dışında tarayıcınıza
+    çerez yerleştirilmez.</p>
+
+  <h2>8. KVKK m.11 kapsamındaki haklarınız</h2>
+  <p>Kişisel verilerinizle ilgili olarak; işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi
+    talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya
+    yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmiş olması hâlinde düzeltilmesini
+    isteme, KVKK’da öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin
+    aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi
+    suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara
+    uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+
+  <h2>9. Başvuru</h2>
+  <p>Haklarınıza ilişkin taleplerinizi yukarıdaki e-posta adresine veya yazılı olarak yukarıdaki adrese
+    iletebilirsiniz. Başvurularınız, niteliğine göre en kısa sürede ve en geç 30 gün içinde ücretsiz olarak
+    sonuçlandırılır.</p>
 </div></section>
 <%- include('../partials/footer') %>

@@ -59,7 +59,7 @@
         <ul class="showcase__list">
           <% categories.forEach((c, i)=> { %>
             <li><a href="/uygulamalar/<%= c.slug %>" class="<%= i === 0 ? 'is-active' : '' %>">
-                <div class="showcase__thumb ph"><img src="/images/clinic.jpg" alt="<%= c.name %>"></div>
+                <div class="showcase__thumb ph"><img src="/images/clinic.jpg" alt=""></div>
                 <span>
                   <%= c.name %>
                 </span><small>
@@ -72,7 +72,7 @@
           <% categories.forEach((c, i)=> { %>
             <a class="showcase__panel <%= i === 0 ? 'is-active' : '' %>" href="/uygulamalar/<%= c.slug %>"
               tabindex="-1">
-              <div class="ph"><img src="/images/clinic.jpg" alt="<%= c.name %>"></div>
+              <div class="ph"><img src="/images/clinic.jpg" alt=""></div>
               <div class="showcase__cap"><strong>
                   <%= c.name %>
                 </strong><span>Detayları İncele</span></div>
@@ -117,11 +117,11 @@
         <h2>Öncesi / Sonrası</h2>
         <p>Uygulamalara ait örnekleri slider ile inceleyebilirsiniz.</p>
       </div>
-      <div class="slider" data-slider>
-        <div class="compare-slider">
-          <% gallery.forEach(g=> { %>
-            <figure class="compare compare-slider__item reveal">
-              <div class="ph"><img src="/images/clinic.jpg" alt="<%= g.category %>"></div>
+      <div class="slider" data-slider data-label="Öncesi ve sonrası örnekleri">
+        <div class="compare-slider" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Öncesi ve sonrası örnekleri">
+          <% gallery.forEach((g, i)=> { %>
+            <figure class="compare compare-slider__item reveal" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= gallery.length %>: <%= g.category %>">
+              <div class="ph"><img src="/images/clinic.jpg" alt=""></div>
               <figcaption>
                 <%= g.category %>
               </figcaption>
@@ -144,9 +144,9 @@
       </div>
       <div class="rows stagger">
         <div>
-          <h3>Avrupa Board Yeterliliği ()</h3>
-          <p>Hacettepe Tıp ve Necmettin Erbakan Üniversitesi uzmanlığının ardından Gent Üniversitesi fellowship ve
-            uluslararası sertifikasyonu.</p>
+          <h3>Uluslararası Eğitim ve Deneyim</h3>
+          <p>Hacettepe Tıp ve Necmettin Erbakan Üniversitesi uzmanlığının ardından Gent Üniversitesi (Belçika)
+            fellowship programı ve uluslararası klinik deneyim.</p>
         </div>
         <div>
           <h3>Estetik ve Fonksiyon Dengesi</h3>
@@ -184,7 +184,7 @@
       <div class="grid grid--cats">
         <% posts.slice(0, 3).forEach((p, i)=> { %>
           <a class="post-card <%= i === 0 ? 'post-card--featured' : '' %>" href="/blog/<%= p.slug %>">
-            <div class="ph post-card__media"><img src="/images/blog.jpg" alt="<%= p.title %>"></div>
+            <div class="ph post-card__media"><img src="/images/blog.jpg" alt=""></div>
             <div class="post-card__body">
               <div class="post-card__meta">
                 <span class="tag">
@@ -216,20 +216,29 @@
         <h2>Süreci videolardan izleyin</h2>
         <p>Kısa bilgilendirme videolarını buradan, dilediğiniz sırayla izleyebilirsiniz.</p>
       </div>
-      <div class="slider video-slider-wrap" data-slider>
-        <div class="video-slider">
-          <% videos.forEach(v=> { %>
-            <figure class="video-slide reveal">
+      <div class="slider video-slider-wrap" data-slider data-label="Bilgilendirme videoları">
+        <div class="video-slider" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Bilgilendirme videoları">
+          <% videos.forEach((v, i)=> { %>
+            <figure class="video-slide reveal" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= videos.length %>: <%= v.title %>">
               <div class="video-stage">
-                <% if (v.videoUrl) { %>
-                  <video controls preload="metadata" src="<%= v.videoUrl %>" aria-label="<%= v.title %>"></video>
-                  <% } else { %>
-                    <div class="video-placeholder">
-                      <span class="video-placeholder__play" aria-hidden="true">▶</span>
-                      <strong>Video eklendiğinde burada oynatılacak</strong>
-                      <small>Panelden video yüklendiğinde bu alan otomatik güncellenir.</small>
-                    </div>
-                    <% } %>
+                <% if (v.youtubeId) { %>
+                  <iframe src="https://www.youtube-nocookie.com/embed/<%= v.youtubeId %>" title="<%= v.title %>"
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+                  <% } else if (v.videoUrl) { %>
+                    <video controls preload="metadata" src="<%= v.videoUrl %>" aria-label="<%= v.title %>"></video>
+                    <% } else { %>
+                      <div class="video-placeholder">
+                        <span class="video-placeholder__play" aria-hidden="true">▶</span>
+                        <strong>
+                          <%= v.title %>
+                        </strong>
+                        <small>
+                          <%= v.desc %>
+                        </small>
+                      </div>
+                      <% } %>
               </div>
             </figure>
             <% }) %>

@@ -17,22 +17,8 @@
     <p class="map__note"><%= site.address %></p>
   </div>
   <div id="randevu">
-    <% const fieldLabels = { name: 'Ad Soyad', phone: 'Telefon', email: 'E-posta', kvkk: 'KVKK onayı' }; %>
-    <% const errorList = Object.keys(errors).filter(k => k !== 'form' && fieldLabels[k]); %>
-
     <% if (ok) { %><div class="alert alert--ok" role="status">Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.</div><% } %>
     <% if (errors.form) { %><div class="alert alert--err" role="alert"><%= errors.form %></div><% } %>
-
-    <% if (errorList.length) { %>
-    <div class="form-summary" role="alert" tabindex="-1" id="form-summary">
-      <strong>Form gönderilemedi. Lütfen şu alanları kontrol edin:</strong>
-      <ul>
-        <% errorList.forEach(k => { %>
-        <li><a href="#f-<%= k %>"><%= fieldLabels[k] %></a>: <%= errors[k] %></li>
-        <% }) %>
-      </ul>
-    </div>
-    <% } %>
 
     <form method="post" action="/iletisim#randevu" class="form" novalidate>
       <input type="hidden" name="_csrf" value="<%= csrf %>">

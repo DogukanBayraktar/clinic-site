@@ -454,7 +454,7 @@ h4{font-size:1.05rem}
 }
 
 /* =========================================================
-   Arama, sayfalama, form özeti, slider odak
+   Sayfalama ve slider odak
    ========================================================= */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .btns{display:flex;flex-wrap:wrap;gap:var(--s2)}
@@ -487,11 +487,6 @@ h4{font-size:1.05rem}
 .post-app h2{font-size:1.4rem;margin:.35rem 0}
 .post-app p{color:var(--muted);margin:0}
 .post-app__eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
-
-.form-summary{background:#fdecea;color:#b42318;border:1px solid #f5c2c0;border-radius:var(--r-md);padding:var(--s2) var(--s3);margin-bottom:var(--s2)}
-.form-summary:focus{outline:3px solid var(--secondary);outline-offset:2px}
-.form-summary ul{margin:.5rem 0 0 1.1rem;display:grid;gap:.25rem}
-.form-summary a{color:#b42318;text-decoration:underline;font-weight:600}
 
 .compare-slider:focus-visible,.video-slider:focus-visible{outline:3px solid var(--secondary);outline-offset:4px;border-radius:var(--r-md)}
 .slider__btn:disabled{opacity:.35;cursor:not-allowed;transform:none}

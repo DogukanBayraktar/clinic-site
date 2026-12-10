@@ -118,10 +118,6 @@
   if (px && !reduce && matchMedia('(min-width: 901px)').matches) {
     addEventListener('scroll', () => { px.style.transform = `translateY(${Math.min(scrollY, 600) * .06}px)`; }, { passive: true });
   }
-
-  // Form hata özetine odağı taşı (sunucudan hata ile dönüldüğünde)
-  const formSummary = document.querySelector('#form-summary');
-  if (formSummary) formSummary.focus();
 })();
 
 // Anasayfa uygulamalar vitrini: üzerine gelinen/odaklanılan kategori görseli açılır

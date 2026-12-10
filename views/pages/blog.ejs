@@ -17,13 +17,6 @@
 </div></nav>
 
 <section class="section blog-list"><div class="container">
-  <form class="search search--blog" action="/blog" method="get" role="search" data-blog-search>
-    <label class="sr-only" for="blog-search">Blogda ara</label>
-    <input id="blog-search" type="search" name="q" value="<%= searchQuery %>" placeholder="Blogda ara: rinoplasti, iyileşme, DIEP…" autocomplete="off" data-blog-input>
-    <button type="submit" class="btn btn-primary">Ara</button>
-  </form>
-  <p class="sr-only" id="blog-live" role="status" aria-live="polite"></p>
-
   <%- include('../partials/blog-results') %>
 </div></section>
 <%- include('../partials/footer') %>

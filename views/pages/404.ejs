@@ -1,56 +1,14 @@
 <%- include('../partials/header') %>
-<%- include('../partials/pagehead', { heading: 'Sayfa bulunamadı', lead: 'Aradığınız sayfa taşınmış, adı değişmiş veya silinmiş olabilir.' }) %>
+<%- include('../partials/pagehead', { heading: '404 — Sayfa bulunamadı', lead: 'Aradığınız sayfa taşınmış, adresi değişmiş veya kaldırılmış olabilir.' }) %>
 
-<section class="section"><div class="container container--narrow">
-  <p>Aradığınız sayfa taşınmış olabilir. Anasayfaya dönebilir veya doğrudan iletişime geçebilirsiniz.</p>
+<section class="section"><div class="container container--narrow notfound">
+  <p>Endişelenmeyin; adresi kontrol edebilir ya da anasayfadan devam edebilirsiniz.</p>
   <div class="btns">
-    <a href="/" class="btn btn-primary">Anasayfaya dön</a>
+    <a href="/" class="btn btn-primary">Anasayfaya dön
+      <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
     <a href="/iletisim" class="btn btn-ghost">İletişim</a>
   </div>
 </div></section>
 
-<section class="section section--tint"><div class="container">
-  <div class="section-head">
-    <h2>Popüler uygulamalar</h2>
-    <p>En sık aranan tedavi başlıklarına doğrudan ulaşabilirsiniz.</p>
-  </div>
-  <div class="related">
-    <% popularCategories.forEach(c => { %>
-    <a class="rel" href="/uygulamalar/<%= c.slug %>">
-      <div class="ph rel__media"><img src="/images/clinic.jpg" alt=""></div>
-      <div class="rel__body">
-        <span class="rel__eyebrow">Uygulama</span>
-        <h3><%= c.name %></h3>
-        <span class="rel__meta"><%= (c.procedures || []).length %> işlem</span>
-        <span class="rel__link">Detayları İncele <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <% }) %>
-  </div>
-</div></section>
-
-<section class="section"><div class="container">
-  <div class="section-head">
-    <h2>Son blog yazıları</h2>
-    <p>Muayene öncesi merak edilenler için güncel bilgilendirmeler.</p>
-  </div>
-  <div class="grid grid--posts">
-    <% latestPosts.forEach(p => { %>
-    <a class="post-card" href="/blog/<%= p.slug %>">
-      <div class="ph post-card__media"><img src="/images/blog.jpg" alt=""></div>
-      <div class="post-card__body">
-        <div class="post-card__meta">
-          <span class="tag"><%= p.category %></span>
-          <time datetime="<%= p.date %>"><%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
-        </div>
-        <h3><%= p.title %></h3>
-        <p><%= p.excerpt %></p>
-        <span class="post-card__link">Yazıyı Oku <span aria-hidden="true">→</span></span>
-      </div>
-    </a>
-    <% }) %>
-  </div>
-</div></section>
-
-<%- include('../partials/cta') %>
 <%- include('../partials/footer') %>

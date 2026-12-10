@@ -36,16 +36,19 @@
 
     <form method="post" action="/iletisim#randevu" class="form" novalidate>
       <input type="hidden" name="_csrf" value="<%= csrf %>">
-      <label for="f-name">Ad Soyad<input id="f-name" name="name" value="<%= values.name || '' %>" required autocomplete="name"
+      <label for="f-name">Ad Soyad<input id="f-name" name="name" value="<%= values.name || '' %>" required autocomplete="name" minlength="3" maxlength="60"
+          pattern="[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû' \-]+" title="Yalnızca harf, boşluk, kesme işareti ve tire kullanın." placeholder="Ad Soyad"
           aria-invalid="<%= errors.name ? 'true' : 'false' %>"<% if (errors.name) { %> aria-describedby="err-name"<% } %>><% if (errors.name) { %><em id="err-name" role="alert"><%= errors.name %></em><% } %></label>
-      <label for="f-phone">Telefon<input id="f-phone" name="phone" type="tel" value="<%= values.phone || '' %>" required autocomplete="tel"
+      <label for="f-phone">Telefon<input id="f-phone" name="phone" type="tel" value="<%= values.phone || '' %>" required autocomplete="tel" inputmode="numeric" maxlength="17"
+          placeholder="555 555 55 55" pattern="0?5[0-9]{2} ?[0-9]{3} ?[0-9]{2} ?[0-9]{2}" title="Telefon numarasını 555 555 55 55 biçiminde giriniz."
           aria-invalid="<%= errors.phone ? 'true' : 'false' %>"<% if (errors.phone) { %> aria-describedby="err-phone"<% } %>><% if (errors.phone) { %><em id="err-phone" role="alert"><%= errors.phone %></em><% } %></label>
-      <label for="f-email">E-posta (isteğe bağlı)<input id="f-email" name="email" type="email" value="<%= values.email || '' %>" autocomplete="email"
+      <label for="f-email">E-posta (isteğe bağlı)<input id="f-email" name="email" type="email" value="<%= values.email || '' %>" autocomplete="email" maxlength="120"
+          placeholder="ornek@eposta.com" title="Geçerli bir e-posta adresi giriniz."
           aria-invalid="<%= errors.email ? 'true' : 'false' %>"<% if (errors.email) { %> aria-describedby="err-email"<% } %>><% if (errors.email) { %><em id="err-email" role="alert"><%= errors.email %></em><% } %></label>
       <label for="f-topic">İlgilendiğiniz uygulama
-        <select id="f-topic" name="topic" aria-label="İlgilendiğiniz uygulama"><option value="">Seçiniz</option>
+        <span class="select"><select id="f-topic" name="topic" aria-label="İlgilendiğiniz uygulama"><option value="">Seçiniz</option>
           <% categories.forEach(c => { %><option value="<%= c.name %>" <%= values.topic === c.name ? 'selected' : '' %>><%= c.name %></option><% }) %>
-        </select></label>
+        </select></span></label>
       <label for="f-message">Mesaj<textarea id="f-message" name="message" rows="4" aria-label="Mesajınız"><%= values.message || '' %></textarea>
         <small>Lütfen sağlık bilgilerinizi bu forma yazmayın; bunları muayenede paylaşabilirsiniz.</small></label>
       <div class="hp"><label>Web sitesi<input name="website" tabindex="-1" autocomplete="off"></label></div>

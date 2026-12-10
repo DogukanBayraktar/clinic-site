@@ -192,125 +192,34 @@
   });
 })();
 
-// Blog canlı arama: yazarken sunucudan yalnızca sonuç bölgesini getirir.
-// JS kapalıyken form normal şekilde gönderilir (progressive enhancement).
+// Footer yılı: yeni yılda otomatik güncellenir.
 (() => {
-  const form = document.querySelector('[data-blog-search]');
-  if (!form) return;
-  const input = form.querySelector('[data-blog-input]');
-  const filter = document.querySelector('[data-blog-filter]');
-  const live = document.getElementById('blog-live');
+  const y = document.getElementById('footer-year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+
+// Telefon alanı: 555 555 55 55 biçiminde otomatik formatlama.
+(() => {
+  const input = document.getElementById('f-phone');
   if (!input) return;
 
-  const MIN = 2;
-  const initialSearching = input.value.trim().length >= MIN;
-  const baseUrl = initialSearching ? '/blog' : location.pathname + location.search;
-  const cache = new Map();
-  let results = document.getElementById('blog-results');
-  if (!results) return;
-  if (!initialSearching) cache.set(baseUrl, results.outerHTML);
-
-  let timer = null;
-  let controller = null;
-  let requestId = 0;
-
-  const setChips = hidden => { if (filter) filter.hidden = hidden; };
-
-  const announce = el => {
-    if (!live) return;
-    const total = el && el.dataset ? el.dataset.total : '';
-    live.textContent = total === '' ? '' : `${total} yazı listeleniyor.`;
-  };
-
-  const paint = html => {
-    const current = document.getElementById('blog-results');
-    if (!current) return;
-    current.outerHTML = html;
-    results = document.getElementById('blog-results');
-    announce(results);
-  };
-
-  // Sunucu kısmi yanıtı desteklemiyorsa (eski süreç) tam sayfa dönebilir.
-  // Her durumda yalnızca sonuç bölgesini al; tüm sayfa asla sonuç alanına basılmaz.
-  const extractResults = html => {
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    const region = doc.getElementById('blog-results');
-    if (!region) throw new Error('Sonuç bölgesi bulunamadı');
-    return region.outerHTML;
-  };
-
-  const fetchPartial = url => new Promise((resolve, reject) => {
-    if (controller) controller.abort();
-    controller = new AbortController();
-    fetch(url, { headers: { 'X-Partial': '1' }, signal: controller.signal })
-      .then(res => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.text();
-      })
-      .then(extractResults)
-      .then(resolve, reject);
-  });
-
-  const run = async (value, { fallbackOnError = false } = {}) => {
-    const query = value.trim();
-    const searching = query.length >= MIN;
-    const url = searching ? '/blog?q=' + encodeURIComponent(query) : baseUrl;
-
-    if (!searching) {
-      setChips(false);
-      const cached = cache.get(url);
-      if (cached) {
-        paint(cached);
-        history.replaceState(null, '', url);
-        return;
-      }
-    } else {
-      setChips(true);
-    }
-
-    const id = ++requestId;
-    if (results) results.setAttribute('aria-busy', 'true');
-    if (live) live.textContent = 'Aranıyor…';
-
-    try {
-      const html = await fetchPartial(url);
-      if (id !== requestId) return;
-      paint(html);
-      cache.set(url, results.outerHTML);
-      history.replaceState(null, '', url);
-    } catch (err) {
-      if (err.name === 'AbortError' || id !== requestId) return;
-      // Canlı arama başarısızsa normal form gönderimine düş (JS'siz davranış).
-      if (fallbackOnError) {
-        HTMLFormElement.prototype.submit.call(form);
-        return;
-      }
-      if (live) live.textContent = 'Arama şu anda yüklenemedi. Formu göndererek tekrar deneyebilirsiniz.';
-      setChips(!searching);
-    } finally {
-      if (id === requestId && results) results.setAttribute('aria-busy', 'false');
-    }
+  const format = raw => {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.startsWith('90') && digits.length > 10) digits = digits.slice(2);
+    else if (digits.startsWith('0')) digits = digits.slice(1);
+    digits = digits.slice(0, 10);
+    return digits
+      .replace(/^(\d{3})(\d{0,3})(\d{0,2})(\d{0,2})$/, (m, a, b, c, d) =>
+        [a, b, c, d].filter(Boolean).join(' '))
+      .trim();
   };
 
   input.addEventListener('input', () => {
-    clearTimeout(timer);
-    const value = input.value;
-    timer = setTimeout(() => run(value), 250);
+    const atEnd = input.selectionStart === input.value.length;
+    input.value = format(input.value);
+    if (atEnd) input.setSelectionRange(input.value.length, input.value.length);
   });
 
-  // Tarayıcının yerleşik "temizle" düğmesi (Safari/Edge) için
-  input.addEventListener('search', () => {
-    clearTimeout(timer);
-    run(input.value);
-  });
-
-  // "Ara" düğmesi / Enter: sayfa yenilenmeden anında filtrele.
-  // Canlı arama desteklenmiyorsa form normal şekilde gönderilir.
-  if (window.fetch && window.DOMParser) {
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      clearTimeout(timer);
-      run(input.value, { fallbackOnError: true });
-    });
-  }
+  // Form ilk yüklendiğinde sunucudan gelen değeri de normalize et.
+  if (input.value) input.value = format(input.value);
 })();

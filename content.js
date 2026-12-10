@@ -35,8 +35,9 @@ const categories = [
       'Revizyon Burun Cerrahisi'
     ],
     overview: [
-      'Burun estetiği (rinoplasti), burnun yüzün diğer yapılarıyla olan oranını dengelerken aynı zamanda sağlıklı nefes alma fonksiyonunu korumayı veya iyileştirmeyi hedefleyen cerrahi bir işlemdir. Başarılı bir septorinoplasti planlamasında burun sırtı, burun ucu desteği, kıkırdak yapısı ve septum eğrilikleri birlikte değerlendirilir.',
-      'İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi bünyesinde gerçekleştirilen muayenede cilt kalınlığı, kıkırdak direnci ve solunum yolu anatomisi detaylı olarak incelenir. Kişinin yüz hatlarına doğal uyum sağlayan, uzun vadede yapısal desteğini koruyan cerrahi yöntemler (septal greft ve destek teknikleri dahil) hastayla şeffaf biçimde paylaşılır.'
+      'Burun estetiği (rinoplasti), burnun yüzün diğer yapılarıyla olan oranını dengelerken aynı zamanda sağlıklı nefes alma fonksiyonunu korumayı veya iyileştirmeyi hedefleyen cerrahi bir işlemdir. Op. Dr. Münür Selçuk Kendir, İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi bünyesinde burun estetiği değerlendirmelerini; yüz oranları, cilt yapısı, kıkırdak desteği ve hava yolu fonksiyonu birlikte ele alarak planlar.',
+      'Septorinoplasti planlamasında yalnızca burun sırtı veya burun ucu şekli değil, septum deviasyonu, burun içi daralmalar ve nefes alma şikayetleri de ayrıntılı olarak incelenir. Böylece estetik hedefler ile fonksiyonel ihtiyaçlar aynı cerrahi planda dengelenir. Gerekli görülen olgularda septal greft ve destek teknikleriyle burun yapısının uzun dönemde dengeli kalması amaçlanır.',
+      'Muayenede hastanın beklentileri, önceki ameliyat veya travma öyküsü, cilt kalınlığı ve yüz bütünü değerlendirilir; mümkün olan seçenekler, iyileşme süreci ve olası riskler açık şekilde konuşulur. Revizyon burun cerrahisi gereken olgularda da mevcut doku ve destek yapısı ayrıca analiz edilerek kişiye özel bir yol haritası oluşturulur.'
     ],
     faqs: [
       { q: 'Rinoplasti sonrası nefes alma problemleri de düzeltilebilir mi?', a: 'Evet. Septorinoplasti yaklaşımıyla dış görünüm planlanırken septum deviasyonu veya burun içi hava yolu darlıklarına yönelik fonksiyonel onarım aynı seansta değerlendirilebilir.' },
@@ -57,8 +58,9 @@ const categories = [
       'Kanser Sonrası Meme Rekonstrüksiyonu (DIEP Flep ve Prepektoral İmplant)'
     ],
     overview: [
-      'Meme cerrahisi hem estetik oranları iyileştirmeye yönelik işlemleri (büyütme, küçültme, dikleştirme) hem de meme kanseri cerrahisi sonrası meme dokusunun yeniden oluşturulmasını (meme rekonstrüksiyonu) kapsar. Her iki alanda da göğüs kafesi yapısı, meme dokusunun hacmi, cilt elastikiyeti ve hastanın beklentileri kişiye özel planlamayı belirler.',
-      'Özellikle onkolojik meme rekonstrüksiyonunda hastanın kendi dokusuyla yapılan serbest DIEP flep uygulamaları veya radyoterapi öyküsüne göre planlanan prepektoral implant ve yağ grefti destekli onarım yaklaşımları güncel literatür ışığında değerlendirilir. Amaç, vücut bütünlüğünü ve yaşam konforunu destekleyen doğal bir form elde etmektir.'
+      'Meme cerrahisi hem estetik oranları iyileştirmeye yönelik işlemleri (büyütme, küçültme, dikleştirme) hem de meme kanseri cerrahisi sonrası meme dokusunun yeniden oluşturulmasını (meme rekonstrüksiyonu) kapsar. Her iki alanda da göğüs kafesi yapısı, mevcut meme dokusunun hacmi, cilt elastikiyeti ve hastanın beklentileri kişiye özel planlamayı belirler.',
+      'İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi’nde yapılan muayenede meme asimetrisi, doku kalınlığı, meme başı konumu ve omuz-sırt ağrıları gibi fonksiyonel yakınmalar birlikte değerlendirilir. Meme büyütmede implant veya yağ enjeksiyonu seçenekleri; meme küçültmede ise alınacak doku miktarı ve iz planlaması hastayla birlikte belirlenir.',
+      'Onkolojik meme rekonstrüksiyonunda hastanın kendi dokusuyla yapılan serbest DIEP flep uygulamaları veya radyoterapi öyküsüne göre planlanan prepektoral implant ve yağ grefti destekli onarım yaklaşımları güncel literatür ışığında değerlendirilir. Amaç, vücut bütünlüğünü ve yaşam konforunu destekleyen doğal bir form elde etmektir. Tüm kararlar onkoloji ve genel cerrahi ekibiyle gerektiğinde birlikte alınır.'
     ],
     faqs: [
       { q: 'Meme rekonstrüksiyonu meme kanseri ameliyatıyla eş zamanlı yapılabilir mi?', a: 'Onkoloji ve genel cerrahi ekibinin değerlendirmesine göre uygun hastalarda eş zamanlı (anında) veya tedaviler tamamlandıktan sonra geç dönem meme onarımı planlanabilir.' },
@@ -79,8 +81,9 @@ const categories = [
       'Bişektomi (Yanak Estetiği) ve Çene Konturu'
     ],
     overview: [
-      'Yüz estetiği uygulamaları; zamanla oluşan doku sarkmalarını, göz kapağı fazlalıklarını veya doğumsal şekil farklılıklarını kişinin doğal mimik ve ifadesini bozmadan dengelemeyi amaçlar. Üst ve alt göz kapağı estetiği (blefaroplasti), yorgun ifadeyi azaltmanın yanında görme alanını daraltan kapak fazlalıklarında fonksiyonel fayda da sağlar.',
-      'Kepçe kulak düzeltimi (otoplasti), yüz germe ve yanak/çene kontur işlemleri İstanbul Acıbadem Atakent Hastanesi’nde hastanın yaş, kemik yapısı ve yumuşak doku özelliklerine göre planlanır.'
+      'Yüz estetiği uygulamaları; zamanla oluşan doku sarkmalarını, göz kapağı fazlalıklarını veya doğumsal şekil farklılıklarını kişinin doğal mimik ve ifadesini bozmadan dengelemeyi amaçlar. Op. Dr. Münür Selçuk Kendir, İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi’nde yüz estetiği planlamasını hastanın yaşı, cilt kalitesi, kemik yapısı ve yumuşak doku özelliklerine göre yapar.',
+      'Üst ve alt göz kapağı estetiği (blefaroplasti), yorgun ifadeyi azaltmanın yanında görme alanını daraltan kapak fazlalıklarında fonksiyonel fayda da sağlar. Yüz ve boyun germe cerrahisinde amaç, aşırı gerginlikten kaçınarak kişinin kendi yüz hatlarıyla uyumlu, doğal bir görünüm elde etmektir. Kepçe kulak estetiği (otoplasti) ise kulak kıkırdağının yeniden şekillendirilmesiyle dengeli bir kulak açısı hedefler.',
+      'Bişektomi ve çene konturu gibi yüz kontur işlemleri, yüzün alt üçte birlik bölümündeki oranları değerlendirerek planlanır. Muayenede cilt elastikiyeti, mimik hareketleri ve yara iyileşme eğilimi göz önünde bulundurulur; işlem seçenekleri, beklenen sonuç ve iyileşme takvimi hastayla şeffaf biçimde paylaşılır.'
     ],
     faqs: [
       { q: 'Göz kapağı estetiği (blefaroplasti) lokal anesteziyle yapılabilir mi?', a: 'Üst göz kapağı estetiği çoğu hastada lokal anestezi altında konforlu biçimde gerçekleştirilebilir; alt kapak veya kombine yüz işlemlerinde genel anestezi ya da sedasyon tercih edilebilir.' },
@@ -101,8 +104,9 @@ const categories = [
       'Kol Germe (Brakioplasti) ve Uyluk Germe'
     ],
     overview: [
-      'Vücut şekillendirme cerrahisi; doğum, belirgin kilo değişimleri veya yapısal bölgesel yağ birikimleri sonrasında ortaya çıkan form bozukluklarını ve deri fazlalıklarını gidermeye odaklanır. Bu işlemler kilo verme yöntemi değil, vücut konturunu dengelemeye yönelik cerrahi uygulamalardır.',
-      'Karın duvarı kas gevşekliğinin onarıldığı karın germe (abdominoplasti), bölgesel dirençli yağlara yönelik liposuction ve lipödem olgularında doku koruyucu yöntemler muayene bulgularına göre tek başına veya kombine biçimde planlanabilir.'
+      'Vücut şekillendirme cerrahisi; doğum, belirgin kilo değişimleri veya yapısal bölgesel yağ birikimleri sonrasında ortaya çıkan form bozukluklarını ve deri fazlalıklarını gidermeye odaklanır. Bu işlemler kilo verme yöntemi değil, vücut konturunu dengelemeye yönelik cerrahi uygulamalardır. İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi’nde planlama, kişinin genel sağlık durumu ve cilt elastikiyeti gözetilerek yapılır.',
+      'Karın duvarı kas gevşekliğinin onarıldığı karın germe (abdominoplasti), bölgesel dirençli yağlara yönelik liposuction ve lipödem olgularında doku koruyucu yöntemler muayene bulgularına göre tek başına veya kombine biçimde planlanabilir. Kol germe (brakioplasti) ve uyluk germe uygulamalarında iz yerleşimi ve deri fazlalığının dağılımı önceden değerlendirilir.',
+      'Liposuction; ultrason yardımlı yağ alma gibi seçeneklerle cilt kalitesi uygun bölgelerde kontur düzeltmeyi hedefler. Lipödemde ise ağrı, hassasiyet ve bölgesel yağ birikimi birlikte değerlendirilerek uygun hastalarda doku koruyucu cerrahi seçenekler konuşulur. Ameliyat sonrası korse kullanımı, lenfatik bakım ve kontroller iyileşme sürecinin parçası olarak hastaya anlatılır.'
     ],
     faqs: [
       { q: 'Liposuction ile karın germe arasındaki fark nedir?', a: 'Liposuction cilt elastikiyeti iyi olan bölgelerdeki yağ fazlalığını azaltır; karın germe ise hem fazla deriyi çıkarır hem de gevşemiş karın duvarı kaslarını onarır.' },
@@ -123,8 +127,9 @@ const categories = [
       'Kronik Yara Bakımı ve Travma Sonrası Onarım'
     ],
     overview: [
-      'Rekonstrüktif cerrahi ve mikrocerrahi; travma, tümör cerrahisi, yanık, diyabet veya doğumsal nedenlerle oluşan doku kayıplarının hem şekil hem de işlev açısından onarılmasını kapsar. Bu alanda mikroskop altında ince damar ve sinir onarımları ile vücudun farklı bölgelerinden doku aktarımları (flep cerrahisi) kritik rol oynar.',
-      'Belçika Gent Üniversitesi’ndeki uluslararası fellowship deneyimi ve onkoloji eğitim hastanesi geçmişiyle Op. Dr. Münür Selçuk Kendir; el yaralanmaları, Dupuytren kontraktürü, yumuşak doku defektleri, deri tümörleri ve zor iyileşen kronik yaraların yönetiminde kapsamlı rekonstrüktif çözümler sunmaktadır.'
+      'Rekonstrüktif cerrahi ve mikrocerrahi; travma, tümör cerrahisi, yanık, diyabet veya doğumsal nedenlerle oluşan doku kayıplarının hem şekil hem de işlev açısından onarılmasını kapsar. Bu alanda mikroskop altında ince damar ve sinir onarımları ile vücudun farklı bölgelerinden doku aktarımları (flep cerrahisi) kritik rol oynar. İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi bünyesinde bu süreçler multidisipliner yaklaşımla yürütülür.',
+      'Belçika Gent Üniversitesi’ndeki uluslararası fellowship deneyimi ve onkoloji eğitim hastanesi geçmişiyle Op. Dr. Münür Selçuk Kendir; el yaralanmaları, Dupuytren kontraktürü, yumuşak doku defektleri, deri tümörleri ve zor iyileşen kronik yaraların yönetiminde kapsamlı rekonstrüktif çözümler sunmaktadır.',
+      'Serbest flep onarımlarında damar ve sinir devamlılığının sağlanması, yara iyileşmesi ve fonksiyonel geri dönüş açısından belirleyicidir. El cerrahisinde tendon, sinir ve eklem yaralanmalarının erken dönemde değerlendirilmesi; gerektiğinde kontrollü rehabilitasyonla desteklenmesi fonksiyonel kazanımı artırır. Deri tümörlerinde ise onkolojik güvenlik önceliği korunarak estetik açıdan kabul edilebilir onarım planlanır.'
     ],
     faqs: [
       { q: 'Rekonstrüktif cerrahi ile estetik cerrahi arasındaki fark nedir?', a: 'Estetik cerrahi normal anatomik yapıların görünümünü iyileştirmeyi hedeflerken; rekonstrüktif cerrahi hastalık, tümör, kaza veya doğumsal nedenlerle bozulan doku ve organ fonksiyonlarını onarmaya odaklanır.' },
@@ -145,8 +150,9 @@ const categories = [
       'Kişiye Özel Cilt Gençleştirme Planlaması'
     ],
     overview: [
-      'Medikal estetik uygulamalar, cerrahi müdahale gerektirmeyen durumlarda yüz ifadesini koruyarak dinlenmiş bir görünüm sağlamayı veya cilt kalitesini desteklemeyi hedefler. Botulinum toksin ve dermal dolgu uygulamalarında yüz anatomisine ve kas dinamiklerine hakimiyet, doğal sonuçların anahtarıdır.',
-      'Tüm enjeksiyon ve cilt uygulamaları muayene sonrası kişinin ihtiyacına göre planlanır; gereksiz veya abartılı müdahalelerden kaçınılarak güvenli ürün ve doğru anatomik katman prensibiyle uygulanır.'
+      'Medikal estetik uygulamalar, cerrahi müdahale gerektirmeyen durumlarda yüz ifadesini koruyarak dinlenmiş bir görünüm sağlamayı veya cilt kalitesini desteklemeyi hedefler. Botulinum toksin ve dermal dolgu uygulamalarında yüz anatomisine ve kas dinamiklerine hakimiyet, doğal sonuçların anahtarıdır. İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi’nde uygulamalar plastik cerrahi uzmanı değerlendirmesiyle planlanır.',
+      'Tüm enjeksiyon ve cilt uygulamaları muayene sonrası kişinin ihtiyacına göre planlanır; gereksiz veya abartılı müdahalelerden kaçınılarak güvenli ürün ve doğru anatomik katman prensibiyle uygulanır. Mimik kırışıklıkları için botulinum toksin, hacim kaybı ve kontur düzeltme için hiyalüronik asit dolgu, cilt ve saç kalitesi desteği için PRP seçenekleri kişiye göre değerlendirilir.',
+      'Uygulama öncesinde alerji öyküsü, kullanılan ilaçlar ve cilt durumu gözden geçirilir; beklenen etki süresi, olası yan etkiler ve kontrol aralıkları hastaya açıklanır. Amaç, kişinin kendi ifadesini koruyan ölçülü ve güvenli bir görünüm elde etmektir.'
     ],
     faqs: [
       { q: 'Botoks ve dolgu uygulamaları ne kadar sürer?', a: 'Klinik ortamında genellikle 15–30 dakika içinde tamamlanır; çoğu kişi aynı gün günlük rutinine dönebilir.' },

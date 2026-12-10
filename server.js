@@ -130,7 +130,6 @@ app.get('/uygulamalar', page('uygulamalar', 'Uygulamalar ve Tedaviler', {
 app.get('/uygulamalar/:slug', (req, res, next) => {
   const c = categories.find(x => x.slug === req.params.slug);
   if (!c) return next();
-  const cases = gallery.filter(g => g.category === c.name).slice(0, 2);
   res.render('pages/uygulama-detay', {
     title: t(c.seoTitle || c.name),
     description: c.seoDescription || c.text,
@@ -147,8 +146,7 @@ app.get('/uygulamalar/:slug', (req, res, next) => {
       faqSchema(c.faqs || []),
       breadcrumbSchema([['Anasayfa', '/'], ['Uygulamalar', '/uygulamalar'], [c.name, '/uygulamalar/' + c.slug]])
     ])),
-    c,
-    cases: cases.length ? cases : gallery.slice(0, 2)
+    c
   });
 });
 
@@ -300,35 +298,6 @@ app.get('/arama', (req, res) => {
   res.redirect(301, '/blog' + (q ? '?q=' + encodeURIComponent(q) : ''));
 });
 
-// ---------------- RSS ----------------
-app.get('/rss.xml', (req, res) => {
-  const items = posts.map(p => {
-    const pubDate = new Date(p.date + 'T09:00:00+03:00').toUTCString();
-    return `    <item>
-      <title><![CDATA[${p.title}]]></title>
-      <link>${absUrl('/blog/' + p.slug)}</link>
-      <guid isPermaLink="true">${absUrl('/blog/' + p.slug)}</guid>
-      <pubDate>${pubDate}</pubDate>
-      <category><![CDATA[${p.category}]]></category>
-      <description><![CDATA[${p.excerpt}]]></description>
-    </item>`;
-  }).join('\n');
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title><![CDATA[${cv.fullTitle} — Bilgilendirme ve Blog]]></title>
-    <link>${siteUrl}/blog</link>
-    <description><![CDATA[${site.doctor} tarafından hazırlanan bilgilendirme yazıları.]]></description>
-    <language>tr-TR</language>
-    <lastBuildDate>${new Date(posts[0] && posts[0].updated ? posts[0].updated : posts[0].date).toUTCString()}</lastBuildDate>
-    <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
-${items}
-  </channel>
-</rss>`;
-  res.type('application/rss+xml').set('Cache-Control', 'public, max-age=3600').send(xml);
-});
-
 app.get('/kvkk', page('kvkk', 'KVKK ve Gizlilik', {
   description: `${cv.fullTitle} tarafından iletişim formu aracılığıyla toplanan kişisel verilerin işlenmesine ilişkin KVKK aydınlatma metni.`,
   schema: toJsonLd(breadcrumbSchema([['Anasayfa', '/'], ['KVKK ve Gizlilik', '/kvkk']]))
@@ -400,9 +369,33 @@ app.post('/iletisim', async (req, res) => {
     errors.form = 'Form oturumu doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin.';
     return iletisimPage(res, 400, { values, errors });
   }
-  if (values.name.length < 3) errors.name = 'Ad soyad giriniz.';
-  if (!/^[0-9+()\s-]{10,20}$/.test(values.phone)) errors.phone = 'Geçerli bir telefon numarası giriniz.';
-  if (values.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email)) errors.email = 'Geçerli bir e-posta giriniz.';
+
+  // Ad soyad: yalnızca harf, boşluk, kesme işareti ve tire
+  const namePattern = /^[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû' -]+$/;
+  const nameLetters = (values.name.match(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]/g) || []).length;
+  if (values.name.length < 3 || values.name.length > 60 || !namePattern.test(values.name) || nameLetters < 2) {
+    errors.name = 'Ad soyadı yalnızca harflerden oluşmalıdır (en az 2 harf).';
+  }
+
+  // Telefon: 555 555 55 55 biçimi (10 hane, 5 ile başlar)
+  const phoneDigits = values.phone.replace(/\D/g, '');
+  const national = phoneDigits.length === 12 && phoneDigits.startsWith('90')
+    ? phoneDigits.slice(2)
+    : (phoneDigits.length === 11 && phoneDigits.startsWith('0') ? phoneDigits.slice(1) : phoneDigits);
+  if (!/^5\d{9}$/.test(national)) {
+    errors.phone = 'Telefon numarasını 555 555 55 55 biçiminde giriniz.';
+  } else {
+    values.phone = national.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+  }
+
+  // E-posta: isteğe bağlı, girilirse @ ve alan adı zorunlu
+  if (values.email) {
+    values.email = values.email.toLocaleLowerCase('tr-TR');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) {
+      errors.email = 'Geçerli bir e-posta adresi giriniz (ör. ad@site.com).';
+    }
+  }
+
   if (!b.kvkk) errors.kvkk = 'Aydınlatma metnini onaylamanız gerekir.';
   if (Object.keys(errors).length) return iletisimPage(res, 400, { values, errors });
 
@@ -442,11 +435,9 @@ app.get('/sitemap.xml', (req, res) => {
 app.get('/favicon.ico', (req, res) => res.redirect(301, '/favicon.svg'));
 
 app.use((req, res) => res.status(404).render('pages/404', {
-  title: t('Sayfa bulunamadı'),
-  description: 'Aradığınız sayfa taşınmış ya da silinmiş olabilir. Popüler uygulamalara ve son blog yazılarına göz atabilirsiniz.',
-  noindex: true,
-  popularCategories: categories,
-  latestPosts: posts.slice(0, 3)
+  title: t('Sayfa bulunamadı (404)'),
+  description: 'Aradığınız sayfa taşınmış, adresi değişmiş veya kaldırılmış olabilir.',
+  noindex: true
 }));
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {

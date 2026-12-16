@@ -16,37 +16,13 @@
       </div>
       <div class="hero__media" data-parallax>
         <div class="arch">
-          <div class="ph"><img src="/images/doctor.jpg" alt="<%= site.doctor %>"></div>
+          <div class="ph"><img src="/images/selcuk-hero.jpg?v=3" alt="<%= site.doctor %>"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--tint after-hero">
-    <div class="container split">
-      <div class="reveal">
-        <div class="ph"><img src="/images/doctor.jpg" alt="<%= site.doctor %>"></div>
-      </div>
-      <div class="reveal">
-        <h2>
-          <%= cv.fullTitle %>
-        </h2>
-        <p class="lead">
-          <%= site.specialty %>
-        </p>
-        <ul class="facts">
-          <% cv.highlights.forEach(item=> { %>
-            <li>
-              <%= item %>
-            </li>
-            <% }) %>
-        </ul>
-        <a href="/hakkimda" class="btn btn-ghost">Özgeçmiş ve Detayları Gör</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="uygulamalar">
+  <section class="section after-hero" id="uygulamalar">
     <div class="container">
       <div class="section-head section-head--row reveal">
         <div>
@@ -78,6 +54,66 @@
                 </strong><span>Detayları İncele</span></div>
             </a>
             <% }) %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container split">
+      <div class="reveal">
+        <div class="ph"><img src="/images/selcuk-hoca.jpg?v=3" alt="<%= site.doctor %>"></div>
+      </div>
+      <div class="reveal">
+        <h2>
+          <%= cv.fullTitle %>
+        </h2>
+        <p class="lead">
+          <%= site.specialty %>
+        </p>
+        <ul class="facts">
+          <% cv.highlights.forEach(item=> { %>
+            <li>
+              <%= item %>
+            </li>
+            <% }) %>
+        </ul>
+        <a href="/hakkimda" class="btn btn-ghost">Özgeçmiş ve Detayları Gör</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container why-split">
+      <div class="section-head reveal">
+        <h2>Neden Op. Dr. Münür Selçuk Kendir?</h2>
+        <p>Estetik beklentiyi sağlık, fonksiyon ve bilimsel kanıtla birleştiren cerrahi yaklaşım.</p>
+      </div>
+      <div class="rows stagger">
+        <div>
+          <h3>Uluslararası Eğitim ve Deneyim</h3>
+          <p>Hacettepe Tıp ve Necmettin Erbakan Üniversitesi uzmanlığının ardından Gent Üniversitesi (Belçika)
+            fellowship programı ve uluslararası klinik deneyim.</p>
+        </div>
+        <div>
+          <h3>Estetik ve Fonksiyon Dengesi</h3>
+          <p>Rinoplastide nefes alma sağlığı, meme ve el cerrahisinde doku fonksiyonu her zaman estetik oranlarla
+            birlikte planlanır.</p>
+        </div>
+        <div>
+          <h3>Akademik ve Güncel Teknikler</h3>
+          <p>SCI indeksli dergilerde yayımlanmış bilimsel çalışmalar, DIEP flep ve mikrocerrahi alanındaki güncel
+            cerrahi yöntemler.</p>
+        </div>
+        <div>
+          <h3>Tam Donanımlı Hastane Altyapısı</h3>
+          <p>İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi ameliyathane ve klinik imkanlarıyla güvenli tedavi
+            süreci.</p>
+        </div>
+        <div>
+          <h3>Şeffaf ve Kişiye Özel Planlama</h3>
+          <p>İlk muayenede uygulanabilecek seçenekler, alternatifler, iyileşme takvimi ve olası riskler açıkça
+            paylaşılır.</p>
         </div>
       </div>
     </div>
@@ -136,79 +172,6 @@
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="container why-split">
-      <div class="section-head reveal">
-        <h2>Neden Op. Dr. Münür Selçuk Kendir?</h2>
-        <p>Estetik beklentiyi sağlık, fonksiyon ve bilimsel kanıtla birleştiren cerrahi yaklaşım.</p>
-      </div>
-      <div class="rows stagger">
-        <div>
-          <h3>Uluslararası Eğitim ve Deneyim</h3>
-          <p>Hacettepe Tıp ve Necmettin Erbakan Üniversitesi uzmanlığının ardından Gent Üniversitesi (Belçika)
-            fellowship programı ve uluslararası klinik deneyim.</p>
-        </div>
-        <div>
-          <h3>Estetik ve Fonksiyon Dengesi</h3>
-          <p>Rinoplastide nefes alma sağlığı, meme ve el cerrahisinde doku fonksiyonu her zaman estetik oranlarla
-            birlikte planlanır.</p>
-        </div>
-        <div>
-          <h3>Akademik ve Güncel Teknikler</h3>
-          <p>SCI indeksli dergilerde yayımlanmış bilimsel çalışmalar, DIEP flep ve mikrocerrahi alanındaki güncel
-            cerrahi yöntemler.</p>
-        </div>
-        <div>
-          <h3>Tam Donanımlı Hastane Altyapısı</h3>
-          <p>İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi ameliyathane ve klinik imkanlarıyla güvenli tedavi
-            süreci.</p>
-        </div>
-        <div>
-          <h3>Şeffaf ve Kişiye Özel Planlama</h3>
-          <p>İlk muayenede uygulanabilecek seçenekler, alternatifler, iyileşme takvimi ve olası riskler açıkça
-            paylaşılır.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="blog-vitrin">
-    <div class="container">
-      <div class="section-head section-head--row reveal">
-        <div>
-          <h2>Blog</h2>
-          <p>Muayene öncesi merak ettikleriniz için kısa bilgilendirmeler.</p>
-        </div>
-        <a href="/blog" class="btn btn-ghost">Tüm Yazılar</a>
-      </div>
-      <div class="grid grid--cats">
-        <% posts.slice(0, 3).forEach((p, i)=> { %>
-          <a class="post-card <%= i === 0 ? 'post-card--featured' : '' %>" href="/blog/<%= p.slug %>">
-            <div class="ph post-card__media"><img src="/images/blog.jpg" alt=""></div>
-            <div class="post-card__body">
-              <div class="post-card__meta">
-                <span class="tag">
-                  <%= p.category %>
-                </span>
-                <time datetime="<%= p.date %>">
-                  <%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric' , month: 'long' , year: 'numeric' })
-                    %>
-                </time>
-              </div>
-              <h3>
-                <%= p.title %>
-              </h3>
-              <p>
-                <%= p.excerpt %>
-              </p>
-              <span class="post-card__link">Yazıyı Oku <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-          <% }) %>
-      </div>
-    </div>
-  </section>
-
   <section class="video-band" id="video">
     <div class="container">
       <div class="section-head section-head--light reveal">
@@ -251,7 +214,7 @@
     </div>
   </section>
 
-  <section class="section" id="sss">
+  <section class="section section--tint" id="sss">
     <div class="container why-split">
       <div class="section-head reveal">
         <h2>Sık sorulan sorular</h2>
@@ -267,6 +230,43 @@
               <%= f.a %>
             </p>
           </details>
+          <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="blog-vitrin">
+    <div class="container">
+      <div class="section-head section-head--row reveal">
+        <div>
+          <h2>Blog</h2>
+          <p>Muayene öncesi merak ettikleriniz için kısa bilgilendirmeler.</p>
+        </div>
+        <a href="/blog" class="btn btn-ghost">Tüm Yazılar</a>
+      </div>
+      <div class="grid grid--cats">
+        <% posts.slice(0, 3).forEach((p, i)=> { %>
+          <a class="post-card <%= i === 0 ? 'post-card--featured' : '' %>" href="/blog/<%= p.slug %>">
+            <div class="ph post-card__media"><img src="/images/blog.jpg" alt=""></div>
+            <div class="post-card__body">
+              <div class="post-card__meta">
+                <span class="tag">
+                  <%= p.category %>
+                </span>
+                <time datetime="<%= p.date %>">
+                  <%= new Date(p.date).toLocaleDateString('tr-TR', { day: 'numeric' , month: 'long' , year: 'numeric' })
+                    %>
+                </time>
+              </div>
+              <h3>
+                <%= p.title %>
+              </h3>
+              <p>
+                <%= p.excerpt %>
+              </p>
+              <span class="post-card__link">Yazıyı Oku <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
           <% }) %>
       </div>
     </div>

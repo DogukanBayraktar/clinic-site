@@ -57,7 +57,7 @@ const physicianSchema = {
   '@id': absUrl('/#physician'),
   name: cv.fullTitle,
   url: absUrl('/hakkimda'),
-  image: absUrl('/images/doctor.jpg'),
+  image: absUrl('/images/selcuk-hoca.jpg'),
   medicalSpecialty: 'PlasticSurgery',
   description: `${site.specialty}. ${site.hospital}, ${site.district}, ${site.city}.`,
   telephone: site.phone,

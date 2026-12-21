@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %></title>
   <% const metaDesc = typeof description !== 'undefined' ? description : `${cv.fullTitle} — ${site.hospital}, ${site.district}, ${site.city}. Kişiye özel değerlendirme ve şeffaf bilgilendirme ile estetik, rekonstrüktif ve plastik cerrahi.`; %>
-  <% const shareImg = (typeof siteUrl !== 'undefined' ? siteUrl : '') + '/images/clinic.jpg'; %>
+  <% const shareImg = (typeof siteUrl !== 'undefined' ? siteUrl : '') + (site.clinicImage || '/images/clinic.jpg'); %>
   <meta name="description" content="<%= metaDesc %>">
   <% if (typeof noindex !== 'undefined' && noindex) { %>
   <meta name="robots" content="noindex, follow">
@@ -15,8 +15,8 @@
   <link rel="canonical" href="<%= canonical %>">
   <% } %>
   <meta name="theme-color" content="#002D71">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="<%= site.faviconImage || '/favicon.svg' %>">
+  <link rel="apple-touch-icon" href="<%= site.faviconImage || '/apple-touch-icon.png' %>">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="<%= typeof ogType !== 'undefined' ? ogType : 'website' %>">
   <meta property="og:site_name" content="<%= cv.fullTitle %>">
@@ -45,7 +45,10 @@
   <header class="header">
     <div class="container header__in">
       <a href="/" class="brand">
-        <%= site.doctor %><small>Plastik, Rekonstrüktif ve Estetik Cerrahi<%= site.credential %></small>
+        <% if (site.logoImage) { %><img src="<%= site.logoImage %>" alt="<%= site.doctor %>" class="brand__logo"><% } %>
+        <% if (!site.logoImage || !site.logoOnly) { %>
+        <span class="brand__text"><%= site.doctor %><small>Plastik, Rekonstrüktif ve Estetik Cerrahi<%= site.credential %></small></span>
+        <% } %>
       </a>
       <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><span></span></button>
       <nav class="nav" id="nav" aria-label="Ana menü">

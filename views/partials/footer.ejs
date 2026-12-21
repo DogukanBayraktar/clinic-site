@@ -3,6 +3,7 @@
   <div class="container">
     <div class="footer__grid">
       <div>
+        <% if (site.logoImage) { %><img src="<%= site.logoImage %>" alt="<%= site.doctor %>" class="footer__logo"><% } %>
         <h3><%= site.doctor %></h3>
         <p><%= site.specialty %><% if (site.credential) { %> <%= site.credential %><% } %></p>
       </div>

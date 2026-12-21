@@ -1,0 +1,409 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Site Ayarları ve Güvenlik</h2>
+    <p>İletişim bilgileri, varsayılan görseller, KVKK, yönetici hesapları, yedekleme ve işlem kayıtları.</p>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Ayar sekmeleri">
+  <a href="/admin/ayarlar?tab=genel" class="tab <%= tab === 'genel' ? 'is-on' : '' %>">Genel &amp; İletişim</a>
+  <a href="/admin/ayarlar?tab=seo" class="tab <%= tab === 'seo' ? 'is-on' : '' %>">Logo, Görseller &amp; SEO</a>
+  <a href="/admin/ayarlar?tab=kvkk" class="tab <%= tab === 'kvkk' ? 'is-on' : '' %>">KVKK &amp; Yasal</a>
+  <a href="/admin/ayarlar?tab=guvenlik" class="tab <%= tab === 'guvenlik' ? 'is-on' : '' %>">Hesap &amp; Güvenlik</a>
+  <a href="/admin/ayarlar?tab=yedek" class="tab <%= tab === 'yedek' ? 'is-on' : '' %>">Yedekleme</a>
+  <a href="/admin/ayarlar?tab=kayitlar" class="tab <%= tab === 'kayitlar' ? 'is-on' : '' %>">İşlem Kayıtları</a>
+</nav>
+
+<% if (tab === 'genel') { %>
+<form method="post" action="/admin/ayarlar/genel" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="card__head"><h3>Klinik ve İletişim Bilgileri</h3><small>Header, Footer, İletişim, KVKK ve JSON-LD şemalarında kullanılır</small></div>
+  <div class="card__body form-grid">
+    <div class="form-row-2">
+      <div class="field">
+        <label for="s-doc">Doktor Adı / Başlık</label>
+        <input id="s-doc" name="doctor" class="input" required value="<%= site.doctor %>">
+      </div>
+      <div class="field">
+        <label for="s-cred">Ek Ünvan / Credential (Opsiyonel)</label>
+        <input id="s-cred" name="credential" class="input" value="<%= site.credential || '' %>" placeholder="Ör. , MD">
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="field">
+        <label for="s-spec">Uzmanlık Alanı</label>
+        <input id="s-spec" name="specialty" class="input" value="<%= site.specialty %>">
+      </div>
+      <div class="field">
+        <label for="s-hosp">Hastane / Klinik Adı</label>
+        <input id="s-hosp" name="hospital" class="input" value="<%= site.hospital %>">
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="field">
+        <label for="s-phone">Telefon</label>
+        <input id="s-phone" name="phone" class="input" value="<%= site.phone %>">
+      </div>
+      <div class="field">
+        <label for="s-wa">WhatsApp (Sadece rakam)</label>
+        <input id="s-wa" name="whatsapp" class="input" value="<%= site.whatsapp %>" placeholder="905539845500">
+      </div>
+      <div class="field">
+        <label for="s-mail">E-posta</label>
+        <input id="s-mail" name="email" type="email" class="input" value="<%= site.email %>">
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="field">
+        <label for="s-city">İl</label>
+        <input id="s-city" name="city" class="input" value="<%= site.city %>">
+      </div>
+      <div class="field">
+        <label for="s-dist">İlçe</label>
+        <input id="s-dist" name="district" class="input" value="<%= site.district %>">
+      </div>
+    </div>
+    <div class="field">
+      <label for="s-street">Sokak / Bina Adresi (Schema için)</label>
+      <input id="s-street" name="street" class="input" value="<%= site.street %>">
+    </div>
+    <div class="field">
+      <label for="s-addr">Tam Adres (Sayfada ve Google Haritada görünür)</label>
+      <input id="s-addr" name="address" class="input" value="<%= site.address %>">
+    </div>
+    <div class="form-row-3">
+      <div class="field">
+        <label for="s-hlabel">Çalışma Günleri Etiketi</label>
+        <input id="s-hlabel" name="hoursLabel" class="input" value="<%= site.openingHours.label %>">
+      </div>
+      <div class="field">
+        <label for="s-opens">Açılış Saati</label>
+        <input id="s-opens" name="opens" type="time" class="input" value="<%= site.openingHours.opens %>">
+      </div>
+      <div class="field">
+        <label for="s-closes">Kapanış Saati</label>
+        <input id="s-closes" name="closes" type="time" class="input" value="<%= site.openingHours.closes %>">
+      </div>
+    </div>
+    <div class="field">
+      <label for="s-hours">Görünen Çalışma Saatleri Metni</label>
+      <input id="s-hours" name="hours" class="input" value="<%= site.hours %>">
+    </div>
+    <div class="field">
+      <span class="field__label">Açık Günler (Google Schema)</span>
+      <div class="days-grid">
+        <% const dayLabels = [['Monday','Pazartesi'],['Tuesday','Salı'],['Wednesday','Çarşamba'],['Thursday','Perşembe'],['Friday','Cuma'],['Saturday','Cumartesi'],['Sunday','Pazar']]; %>
+        <% dayLabels.forEach(([val, lbl]) => { %>
+        <label class="day-pill">
+          <input type="checkbox" name="days" value="<%= val %>" <%= (site.openingHours.days || []).includes(val) ? 'checked' : '' %>>
+          <span><%= lbl %></span>
+        </label>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+  <div class="card__foot">
+    <span class="muted">Tüm değişiklikler anında sitede ve JSON-LD verilerinde aktif olur.</span>
+    <button type="submit" class="btn btn-primary">Ayarları Kaydet</button>
+  </div>
+</form>
+<% } %>
+
+<% if (tab === 'seo') { %>
+<form method="post" action="/admin/ayarlar/seo" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="card__head"><h3>Logo, Marka İkonu &amp; Varsayılan Görseller</h3><small>Header, footer, admin paneli ve tarayıcı sekmesinde kullanılır</small></div>
+  <div class="card__body form-grid">
+    <div class="grid-2">
+      <div class="picker" data-picker="image">
+        <label class="field__label">Site Logosu (Header / Footer / Panel)</label>
+        <div class="picker__preview picker__preview--logo" data-picker-preview>
+          <% if (site.logoImage) { %><img src="<%= site.logoImage %>" alt="Site logosu"><% } else { %><span>Logo yok (metin başlık kullanılıyor)</span><% } %>
+        </div>
+        <input name="logoImage" class="input input--sm" data-picker-input value="<%= site.logoImage || '' %>" placeholder="Ör. /uploads/logo.png (PNG/WebP önerilir)">
+        <div class="flex-gap">
+          <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+          <button type="button" class="btn btn-ghost btn-sm" data-picker-upload>Yükle</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-picker-open>Seç</button>
+          <button type="button" class="btn btn-danger btn-sm" data-picker-clear>Kaldır</button>
+        </div>
+        <label class="check-line mt-1">
+          <input type="checkbox" name="logoOnly" value="1" <%= site.logoOnly ? 'checked' : '' %>>
+          <span>Header’da yalnızca logoyu göster (doktor adı metnini gizle)</span>
+        </label>
+        <small>Şeffaf arka planlı PNG veya WebP önerilir. Logo kaldırılırsa otomatik metin logo gösterilir.</small>
+      </div>
+
+      <div class="picker" data-picker="image">
+        <label class="field__label">Tarayıcı Sekme İkonu (Favicon)</label>
+        <div class="picker__preview picker__preview--logo" data-picker-preview>
+          <img src="<%= site.faviconImage || '/favicon.svg' %>" alt="Favicon">
+        </div>
+        <input name="faviconImage" class="input input--sm" data-picker-input value="<%= site.faviconImage || '/favicon.svg' %>" placeholder="/favicon.svg">
+        <div class="flex-gap">
+          <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+          <button type="button" class="btn btn-ghost btn-sm" data-picker-upload>Yükle</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-picker-open>Seç</button>
+        </div>
+        <small>Kare oranlı görsel önerilir (ör. 64×64 veya 512×512 PNG).</small>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-2">
+      <% [
+        ['heroImage', 'Anasayfa Hero Görseli', site.heroImage],
+        ['doctorImage', 'Doktor Profil Görseli', site.doctorImage],
+        ['clinicImage', 'Varsayılan Klinik / Uygulama Görseli', site.clinicImage],
+        ['blogImage', 'Varsayılan Blog Görseli', site.blogImage]
+      ].forEach(([name, label, val]) => { %>
+      <div class="picker" data-picker="image">
+        <label class="field__label"><%= label %></label>
+        <div class="picker__preview" data-picker-preview>
+          <% if (val) { %><img src="<%= val %>" alt=""><% } else { %><span>Önizleme yok</span><% } %>
+        </div>
+        <input name="<%= name %>" class="input input--sm" data-picker-input value="<%= val || '' %>">
+        <div class="flex-gap">
+          <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+          <button type="button" class="btn btn-ghost btn-sm" data-picker-upload>Yükle</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-picker-open>Seç</button>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+    <div class="mt-2">
+      <h4 class="mb-2">SEO Hızlı Kontroller</h4>
+      <div class="flex-gap">
+        <a href="/sitemap.xml" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">sitemap.xml Aç ↗</a>
+        <a href="/robots.txt" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">robots.txt Aç ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="card__foot">
+    <span class="muted">Logo, favicon ve görsel değişiklikleri tüm sitede anında güncellenir.</span>
+    <button type="submit" class="btn btn-primary">Logo ve Görselleri Kaydet</button>
+  </div>
+</form>
+<% } %>
+
+<% if (tab === 'kvkk') { %>
+<form method="post" action="/admin/ayarlar/kvkk" class="card">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="card__head"><h3>KVKK ve Yasal Ayarlar</h3></div>
+  <div class="card__body form-grid">
+    <div class="form-row-2">
+      <div class="field">
+        <label for="kv-date">KVKK Metni Son Güncelleme Tarihi (Sürüm)</label>
+        <input id="kv-date" name="legalUpdatedAt" type="date" class="input" value="<%= site.legalUpdatedAt %>">
+        <small>Yeni randevu taleplerinde onaylanan KVKK sürümü olarak kaydedilir.</small>
+      </div>
+      <div class="field">
+        <label for="kv-ret">Veri Saklama Süresi</label>
+        <input id="kv-ret" name="kvkkRetention" class="input" value="<%= home.kvkkRetention || '1 yıl' %>">
+      </div>
+    </div>
+    <p class="muted mb-0">Veri sorumlusu iletişim bilgileri (Ad, adres, telefon, e-posta) <strong>Genel &amp; İletişim</strong> sekmesinden otomatik alınır.</p>
+  </div>
+  <div class="card__foot">
+    <a href="/kvkk" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">KVKK Sayfasını Gör ↗</a>
+    <button type="submit" class="btn btn-primary">KVKK Ayarlarını Kaydet</button>
+  </div>
+</form>
+<% } %>
+
+<% if (tab === 'guvenlik') { %>
+<div class="grid-2">
+  <form method="post" action="/admin/ayarlar/hesap" class="card">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="card__head"><h3>Kendi Hesabım &amp; Şifre Değiştir</h3></div>
+    <div class="card__body form-grid">
+      <div class="form-row-2">
+        <div class="field">
+          <label for="ac-name">Görünen Ad</label>
+          <input id="ac-name" name="name" class="input" value="<%= adminUser.name %>">
+        </div>
+        <div class="field">
+          <label for="ac-user">Kullanıcı Adı</label>
+          <input id="ac-user" name="username" class="input" value="<%= adminUser.username %>">
+        </div>
+      </div>
+      <div class="field">
+        <label for="ac-cur">Mevcut Şifre *</label>
+        <div class="pass-wrap">
+          <input id="ac-cur" name="currentPassword" type="password" class="input" required autocomplete="current-password">
+          <button type="button" class="pass-toggle" data-pass-toggle>Göster</button>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="ac-new">Yeni Şifre (en az 8 karakter)</label>
+          <input id="ac-new" name="newPassword" type="password" class="input" minlength="8" autocomplete="new-password" placeholder="Değiştirmek istemiyorsanız boş bırakın">
+        </div>
+        <div class="field">
+          <label for="ac-conf">Yeni Şifre (Tekrar)</label>
+          <input id="ac-conf" name="confirmPassword" type="password" class="input" minlength="8" autocomplete="new-password">
+        </div>
+      </div>
+    </div>
+    <div class="card__foot">
+      <span class="muted">Aktif oturum sayısı: <strong><%= activeSessions %></strong></span>
+      <button type="submit" class="btn btn-primary">Hesabı Güncelle</button>
+    </div>
+  </form>
+
+  <div>
+    <div class="card">
+      <div class="card__head"><h3>Oturum Güvenliği</h3></div>
+      <div class="card__body">
+        <p class="muted">Şu anda panelde açık olan toplam <strong><%= activeSessions %></strong> oturum bulunuyor. Başka bir cihazda oturumunuzu açık unuttuysanız hepsini tek tıkla kapatabilirsiniz.</p>
+        <form method="post" action="/admin/ayarlar/oturumlari-kapat" data-confirm="Diğer tüm cihazlardaki oturumlar kapatılacak. Devam edilsin mi?">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button type="submit" class="btn btn-danger btn-sm">Diğer Tüm Oturumları Kapat</button>
+        </form>
+      </div>
+    </div>
+
+    <% if (adminUser.role === 'admin') { %>
+    <form method="post" action="/admin/ayarlar/kullanici-ekle" class="card">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="card__head"><h3>Yeni Yönetici / Editör Ekle</h3></div>
+      <div class="card__body form-grid">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="nu-name">Ad Soyad</label>
+            <input id="nu-name" name="name" class="input" required placeholder="Ör. Klinik Asistanı">
+          </div>
+          <div class="field">
+            <label for="nu-user">Kullanıcı Adı</label>
+            <input id="nu-user" name="username" class="input" required placeholder="asistan">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="nu-pass">Şifre (en az 8 karakter)</label>
+            <input id="nu-pass" name="password" type="password" class="input" required minlength="8">
+          </div>
+          <div class="field">
+            <label for="nu-role">Yetki Rolü</label>
+            <select id="nu-role" name="role" class="select">
+              <option value="editor">Editör (İçerik &amp; Talepler)</option>
+              <option value="admin">Yönetici (Tam Yetki)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Kullanıcı Ekle</button>
+      </div>
+    </form>
+    <% } %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card__head"><h3>Kayıtlı Panel Kullanıcıları (<%= users.length %>)</h3></div>
+  <div class="card__body card__body--flush">
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>Ad / Kullanıcı</th><th>Rol</th><th>Son Giriş</th><th class="text-right">İşlem</th></tr>
+        </thead>
+        <tbody>
+          <% users.forEach(u => { %>
+          <tr>
+            <td><strong><%= u.name %></strong><span class="tbl__sub">@<%= u.username %></span></td>
+            <td><span class="badge badge--<%= u.role === 'admin' ? 'purple' : 'info' %>"><%= u.role === 'admin' ? 'Yönetici' : 'Editör' %></span></td>
+            <td class="tbl__num"><%= u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString('tr-TR') : 'Henüz giriş yok' %></td>
+            <td class="text-right">
+              <% if (adminUser.role === 'admin' && u.id !== adminUser.userId) { %>
+              <form method="post" action="/admin/ayarlar/kullanici-sil/<%= u.id %>" class="inline-form" data-confirm="@<%= u.username %> hesabını silmek istediğinize emin misiniz?">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button type="submit" class="btn btn-danger btn-xs">Sil</button>
+              </form>
+              <% } else { %>
+              <span class="muted">Aktif</span>
+              <% } %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<% if (tab === 'yedek') { %>
+<div class="grid-2">
+  <div class="card">
+    <div class="card__head"><h3>Tam Yedek İndir (JSON)</h3></div>
+    <div class="card__body">
+      <p class="muted">Site ayarları, anasayfa, hakkımda/CV, <%= stats.categories %> uygulama, <%= stats.posts %> blog yazısı, <%= stats.gallery %> galeri öğesi, <%= stats.videos %> video, <%= stats.faqs %> SSS ve <%= stats.leads %> randevu talebi tek dosyada indirilir.</p>
+      <p class="muted">Son güncelleme: <strong><%= new Date(dataUpdatedAt).toLocaleString('tr-TR') %></strong></p>
+      <% if (adminUser.role === 'admin') { %>
+      <div class="flex-gap mt-2">
+        <a href="/admin/backup/export.json" class="btn btn-primary">JSON Yedeği İndir</a>
+        <a href="/admin/talepler/export.csv" class="btn btn-ghost">Talepleri CSV İndir</a>
+      </div>
+      <% } else { %>
+      <p class="badge badge--warn">Yedek indirme için yönetici yetkisi gerekir.</p>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>Yedekten Geri Yükle</h3></div>
+    <div class="card__body">
+      <% if (adminUser.role === 'admin') { %>
+      <form method="post" action="/admin/backup/restore" enctype="multipart/form-data" class="form-grid" data-confirm="Mevcut site içerikleri yüklediğiniz yedek dosyasıyla değiştirilecek. Devam edilsin mi?">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="bk-file">JSON Yedek Dosyası</label>
+          <input id="bk-file" name="backup" type="file" accept="application/json,.json" class="input" required>
+        </div>
+        <button type="submit" class="btn btn-danger btn-sm">Yedeği Geri Yükle</button>
+      </form>
+      <% } else { %>
+      <p class="badge badge--warn">Geri yükleme için yönetici yetkisi gerekir.</p>
+      <% } %>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<% if (tab === 'kayitlar') { %>
+<div class="card">
+  <div class="card__head">
+    <h3>İşlem Kayıtları (Audit Log — Son <%= audit.length %>)</h3>
+    <% if (adminUser.role === 'admin' && audit.length) { %>
+    <form method="post" action="/admin/ayarlar/kayitlar-temizle" class="inline-form" data-confirm="Tüm işlem geçmişi temizlensin mi?">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button type="submit" class="btn btn-danger btn-xs">Kayıtları Temizle</button>
+    </form>
+    <% } %>
+  </div>
+  <div class="card__body card__body--flush">
+    <% if (!audit.length) { %>
+    <div class="empty"><strong>Henüz işlem kaydı bulunmuyor.</strong></div>
+    <% } else { %>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Tarih</th><th>Kullanıcı</th><th>İşlem</th><th>Detay</th></tr></thead>
+        <tbody>
+          <% audit.forEach(a => { %>
+          <tr>
+            <td class="tbl__num"><%= new Date(a.at).toLocaleString('tr-TR') %></td>
+            <td><strong><%= a.user %></strong></td>
+            <td><%= a.action %></td>
+            <td class="muted"><%= a.detail || '—' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+<% } %>
+
+<%- include('_foot') %>

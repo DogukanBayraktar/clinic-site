@@ -1,0 +1,125 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <a href="/admin/uygulamalar" class="muted">← Tüm uygulamalar</a>
+    <h2 class="mt-1"><%= isNew ? 'Yeni Uygulama Kategorisi' : category.name %></h2>
+    <p>Uygulama açıklaması, kapsanan işlemler, SEO meta bilgileri ve sık sorulan soruları düzenleyin.</p>
+  </div>
+  <div class="page-head__actions">
+    <% if (!isNew) { %>
+    <a href="/uygulamalar/<%= category.slug %>" target="_blank" rel="noopener" class="btn btn-ghost">Canlıda Gör ↗</a>
+    <form method="post" action="/admin/uygulamalar/<%= category.slug %>/sil" class="inline-form" data-confirm="Bu uygulamayı silmek istediğinize emin misiniz?">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button type="submit" class="btn btn-danger btn-sm">Kategoriyi Sil</button>
+    </form>
+    <% } %>
+  </div>
+</div>
+
+<form method="post" action="<%= isNew ? '/admin/uygulamalar/yeni' : '/admin/uygulamalar/' + encodeURIComponent(category.slug) %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <div class="grid-main-side">
+    <div>
+      <div class="card">
+        <div class="card__head"><h3>Genel Bilgiler</h3></div>
+        <div class="card__body form-grid">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="c-name">Uygulama / Kategori Adı *</label>
+              <input id="c-name" name="name" class="input" required value="<%= category.name %>" placeholder="Ör. Burun Estetiği (Rinoplasti)"<% if (isNew) { %> data-slug-source="c-slug"<% } %>>
+            </div>
+            <div class="field">
+              <label for="c-slug">URL Adresi (Slug)</label>
+              <input id="c-slug" name="slug" class="input" value="<%= category.slug %>" placeholder="otomatik-olusturulur">
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-text">Kısa Açıklama (Anasayfa &amp; Liste)</label>
+            <textarea id="c-text" name="text" class="textarea" rows="2" maxlength="400"><%= category.text %></textarea>
+          </div>
+          <div class="field">
+            <label for="c-procs">Kapsanan Başlıca İşlemler (Her satıra bir işlem)</label>
+            <textarea id="c-procs" name="proceduresText" class="textarea" rows="5" placeholder="Her satıra bir madde yazın..."><%= (category.procedures || []).join('\n') %></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h3>Detay Sayfası Paragrafları</h3>
+          <small>Uygulama hakkında bölümünde sırayla gösterilir</small>
+        </div>
+        <div class="card__body">
+          <div data-textlist-editor data-target="c-overview-json">
+            <input type="hidden" id="c-overview-json" name="overviewJson" value="<%= JSON.stringify(category.overview || []) %>">
+            <div class="editor-list" data-editor-list></div>
+            <div class="editor-toolbar">
+              <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Paragraf Ekle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h3>Uygulamaya Özel Sık Sorulan Sorular (SSS)</h3>
+          <small>Detay sayfasında ve Google FAQPage şemasında yayınlanır</small>
+        </div>
+        <div class="card__body">
+          <div data-faq-editor data-target="c-faqs-json">
+            <input type="hidden" id="c-faqs-json" name="faqsJson" value="<%= JSON.stringify(category.faqs || []) %>">
+            <div class="editor-list" data-editor-list></div>
+            <div class="editor-toolbar">
+              <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Soru &amp; Cevap Ekle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-side-sticky">
+      <div class="card">
+        <div class="card__head"><h3>Görsel</h3></div>
+        <div class="card__body">
+          <div class="picker" data-picker="image">
+            <div class="picker__preview" data-picker-preview>
+              <% if (category.image) { %><img src="<%= category.image %>" alt=""><% } else { %><span>Önizleme yok</span><% } %>
+            </div>
+            <div class="picker__row">
+              <input name="image" class="input input--sm" data-picker-input value="<%= category.image || '' %>" placeholder="/images/clinic.jpg">
+            </div>
+            <div class="flex-gap">
+              <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+              <button type="button" class="btn btn-ghost btn-sm" data-picker-upload>Bilgisayardan Yükle</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-picker-open>Kütüphaneden Seç</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>SEO Ayarları</h3></div>
+        <div class="card__body form-grid">
+          <div class="field">
+            <label for="c-seo-t">SEO Başlığı (Title)</label>
+            <input id="c-seo-t" name="seoTitle" class="input" value="<%= category.seoTitle || '' %>" maxlength="160">
+          </div>
+          <div class="field">
+            <label for="c-seo-d">SEO Açıklaması (Meta Description)</label>
+            <textarea id="c-seo-d" name="seoDescription" class="textarea" rows="3" maxlength="320"><%= category.seoDescription || '' %></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sticky-save">
+    <span>Tüm değişiklikler kaydedildiğinde genel sitede ve JSON-LD şemalarında anında güncellenir.</span>
+    <button type="submit" class="btn btn-primary"><%= isNew ? 'Uygulamayı Oluştur' : 'Değişiklikleri Kaydet' %></button>
+  </div>
+</form>
+
+<%- include('_foot') %>

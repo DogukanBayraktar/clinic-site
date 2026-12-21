@@ -1,0 +1,163 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Anasayfa &amp; SSS Yönetimi</h2>
+    <p>Anasayfadaki hero alanı, neden biz maddeleri, tedavi yolculuğu adımları, genel SSS ve çağrı (CTA) bandını buradan düzenleyin.</p>
+  </div>
+  <div class="page-head__actions">
+    <a href="/" target="_blank" rel="noopener" class="btn btn-ghost">Anasayfayı Gör ↗</a>
+  </div>
+</div>
+
+<form method="post" action="/admin/anasayfa">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <div class="card">
+    <div class="card__head"><h3>Hero (Üst Karşılama Alanı)</h3></div>
+    <div class="card__body">
+      <div class="grid-main-side">
+        <div class="form-grid">
+          <div class="field">
+            <label for="h-title">Ana Başlık</label>
+            <input id="h-title" name="heroTitle" class="input" value="<%= home.heroTitle %>">
+          </div>
+          <div class="field">
+            <label for="h-sub">Alt Açıklama Metni</label>
+            <textarea id="h-sub" name="heroSubtitle" class="textarea" rows="3"><%= home.heroSubtitle %></textarea>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="h-p-text">Birincil Buton Yazısı</label>
+              <input id="h-p-text" name="heroPrimaryText" class="input" value="<%= home.heroPrimaryText %>">
+            </div>
+            <div class="field">
+              <label for="h-p-href">Birincil Buton Bağlantısı</label>
+              <input id="h-p-href" name="heroPrimaryHref" class="input" value="<%= home.heroPrimaryHref %>">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="h-s-text">İkincil Buton Yazısı</label>
+              <input id="h-s-text" name="heroSecondaryText" class="input" value="<%= home.heroSecondaryText %>">
+            </div>
+            <div class="field">
+              <label for="h-s-href">İkincil Buton Bağlantısı</label>
+              <input id="h-s-href" name="heroSecondaryHref" class="input" value="<%= home.heroSecondaryHref %>">
+            </div>
+          </div>
+        </div>
+
+        <div class="picker" data-picker="image">
+          <label class="field__label">Hero Görseli</label>
+          <div class="picker__preview" data-picker-preview>
+            <% if (site.heroImage) { %><img src="<%= site.heroImage %>" alt=""><% } else { %><span>Önizleme yok</span><% } %>
+          </div>
+          <input name="heroImage" class="input input--sm" data-picker-input value="<%= site.heroImage || '' %>">
+          <div class="flex-gap">
+            <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+            <button type="button" class="btn btn-ghost btn-sm" data-picker-upload>Yükle</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-picker-open>Seç</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>“Neden Biz?” Bölümü</h3></div>
+    <div class="card__body form-grid">
+      <div class="form-row-2">
+        <div class="field">
+          <label for="w-title">Bölüm Başlığı</label>
+          <input id="w-title" name="whyTitle" class="input" value="<%= home.whyTitle %>">
+        </div>
+        <div class="field">
+          <label for="w-sub">Bölüm Alt Açıklaması</label>
+          <input id="w-sub" name="whySubtitle" class="input" value="<%= home.whySubtitle %>">
+        </div>
+      </div>
+      <div data-pair-editor data-target="why-json">
+        <input type="hidden" id="why-json" name="whyItemsJson" value="<%= JSON.stringify(home.whyItems || []) %>">
+        <div class="editor-list" data-editor-list></div>
+        <div class="editor-toolbar">
+          <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Yeni Madde Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>Tedavi Yolculuğu Adımları</h3></div>
+    <div class="card__body form-grid">
+      <div class="form-row-3">
+        <div class="field">
+          <label for="j-title">Başlık</label>
+          <input id="j-title" name="journeyTitle" class="input" value="<%= home.journeyTitle %>">
+        </div>
+        <div class="field">
+          <label for="j-sub">Alt Başlık</label>
+          <input id="j-sub" name="journeySubtitle" class="input" value="<%= home.journeySubtitle %>">
+        </div>
+        <div class="field">
+          <label for="j-note">Alt Bilgi Notu</label>
+          <input id="j-note" name="journeyNote" class="input" value="<%= home.journeyNote %>">
+        </div>
+      </div>
+      <div data-journey-editor data-target="journey-json">
+        <input type="hidden" id="journey-json" name="journeyJson" value="<%= JSON.stringify(journey || []) %>">
+        <div class="editor-list" data-editor-list></div>
+        <div class="editor-toolbar">
+          <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Yeni Adım Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <h3>Anasayfa Sık Sorulan Sorular (SSS)</h3>
+      <small>Otomatik olarak Google FAQPage şemasına eklenir</small>
+    </div>
+    <div class="card__body form-grid">
+      <div class="form-row-2">
+        <div class="field">
+          <label for="f-title">Bölüm Başlığı</label>
+          <input id="f-title" name="faqTitle" class="input" value="<%= home.faqTitle %>">
+        </div>
+        <div class="field">
+          <label for="f-sub">Bölüm Alt Başlığı</label>
+          <input id="f-sub" name="faqSubtitle" class="input" value="<%= home.faqSubtitle %>">
+        </div>
+      </div>
+      <div data-faq-editor data-target="faqs-json">
+        <input type="hidden" id="faqs-json" name="faqsJson" value="<%= JSON.stringify(faqs || []) %>">
+        <div class="editor-list" data-editor-list></div>
+        <div class="editor-toolbar">
+          <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Yeni Soru &amp; Cevap Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>Çağrı Bandı (CTA — Sayfa Altı Randevu Kutusu)</h3></div>
+    <div class="card__body form-row-2">
+      <div class="field">
+        <label for="cta-h">Başlık</label>
+        <input id="cta-h" name="ctaHeading" class="input" value="<%= home.ctaHeading %>">
+      </div>
+      <div class="field">
+        <label for="cta-t">Açıklama</label>
+        <input id="cta-t" name="ctaText" class="input" value="<%= home.ctaText %>">
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-save">
+    <span>Tüm değişiklikler kaydedildiğinde genel sitede anında güncellenir.</span>
+    <button type="submit" class="btn btn-primary">Anasayfa Değişikliklerini Kaydet</button>
+  </div>
+</form>
+
+<%- include('_foot') %>

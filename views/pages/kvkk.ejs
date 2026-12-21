@@ -33,7 +33,7 @@
     iletilebilir. Haritayı kullanmak zorunda değilsiniz; adres bilgisi sayfada ayrıca yer alır.</p>
 
   <h2 class="mt-lg">6. Saklama süresi</h2>
-  <p>Randevu talebi verileri, talebin sonuçlandırılmasından itibaren en fazla <strong>1 yıl</strong>
+  <p>Randevu talebi verileri, talebin sonuçlandırılmasından itibaren en fazla <strong><%= (typeof home !== 'undefined' && home.kvkkRetention) || '1 yıl' %></strong>
     saklanır ve süre sonunda silinir, yok edilir veya anonim hâle getirilir. Mevzuatta daha uzun bir
     saklama süresi öngörülmesi hâlinde ilgili mevzuat hükümleri uygulanır.</p>
 

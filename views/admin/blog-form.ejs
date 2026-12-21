@@ -1,0 +1,154 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <a href="/admin/blog" class="muted">← Tüm blog yazıları</a>
+    <h2 class="mt-1"><%= isNew ? 'Yeni Blog Yazısı' : 'Blog Yazısını Düzenle' %></h2>
+    <p>Başlık, özet, içerik blokları (paragraf, alt başlık, liste) ve yazıya özel SSS bölümlerini düzenleyin.</p>
+  </div>
+  <div class="page-head__actions">
+    <% if (!isNew && post.published !== false) { %>
+    <a href="/blog/<%= post.slug %>" target="_blank" rel="noopener" class="btn btn-ghost">Canlıda Gör ↗</a>
+    <% } %>
+    <% if (!isNew) { %>
+    <form method="post" action="/admin/blog/<%= post.slug %>/sil" class="inline-form" data-confirm="Bu yazıyı kalıcı olarak silmek istediğinize emin misiniz?">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button type="submit" class="btn btn-danger btn-sm">Yazıyı Sil</button>
+    </form>
+    <% } %>
+  </div>
+</div>
+
+<form method="post" action="<%= isNew ? '/admin/blog/yeni' : '/admin/blog/' + encodeURIComponent(post.slug) %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <div class="grid-main-side">
+    <div>
+      <div class="card">
+        <div class="card__head"><h3>Temel Bilgiler</h3></div>
+        <div class="card__body form-grid">
+          <div class="field">
+            <label for="b-title">Yazı Başlığı *</label>
+            <input id="b-title" name="title" class="input" required value="<%= post.title %>" placeholder="Ör. Burun Estetiği Sonrası İyileşme Süreci"<% if (isNew) { %> data-slug-source="b-slug"<% } %>>
+          </div>
+          <div class="field">
+            <label for="b-slug">URL Adresi (Slug)</label>
+            <input id="b-slug" name="slug" class="input" value="<%= post.slug %>" placeholder="otomatik-olusturulur">
+            <small>Örn: <code>/blog/burun-estetigi-iyilesme-sureci</code> — boş bırakılırsa başlıktan otomatik oluşturulur.</small>
+          </div>
+          <div class="field">
+            <label for="b-excerpt">Kısa Özet (SEO &amp; Liste Açıklaması)</label>
+            <textarea id="b-excerpt" name="excerpt" class="textarea" rows="3" maxlength="400" placeholder="Kartlarda ve Google arama sonuçlarında görünecek kısa özet..."><%= post.excerpt %></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h3>İçerik Blok Editörü</h3>
+          <small>Paragraf, alt başlık (H2) ve madde listesi bloklarını ekleyin / sıralayın</small>
+        </div>
+        <div class="card__body">
+          <div data-block-editor data-target="b-body-json">
+            <input type="hidden" id="b-body-json" name="bodyJson" value="<%= JSON.stringify(post.body || []) %>">
+            <div class="editor-list" data-editor-list></div>
+            <div class="editor-toolbar">
+              <button type="button" class="btn btn-ghost btn-sm" data-add-block="p">+ Paragraf Ekle</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-add-block="h">+ Alt Başlık (H2) Ekle</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-add-block="ul">+ Madde Listesi Ekle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h3>Yazıya Özel Sık Sorulan Sorular (SSS)</h3>
+          <small>Google FAQPage şeması otomatik üretilir</small>
+        </div>
+        <div class="card__body">
+          <div data-faq-editor data-target="b-faqs-json">
+            <input type="hidden" id="b-faqs-json" name="faqsJson" value="<%= JSON.stringify(post.faqs || []) %>">
+            <div class="editor-list" data-editor-list></div>
+            <div class="editor-toolbar">
+              <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Soru &amp; Cevap Ekle</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-side-sticky">
+      <div class="card">
+        <div class="card__head"><h3>Yayın Ayarları</h3></div>
+        <div class="card__body form-grid">
+          <label class="check-line">
+            <input type="checkbox" name="published" value="1" <%= post.published !== false ? 'checked' : '' %>>
+            <span>Yayında (Sitede görünsün)</span>
+          </label>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="b-date">Yayın Tarihi</label>
+              <input id="b-date" name="date" type="date" class="input" value="<%= post.date %>">
+            </div>
+            <div class="field">
+              <label for="b-updated">Güncelleme</label>
+              <input id="b-updated" name="updated" type="date" class="input" value="<%= post.updated || post.date %>">
+            </div>
+          </div>
+          <div class="field">
+            <label for="b-minutes">Okuma Süresi (dk)</label>
+            <input id="b-minutes" name="minutes" type="number" min="1" max="60" class="input" value="<%= post.minutes || 5 %>">
+          </div>
+          <div class="field">
+            <label for="blog-cat-select">Blog Kategorisi</label>
+            <select id="blog-cat-select" name="category" class="select">
+              <option value="">— Mevcut kategoriden seç —</option>
+              <% existingCategories.forEach(cat => { %>
+              <option value="<%= cat %>" <%= post.category === cat ? 'selected' : '' %>><%= cat %></option>
+              <% }) %>
+            </select>
+            <input id="blog-cat-custom" name="categoryCustom" class="input mt-1" placeholder="veya yeni kategori yazın..." value="<%= existingCategories.includes(post.category) ? '' : (post.category || '') %>">
+          </div>
+          <div class="field">
+            <label for="b-rel-cat">İlgili Uygulama Sayfası</label>
+            <select id="b-rel-cat" name="relatedCategory" class="select">
+              <option value="">Yok</option>
+              <% categories.forEach(c => { %>
+              <option value="<%= c.slug %>" <%= post.relatedCategory === c.slug ? 'selected' : '' %>><%= c.name %></option>
+              <% }) %>
+            </select>
+            <small>Yazının altında “İlgili uygulama” kutusunda gösterilir.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h3>Kapak Görseli</h3></div>
+        <div class="card__body">
+          <div class="picker" data-picker="image">
+            <div class="picker__preview" data-picker-preview>
+              <% if (post.image) { %><img src="<%= post.image %>" alt=""><% } else { %><span>Önizleme yok</span><% } %>
+            </div>
+            <div class="picker__row">
+              <input name="image" class="input input--sm" data-picker-input value="<%= post.image || '' %>" placeholder="/images/blog.jpg">
+            </div>
+            <div class="flex-gap">
+              <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+              <button type="button" class="btn btn-ghost btn-sm" data-picker-upload>Bilgisayardan Yükle</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-picker-open>Kütüphaneden Seç</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sticky-save">
+    <span>Tüm değişiklikler kaydedildiğinde genel sitede ve sitemap.xml’de anında güncellenir.</span>
+    <button type="submit" class="btn btn-primary"><%= isNew ? 'Yazıyı Yayınla / Kaydet' : 'Değişiklikleri Kaydet' %></button>
+  </div>
+</form>
+
+<%- include('_foot') %>

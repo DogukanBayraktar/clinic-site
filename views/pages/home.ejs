@@ -3,20 +3,16 @@
   <section class="hero hero--dark">
     <div class="container hero__grid">
       <div class="hero__text">
-        <h1 class="h2">Estetik ve rekonstrüktif cerrahide bilimsel yaklaşım.</h1>
-        <p class="lead">
-          <%= site.specialty %>
-            <%= cv.fullTitle %> ile <%= site.city %>
-                <%= site.district %>, <%= site.hospital %> bünyesinde kişiye özel muayene ve cerrahi planlama.
-        </p>
+        <h1 class="h2"><%= home.heroTitle %></h1>
+        <p class="lead"><%= home.heroSubtitle %></p>
         <div class="btns">
-          <a href="/iletisim#randevu" class="btn btn-primary">Randevu Al</a>
-          <a href="#uygulamalar" class="btn btn-ghost">Uygulamaları Keşfet</a>
+          <a href="<%= home.heroPrimaryHref || '/iletisim#randevu' %>" class="btn btn-primary"><%= home.heroPrimaryText || 'Randevu Al' %></a>
+          <a href="<%= home.heroSecondaryHref || '#uygulamalar' %>" class="btn btn-ghost"><%= home.heroSecondaryText || 'Uygulamaları Keşfet' %></a>
         </div>
       </div>
       <div class="hero__media" data-parallax>
         <div class="arch">
-          <div class="ph"><img src="/images/selcuk-hero.jpg?v=3" alt="<%= site.doctor %>"></div>
+          <div class="ph"><img src="<%= site.heroImage || '/images/selcuk-hero.jpg' %>" alt="<%= site.doctor %>"></div>
         </div>
       </div>
     </div>
@@ -35,7 +31,7 @@
         <ul class="showcase__list">
           <% categories.forEach((c, i)=> { %>
             <li><a href="/uygulamalar/<%= c.slug %>" class="<%= i === 0 ? 'is-active' : '' %>">
-                <div class="showcase__thumb ph"><img src="/images/clinic.jpg" alt=""></div>
+                <div class="showcase__thumb ph"><img src="<%= c.image || site.clinicImage || '/images/clinic.jpg' %>" alt=""></div>
                 <span>
                   <%= c.name %>
                 </span><small>
@@ -48,7 +44,7 @@
           <% categories.forEach((c, i)=> { %>
             <a class="showcase__panel <%= i === 0 ? 'is-active' : '' %>" href="/uygulamalar/<%= c.slug %>"
               tabindex="-1">
-              <div class="ph"><img src="/images/clinic.jpg" alt=""></div>
+              <div class="ph"><img src="<%= c.image || site.clinicImage || '/images/clinic.jpg' %>" alt=""></div>
               <div class="showcase__cap"><strong>
                   <%= c.name %>
                 </strong><span>Detayları İncele</span></div>
@@ -62,7 +58,7 @@
   <section class="section section--tint">
     <div class="container split">
       <div class="reveal">
-        <div class="ph"><img src="/images/selcuk-hoca.jpg?v=3" alt="<%= site.doctor %>"></div>
+        <div class="ph"><img src="<%= site.doctorImage || '/images/selcuk-hoca.jpg' %>" alt="<%= site.doctor %>"></div>
       </div>
       <div class="reveal">
         <h2>
@@ -86,35 +82,16 @@
   <section class="section">
     <div class="container why-split">
       <div class="section-head reveal">
-        <h2>Neden Op. Dr. Münür Selçuk Kendir?</h2>
-        <p>Estetik beklentiyi sağlık, fonksiyon ve bilimsel kanıtla birleştiren cerrahi yaklaşım.</p>
+        <h2><%= home.whyTitle %></h2>
+        <p><%= home.whySubtitle %></p>
       </div>
       <div class="rows stagger">
+        <% (home.whyItems || []).forEach(w => { %>
         <div>
-          <h3>Uluslararası Eğitim ve Deneyim</h3>
-          <p>Hacettepe Tıp ve Necmettin Erbakan Üniversitesi uzmanlığının ardından Gent Üniversitesi (Belçika)
-            fellowship programı ve uluslararası klinik deneyim.</p>
+          <h3><%= w.title %></h3>
+          <p><%= w.text %></p>
         </div>
-        <div>
-          <h3>Estetik ve Fonksiyon Dengesi</h3>
-          <p>Rinoplastide nefes alma sağlığı, meme ve el cerrahisinde doku fonksiyonu her zaman estetik oranlarla
-            birlikte planlanır.</p>
-        </div>
-        <div>
-          <h3>Akademik ve Güncel Teknikler</h3>
-          <p>SCI indeksli dergilerde yayımlanmış bilimsel çalışmalar, DIEP flep ve mikrocerrahi alanındaki güncel
-            cerrahi yöntemler.</p>
-        </div>
-        <div>
-          <h3>Tam Donanımlı Hastane Altyapısı</h3>
-          <p>İstanbul Küçükçekmece’de Acıbadem Atakent Hastanesi ameliyathane ve klinik imkanlarıyla güvenli tedavi
-            süreci.</p>
-        </div>
-        <div>
-          <h3>Şeffaf ve Kişiye Özel Planlama</h3>
-          <p>İlk muayenede uygulanabilecek seçenekler, alternatifler, iyileşme takvimi ve olası riskler açıkça
-            paylaşılır.</p>
-        </div>
+        <% }) %>
       </div>
     </div>
   </section>
@@ -122,8 +99,8 @@
   <section class="section section--tint" id="surec">
     <div class="container">
       <div class="section-head reveal">
-        <h2>Tedavi yolculuğu</h2>
-        <p>İlk görüşmeden kontrole kadar her adımı birlikte planlarız.</p>
+        <h2><%= home.journeyTitle %></h2>
+        <p><%= home.journeySubtitle %></p>
       </div>
       <ol class="journey stagger">
         <% journey.forEach((s, i)=> { %>
@@ -143,7 +120,7 @@
           </li>
           <% }) %>
       </ol>
-      <p class="journey__note">Her adım muayenede birlikte belirlenir; süre kişiden kişiye değişir.</p>
+      <p class="journey__note"><%= home.journeyNote %></p>
     </div>
   </section>
 
@@ -157,7 +134,7 @@
         <div class="compare-slider" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Öncesi ve sonrası örnekleri">
           <% gallery.forEach((g, i)=> { %>
             <figure class="compare compare-slider__item reveal" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= gallery.length %>: <%= g.category %>">
-              <div class="ph"><img src="/images/clinic.jpg" alt=""></div>
+              <div class="ph"><img src="<%= g.image || site.clinicImage || '/images/clinic.jpg' %>" alt="<%= g.title || g.category %>"></div>
               <figcaption>
                 <%= g.category %>
               </figcaption>
@@ -217,8 +194,8 @@
   <section class="section section--tint" id="sss">
     <div class="container why-split">
       <div class="section-head reveal">
-        <h2>Sık sorulan sorular</h2>
-        <p>Acıbadem Atakent Hastanesi muayene, ameliyat ve iyileşme süreçleri hakkında merak edilenler.</p>
+        <h2><%= home.faqTitle %></h2>
+        <p><%= home.faqSubtitle %></p>
       </div>
       <div class="faq reveal">
         <% faqs.forEach(f=> { %>
@@ -247,7 +224,7 @@
       <div class="grid grid--cats">
         <% posts.slice(0, 3).forEach((p, i)=> { %>
           <a class="post-card <%= i === 0 ? 'post-card--featured' : '' %>" href="/blog/<%= p.slug %>">
-            <div class="ph post-card__media"><img src="/images/blog.jpg" alt=""></div>
+            <div class="ph post-card__media"><img src="<%= p.image || site.blogImage || '/images/blog.jpg' %>" alt=""></div>
             <div class="post-card__body">
               <div class="post-card__meta">
                 <span class="tag">

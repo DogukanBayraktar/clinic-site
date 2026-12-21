@@ -1,0 +1,83 @@
+<%- include('_head') %>
+<%
+  const st = statusInfo(item.status);
+  const waDigits = item.phone.replace(/\D/g, '');
+  const waFull = waDigits.startsWith('90') ? waDigits : (waDigits.startsWith('0') ? '9' + waDigits : '90' + waDigits);
+%>
+
+<div class="page-head">
+  <div>
+    <a href="/admin/talepler" class="muted">← Tüm randevu talepleri</a>
+    <h2 class="mt-1"><%= item.name %> <span class="badge badge--<%= st.color %>"><%= st.label %></span></h2>
+    <p>Talep ID: <%= item.id %> · Kaynak: <%= item.source === 'admin' ? 'Manuel (Panel)' : 'Web İletişim Formu' %></p>
+  </div>
+  <div class="page-head__actions">
+    <a href="tel:<%= waDigits %>" class="btn btn-ghost">Ara: <%= item.phone %></a>
+    <a href="https://wa.me/<%= waFull %>" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp Mesajı</a>
+    <% if (item.email) { %>
+    <a href="mailto:<%= item.email %>" class="btn btn-ghost">E-posta Gönder</a>
+    <% } %>
+  </div>
+</div>
+
+<div class="grid-main-side">
+  <div class="card">
+    <div class="card__head"><h3>Talep Bilgileri</h3></div>
+    <div class="card__body">
+      <dl class="detail-kv">
+        <dt>Ad Soyad</dt><dd><strong><%= item.name %></strong></dd>
+        <dt>Telefon</dt><dd><a href="tel:<%= waDigits %>"><%= item.phone %></a></dd>
+        <dt>E-posta</dt><dd><%= item.email || '—' %></dd>
+        <dt>İlgilendiği Uygulama</dt><dd><%= item.topic || 'Belirtilmemiş' %></dd>
+        <dt>Oluşturulma Tarihi</dt><dd><%= item.createdAt ? new Date(item.createdAt).toLocaleString('tr-TR') : '—' %></dd>
+        <dt>Son Güncelleme</dt><dd><%= item.updatedAt ? new Date(item.updatedAt).toLocaleString('tr-TR') : '—' %></dd>
+        <dt>KVKK Onayı</dt><dd><%= item.kvkkApprovedAt ? new Date(item.kvkkApprovedAt).toLocaleString('tr-TR') : '—' %> <% if (item.kvkkVersion) { %>(Sürüm: <%= item.kvkkVersion %>)<% } %></dd>
+      </dl>
+
+      <h3 class="mt-3 mb-2">Hasta Mesajı</h3>
+      <div class="message-box"><%= item.message || 'Mesaj yazılmamış.' %></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card__head"><h3>Durum &amp; İç Not</h3></div>
+      <div class="card__body">
+        <form method="post" action="/admin/talepler/<%= item.id %>" class="form-grid">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <div class="field">
+            <label for="td-status">Talep Durumu</label>
+            <select id="td-status" name="status" class="select">
+              <% SUBMISSION_STATUSES.forEach(s => { %>
+              <option value="<%= s.key %>" <%= item.status === s.key ? 'selected' : '' %>><%= s.label %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="field">
+            <label for="td-topic">Uygulama / Konu</label>
+            <select id="td-topic" name="topic" class="select">
+              <option value="">Belirtilmemiş</option>
+              <% categories.forEach(c => { %>
+              <option value="<%= c.name %>" <%= item.topic === c.name ? 'selected' : '' %>><%= c.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="field">
+            <label for="td-notes">İç Notlar (Hasta görmez)</label>
+            <textarea id="td-notes" name="notes" class="textarea" rows="5" placeholder="Arama sonucu, verilen randevu tarihi veya takip notu..."><%= item.notes %></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Değişiklikleri Kaydet</button>
+        </form>
+      </div>
+      <div class="card__foot">
+        <span class="muted">Kalıcı silme</span>
+        <form method="post" action="/admin/talepler/<%= item.id %>/sil" class="inline-form" data-confirm="<%= item.name %> adlı hastanın talebini silmek istediğinize emin misiniz?">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button type="submit" class="btn btn-danger btn-sm">Talebi Sil</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('_foot') %>

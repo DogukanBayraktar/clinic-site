@@ -1,0 +1,117 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Öncesi / Sonrası Galerisi</h2>
+    <p>Anasayfadaki slider alanında gösterilen <%= gallery.length %> örnek görsel.</p>
+  </div>
+  <div class="page-head__actions">
+    <a href="/#sonuclar" target="_blank" rel="noopener" class="btn btn-ghost">Slider’ı Gör ↗</a>
+    <button type="button" class="btn btn-primary" data-modal-open="add-gallery-modal">+ Yeni Görsel Ekle</button>
+  </div>
+</div>
+
+<% if (!gallery.length) { %>
+<div class="card"><div class="card__body empty">
+  <strong>Galeride henüz öğe yok</strong>
+  <button type="button" class="btn btn-primary mt-2" data-modal-open="add-gallery-modal">+ İlk Öğeyi Ekle</button>
+</div></div>
+<% } else { %>
+<div class="item-grid">
+  <% gallery.forEach((g, idx) => { %>
+  <div class="item-card">
+    <div class="item-card__media">
+      <img src="<%= g.image || site.clinicImage || '/images/clinic.jpg' %>" alt="<%= g.title || g.category %>">
+    </div>
+    <form method="post" action="/admin/galeri/<%= g.id %>/duzenle" class="item-card__body">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field">
+        <label>Kategori Etiketi</label>
+        <input name="category" class="input input--sm" value="<%= g.category %>" list="gal-cat-list" required>
+      </div>
+      <div class="field">
+        <label>Görsel URL</label>
+        <div class="picker" data-picker="image">
+          <div class="picker__row">
+            <input name="image" class="input input--sm" data-picker-input value="<%= g.image || '' %>">
+            <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+            <button type="button" class="btn btn-ghost btn-xs" data-picker-upload>Yükle</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-picker-open>Seç</button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Alternatif Başlık</label>
+        <input name="title" class="input input--sm" value="<%= g.title || g.category %>">
+      </div>
+      <label class="check-line">
+        <input type="checkbox" name="active" value="1" <%= g.active !== false ? 'checked' : '' %>>
+        <span>Sitede görünür</span>
+      </label>
+      <button type="submit" class="btn btn-primary btn-sm w-full">Kaydet</button>
+    </form>
+    <div class="item-card__foot">
+      <div class="flex-gap">
+        <form method="post" action="/admin/galeri/<%= g.id %>/sirala" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="dir" value="up">
+          <button type="submit" class="btn btn-ghost btn-xs" <%= idx === 0 ? 'disabled' : '' %>>←</button>
+        </form>
+        <form method="post" action="/admin/galeri/<%= g.id %>/sirala" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="dir" value="down">
+          <button type="submit" class="btn btn-ghost btn-xs" <%= idx === gallery.length - 1 ? 'disabled' : '' %>>→</button>
+        </form>
+      </div>
+      <form method="post" action="/admin/galeri/<%= g.id %>/sil" class="inline-form" data-confirm="Bu galeri öğesini silmek istediğinize emin misiniz?">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button type="submit" class="btn btn-danger btn-xs">Sil</button>
+      </form>
+    </div>
+  </div>
+  <% }) %>
+</div>
+<% } %>
+
+<datalist id="gal-cat-list">
+  <% categories.forEach(c => { %><option value="<%= c.name %>"><% }) %>
+</datalist>
+
+<!-- Ekleme Modalı -->
+<div class="modal" id="add-gallery-modal" hidden role="dialog" aria-modal="true" aria-labelledby="add-gal-title">
+  <div class="modal__box">
+    <div class="modal__head">
+      <h3 id="add-gal-title">Yeni Galeri Öğesi Ekle</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-modal-close>Kapat</button>
+    </div>
+    <div class="modal__body">
+      <form method="post" action="/admin/galeri/ekle" class="form-grid">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="field">
+          <label for="ng-cat">Kategori *</label>
+          <input id="ng-cat" name="category" class="input" required list="gal-cat-list" placeholder="Ör. Burun Estetiği (Rinoplasti)">
+        </div>
+        <div class="field">
+          <label for="ng-title">Başlık (Opsiyonel)</label>
+          <input id="ng-title" name="title" class="input" placeholder="Boş bırakılırsa kategori adı kullanılır">
+        </div>
+        <div class="field">
+          <label>Görsel</label>
+          <div class="picker" data-picker="image">
+            <div class="picker__preview" data-picker-preview><span>Önizleme yok</span></div>
+            <input name="image" class="input" data-picker-input value="/images/clinic.jpg">
+            <div class="flex-gap">
+              <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+              <button type="button" class="btn btn-ghost btn-sm" data-picker-upload>Bilgisayardan Yükle</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-picker-open>Kütüphaneden Seç</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex-gap">
+          <button type="submit" class="btn btn-primary">Galeriye Ekle</button>
+          <button type="button" class="btn btn-ghost" data-modal-close>Vazgeç</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('_foot') %>

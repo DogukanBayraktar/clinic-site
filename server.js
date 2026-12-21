@@ -1,14 +1,19 @@
-const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
 const helmet = require('helmet');
 const compression = require('compression');
-const { site, cv, categories, posts, videos, gallery, journey, faqs } = require('./content');
+const { getData, appendSubmission } = require('./lib/store');
+const { readAdminStore } = require('./lib/auth');
+const adminRouter = require('./routes/admin');
 
 const app = express();
 const prod = process.env.NODE_ENV === 'production';
 const siteUrl = (process.env.SITE_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/+$/, '');
+
+// İlk çalıştırmada varsayılan veri ve yönetici hesabını hazırla
+getData();
+readAdminStore();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -20,15 +25,17 @@ app.use(helmet({
     directives: {
       upgradeInsecureRequests: null,
       defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
       styleSrc: ["'self'"],
       fontSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:'],
+      imgSrc: ["'self'", 'data:', 'blob:'],
+      mediaSrc: ["'self'", 'blob:'],
+      connectSrc: ["'self'"],
       frameSrc: ['https://www.youtube-nocookie.com', 'https://maps.google.com', 'https://www.google.com']
     }
   }
 }));
 app.use(compression());
-app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 
 app.locals.v = Date.now();
 const publicDir = path.join(__dirname, 'public');
@@ -36,62 +43,83 @@ const versionedStatic = prod ? { maxAge: '365d', immutable: true } : { maxAge: 0
 app.use('/css', express.static(path.join(publicDir, 'css'), versionedStatic));
 app.use('/js', express.static(path.join(publicDir, 'js'), versionedStatic));
 app.use('/fonts', express.static(path.join(publicDir, 'fonts'), versionedStatic));
+app.use('/uploads', express.static(path.join(publicDir, 'uploads'), { maxAge: prod ? '30d' : 0 }));
 app.use(express.static(publicDir, { maxAge: prod ? '7d' : 0 }));
 
+// Admin panelini genel urlencoded limitinden (20kb) önce bağla
+app.use('/admin', adminRouter);
+
+app.use(express.urlencoded({ extended: false, limit: '20kb' }));
+
 app.use((req, res, next) => {
-  res.locals.site = site;
-  res.locals.cv = cv;
-  res.locals.categories = categories;
+  const data = getData();
+  req.clinicData = data;
+  res.locals.site = data.site;
+  res.locals.home = data.home;
+  res.locals.cv = data.cv;
+  res.locals.categories = data.categories;
   res.locals.siteUrl = siteUrl;
   res.locals.canonical = siteUrl + req.path;
   res.set('Cache-Control', prod ? 'public, max-age=0, must-revalidate' : 'no-store');
   next();
 });
 
-const t = s => `${s} | ${site.doctor}`;
 const toJsonLd = data => JSON.stringify(data).replace(/</g, '\\u003c');
-const absUrl = p => siteUrl + p;
-const physicianSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Physician',
-  '@id': absUrl('/#physician'),
-  name: cv.fullTitle,
-  url: absUrl('/hakkimda'),
-  image: absUrl('/images/selcuk-hoca.jpg'),
-  medicalSpecialty: 'PlasticSurgery',
-  description: `${site.specialty}. ${site.hospital}, ${site.district}, ${site.city}.`,
-  telephone: site.phone,
-  email: site.email,
-  availableLanguage: ['Turkish', 'English'],
-  worksFor: { '@type': 'Hospital', name: site.hospital },
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.street,
-    addressLocality: site.district,
-    addressRegion: site.city,
-    addressCountry: 'TR'
-  },
-  openingHoursSpecification: [{
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: site.openingHours.days,
-    opens: site.openingHours.opens,
-    closes: site.openingHours.closes
-  }],
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Hacettepe Üniversitesi Tıp Fakültesi' },
-    { '@type': 'CollegeOrUniversity', name: 'Necmettin Erbakan Üniversitesi Meram Tıp Fakültesi' },
-    { '@type': 'CollegeOrUniversity', name: 'Ghent University' }
-  ]
-};
-const webSiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': absUrl('/#website'),
-  url: siteUrl,
-  name: `${cv.fullTitle} — ${site.specialty}`,
-  inLanguage: 'tr-TR',
-  publisher: { '@id': absUrl('/#physician') }
-};
+const absUrl = p => (String(p || '').startsWith('http') ? p : siteUrl + p);
+const compact = list => list.filter(Boolean);
+
+function titleWith(data, s) {
+  return `${s} | ${data.site.doctor}`;
+}
+
+function buildPhysicianSchema(data) {
+  const { site, cv } = data;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Physician',
+    '@id': absUrl('/#physician'),
+    name: cv.fullTitle,
+    url: absUrl('/hakkimda'),
+    image: absUrl(site.doctorImage || '/images/selcuk-hoca.jpg'),
+    medicalSpecialty: 'PlasticSurgery',
+    description: `${site.specialty}. ${site.hospital}, ${site.district}, ${site.city}.`,
+    telephone: site.phone,
+    email: site.email,
+    availableLanguage: ['Turkish', 'English'],
+    worksFor: { '@type': 'Hospital', name: site.hospital },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.street,
+      addressLocality: site.district,
+      addressRegion: site.city,
+      addressCountry: 'TR'
+    },
+    openingHoursSpecification: [{
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: site.openingHours.days,
+      opens: site.openingHours.opens,
+      closes: site.openingHours.closes
+    }],
+    alumniOf: (cv.education || []).slice(0, 3).map(e => ({
+      '@type': 'CollegeOrUniversity',
+      name: e.title
+    }))
+  };
+}
+
+function buildWebSiteSchema(data) {
+  const { site, cv } = data;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': absUrl('/#website'),
+    url: siteUrl,
+    name: `${cv.fullTitle} — ${site.specialty}`,
+    inLanguage: 'tr-TR',
+    publisher: { '@id': absUrl('/#physician') }
+  };
+}
+
 const faqSchema = items => (items && items.length ? {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -101,6 +129,7 @@ const faqSchema = items => (items && items.length ? {
     acceptedAnswer: { '@type': 'Answer', text: f.a }
   }))
 } : null);
+
 const breadcrumbSchema = items => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -111,27 +140,53 @@ const breadcrumbSchema = items => ({
     item: absUrl(href)
   }))
 });
-const compact = list => list.filter(Boolean);
-const page = (view, title, extra = {}) => (req, res) => res.render('pages/' + view, { title: t(title), ...extra });
 
-app.get('/', page('home', 'Plastik, Rekonstrüktif ve Estetik Cerrahi — Acıbadem Atakent', {
-  description: `${cv.fullTitle} — ${site.city} ${site.district} ${site.hospital} bünyesinde burun estetiği (rinoplasti), meme estetiği ve rekonstrüksiyonu, yüz estetiği, vücut şekillendirme ve mikrocerrahi.`,
-  schema: toJsonLd([physicianSchema, webSiteSchema, faqSchema(faqs)]),
-  gallery, posts, videos, journey, faqs
-}));
-app.get('/hakkimda', page('hakkimda', 'Hakkımda ve Özgeçmiş', {
-  description: `${cv.fullTitle} özgeçmişi: Hacettepe Üniversitesi Tıp Fakültesi, Necmettin Erbakan Üniversitesi, Gent Üniversitesi fellowship, ${site.hospital} ve bilimsel yayınları.`,
-  schema: toJsonLd([physicianSchema, breadcrumbSchema([['Anasayfa', '/'], ['Hakkımda', '/hakkimda']])])
-}));
-app.get('/uygulamalar', page('uygulamalar', 'Uygulamalar ve Tedaviler', {
-  description: `${site.city} ${site.hospital}’nde rinoplasti, meme estetiği ve rekonstrüksiyonu, yüz estetiği, vücut şekillendirme, mikrocerrahi ve medikal estetik uygulamaları.`,
-  schema: toJsonLd(breadcrumbSchema([['Anasayfa', '/'], ['Uygulamalar', '/uygulamalar']]))
-}));
+const publishedPostsOf = data => (data.posts || []).filter(p => p.published !== false);
+
+// ---------------- Genel Sayfalar ----------------
+app.get('/', (req, res) => {
+  const data = req.clinicData;
+  const { site, cv, faqs, journey, videos } = data;
+  const posts = publishedPostsOf(data);
+  const gallery = (data.gallery || []).filter(g => g.active !== false);
+  res.render('pages/home', {
+    title: titleWith(data, `${site.specialty} — ${site.hospital}`),
+    description: `${cv.fullTitle} — ${site.city} ${site.district} ${site.hospital} bünyesinde burun estetiği (rinoplasti), meme estetiği ve rekonstrüksiyonu, yüz estetiği, vücut şekillendirme ve mikrocerrahi.`,
+    schema: toJsonLd(compact([buildPhysicianSchema(data), buildWebSiteSchema(data), faqSchema(faqs)])),
+    gallery,
+    posts,
+    videos,
+    journey,
+    faqs
+  });
+});
+
+app.get('/hakkimda', (req, res) => {
+  const data = req.clinicData;
+  const { site, cv } = data;
+  res.render('pages/hakkimda', {
+    title: titleWith(data, 'Hakkımda ve Özgeçmiş'),
+    description: `${cv.fullTitle} özgeçmişi: ${cv.highlights.join(', ')}.`,
+    schema: toJsonLd([buildPhysicianSchema(data), breadcrumbSchema([['Anasayfa', '/'], ['Hakkımda', '/hakkimda']])])
+  });
+});
+
+app.get('/uygulamalar', (req, res) => {
+  const data = req.clinicData;
+  const { site } = data;
+  res.render('pages/uygulamalar', {
+    title: titleWith(data, 'Uygulamalar ve Tedaviler'),
+    description: `${site.city} ${site.hospital}’nde rinoplasti, meme estetiği ve rekonstrüksiyonu, yüz estetiği, vücut şekillendirme, mikrocerrahi ve medikal estetik uygulamaları.`,
+    schema: toJsonLd(breadcrumbSchema([['Anasayfa', '/'], ['Uygulamalar', '/uygulamalar']]))
+  });
+});
+
 app.get('/uygulamalar/:slug', (req, res, next) => {
-  const c = categories.find(x => x.slug === req.params.slug);
+  const data = req.clinicData;
+  const c = data.categories.find(x => x.slug === req.params.slug);
   if (!c) return next();
   res.render('pages/uygulama-detay', {
-    title: t(c.seoTitle || c.name),
+    title: titleWith(data, c.seoTitle || c.name),
     description: c.seoDescription || c.text,
     schema: toJsonLd(compact([
       {
@@ -140,7 +195,7 @@ app.get('/uygulamalar/:slug', (req, res, next) => {
         name: c.name,
         description: c.seoDescription || c.text,
         url: absUrl('/uygulamalar/' + c.slug),
-        image: absUrl('/images/clinic.jpg'),
+        image: absUrl(c.image || data.site.clinicImage || '/images/clinic.jpg'),
         performer: { '@type': 'Physician', '@id': absUrl('/#physician') }
       },
       faqSchema(c.faqs || []),
@@ -152,13 +207,7 @@ app.get('/uygulamalar/:slug', (req, res, next) => {
 
 // ---------------- Blog: kategori filtresi + sayfalama ----------------
 const BLOG_PAGE_SIZE = 6;
-const blogCategories = [...new Set(posts.map(p => p.category))].map(name => ({
-  name,
-  count: posts.filter(p => p.category === name).length
-}));
-const isBlogCategory = name => blogCategories.some(c => c.name === name);
 
-// Arama için Türkçe karakter/aksan duyarsız normalizasyon
 const normalize = value => String(value || '')
   .toLocaleLowerCase('tr-TR')
   .normalize('NFD')
@@ -177,11 +226,20 @@ const postSearchText = p => [
   p.title,
   p.excerpt,
   p.category,
-  ...p.body.map(blockText),
+  ...(p.body || []).map(blockText),
   ...(p.faqs || []).flatMap(f => [f.q, f.a])
 ].join(' ');
 
 app.get('/blog', (req, res) => {
+  const data = req.clinicData;
+  const { site, cv } = data;
+  const posts = publishedPostsOf(data);
+  const blogCategories = [...new Set(posts.map(p => p.category))].map(name => ({
+    name,
+    count: posts.filter(p => p.category === name).length
+  }));
+  const isBlogCategory = name => blogCategories.some(c => c.name === name);
+
   const q = String(req.query.q || '').trim().slice(0, 80);
   const needle = normalize(q);
   const searching = needle.length >= 2;
@@ -217,13 +275,13 @@ app.get('/blog', (req, res) => {
       url: absUrl('/blog/' + p.slug),
       datePublished: p.date,
       dateModified: p.updated || p.date,
-      image: absUrl('/images/blog.jpg'),
+      image: absUrl(p.image || site.blogImage || '/images/blog.jpg'),
       author: { '@type': 'Person', name: cv.fullTitle }
     }))
   };
 
   const locals = {
-    title: t(searching ? `Blog arama: ${q}` : 'Bilgilendirme ve Blog'),
+    title: titleWith(data, searching ? `Blog arama: ${q}` : 'Bilgilendirme ve Blog'),
     description: `${site.doctor} tarafından hazırlanan rinoplasti, meme cerrahisi, yüz estetiği, vücut şekillendirme, rekonstrüktif mikrocerrahi ve medikal estetik hakkında bilgilendirme yazıları.`,
     noindex: Boolean(activeCategory || searching),
     canonical,
@@ -238,19 +296,18 @@ app.get('/blog', (req, res) => {
     totalPosts: list.length
   };
 
-  // Aynı adres iki farklı gösterim döndürebildiği için önbellekleri ayır.
   res.set('Vary', 'X-Partial');
-
-  // Canlı arama: yalnızca sonuç bölgesini döndür (progressive enhancement).
   if (req.get('X-Partial') === '1') {
     res.set('Cache-Control', 'no-store');
     return res.render('partials/blog-results', locals);
   }
-
   res.render('pages/blog', locals);
 });
 
 app.get('/blog/:slug', (req, res, next) => {
+  const data = req.clinicData;
+  const { site, cv, categories } = data;
+  const posts = publishedPostsOf(data);
   const p = posts.find(x => x.slug === req.params.slug);
   if (!p) return next();
 
@@ -261,7 +318,7 @@ app.get('/blog/:slug', (req, res, next) => {
   ].slice(0, 3);
 
   res.render('pages/blog-detay', {
-    title: t(p.title),
+    title: titleWith(data, p.title),
     description: p.excerpt,
     ogType: 'article',
     publishedTime: p.date,
@@ -271,7 +328,7 @@ app.get('/blog/:slug', (req, res, next) => {
         '@type': 'Article',
         headline: p.title,
         description: p.excerpt,
-        image: absUrl('/images/blog.jpg'),
+        image: absUrl(p.image || site.blogImage || '/images/blog.jpg'),
         datePublished: p.date,
         dateModified: p.updated || p.date,
         inLanguage: 'tr-TR',
@@ -280,7 +337,7 @@ app.get('/blog/:slug', (req, res, next) => {
         publisher: {
           '@type': 'Organization',
           name: cv.fullTitle,
-          logo: { '@type': 'ImageObject', url: absUrl('/favicon.svg') }
+          logo: { '@type': 'ImageObject', url: absUrl(site.logoImage || site.faviconImage || '/favicon.svg') }
         }
       },
       faqSchema(p.faqs || []),
@@ -292,19 +349,22 @@ app.get('/blog/:slug', (req, res, next) => {
   });
 });
 
-// Eski site içi arama adresi artık blog aramasına yönlendirilir.
 app.get('/arama', (req, res) => {
   const q = String(req.query.q || '').trim().slice(0, 80);
   res.redirect(301, '/blog' + (q ? '?q=' + encodeURIComponent(q) : ''));
 });
 
-app.get('/kvkk', page('kvkk', 'KVKK ve Gizlilik', {
-  description: `${cv.fullTitle} tarafından iletişim formu aracılığıyla toplanan kişisel verilerin işlenmesine ilişkin KVKK aydınlatma metni.`,
-  schema: toJsonLd(breadcrumbSchema([['Anasayfa', '/'], ['KVKK ve Gizlilik', '/kvkk']]))
-}));
+app.get('/kvkk', (req, res) => {
+  const data = req.clinicData;
+  res.render('pages/kvkk', {
+    title: titleWith(data, 'KVKK ve Gizlilik'),
+    description: `${data.cv.fullTitle} tarafından iletişim formu aracılığıyla toplanan kişisel verilerin işlenmesine ilişkin KVKK aydınlatma metni.`,
+    schema: toJsonLd(breadcrumbSchema([['Anasayfa', '/'], ['KVKK ve Gizlilik', '/kvkk']]))
+  });
+});
 
-// İletişim / randevu formu
-const hits = new Map(); // IP başına saatlik sınır (yalnızca bellekte tutulur)
+// ---------------- İletişim / randevu formu ----------------
+const hits = new Map();
 const RATE_WINDOW = 3600e3;
 const RATE_LIMIT = 10;
 const pruneHits = () => {
@@ -334,20 +394,29 @@ const validCsrf = token => {
   return expected.length === sig.length && crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sig));
 };
 
-const mapQuery = encodeURIComponent(site.address);
-const iletisimPage = (res, status, data) => res.status(status).render('pages/iletisim', {
-  title: t('İletişim ve Randevu — Küçükçekmece, İstanbul'),
-  description: `${cv.fullTitle} randevu ve iletişim bilgileri: ${site.hospital}, ${site.address}, Telefon: ${site.phone}.`,
-  schema: toJsonLd([physicianSchema, breadcrumbSchema([['Anasayfa', '/'], ['İletişim', '/iletisim']])]),
-  errors: {}, values: {}, ok: false, mapQuery, csrf: newCsrf(),
-  ...data
-});
+const iletisimPage = (req, res, status, extra) => {
+  const data = req.clinicData;
+  const { site, cv } = data;
+  const mapQuery = encodeURIComponent(site.address);
+  return res.status(status).render('pages/iletisim', {
+    title: titleWith(data, `İletişim ve Randevu — ${site.district}, ${site.city}`),
+    description: `${cv.fullTitle} randevu ve iletişim bilgileri: ${site.hospital}, ${site.address}, Telefon: ${site.phone}.`,
+    schema: toJsonLd([buildPhysicianSchema(data), breadcrumbSchema([['Anasayfa', '/'], ['İletişim', '/iletisim']])]),
+    errors: {},
+    values: {},
+    ok: false,
+    mapQuery,
+    csrf: newCsrf(),
+    ...extra
+  });
+};
 
-app.get('/iletisim', (req, res) => iletisimPage(res, 200, { ok: req.query.ok === '1' }));
+app.get('/iletisim', (req, res) => iletisimPage(req, res, 200, { ok: req.query.ok === '1' }));
 
 app.post('/iletisim', async (req, res) => {
+  const data = req.clinicData;
   const b = req.body || {};
-  if (b.website) return res.redirect('/iletisim?ok=1'); // honeypot: botlar doldurur
+  if (b.website) return res.redirect('/iletisim?ok=1');
 
   const now = Date.now();
   const list = (hits.get(req.ip) || []).filter(x => now - x < RATE_WINDOW);
@@ -355,29 +424,29 @@ app.post('/iletisim', async (req, res) => {
   hits.set(req.ip, list);
 
   const values = {
-    name: String(b.name || '').trim().slice(0, 100), phone: String(b.phone || '').trim().slice(0, 30),
-    email: String(b.email || '').trim().slice(0, 120), topic: String(b.topic || '').slice(0, 60),
+    name: String(b.name || '').trim().slice(0, 100),
+    phone: String(b.phone || '').trim().slice(0, 30),
+    email: String(b.email || '').trim().slice(0, 120),
+    topic: String(b.topic || '').slice(0, 60),
     message: String(b.message || '').trim().slice(0, 1500)
   };
   const errors = {};
 
   if (list.length > RATE_LIMIT) {
     errors.form = 'Çok fazla deneme yaptınız. Lütfen bir saat sonra tekrar deneyin.';
-    return iletisimPage(res, 429, { values, errors });
+    return iletisimPage(req, res, 429, { values, errors });
   }
   if (!validCsrf(b._csrf)) {
     errors.form = 'Form oturumu doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin.';
-    return iletisimPage(res, 400, { values, errors });
+    return iletisimPage(req, res, 400, { values, errors });
   }
 
-  // Ad soyad: yalnızca harf, boşluk, kesme işareti ve tire
   const namePattern = /^[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû' -]+$/;
   const nameLetters = (values.name.match(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]/g) || []).length;
   if (values.name.length < 3 || values.name.length > 60 || !namePattern.test(values.name) || nameLetters < 2) {
     errors.name = 'Ad soyadı yalnızca harflerden oluşmalıdır (en az 2 harf).';
   }
 
-  // Telefon: 555 555 55 55 biçimi (10 hane, 5 ile başlar)
   const phoneDigits = values.phone.replace(/\D/g, '');
   const national = phoneDigits.length === 12 && phoneDigits.startsWith('90')
     ? phoneDigits.slice(2)
@@ -388,7 +457,6 @@ app.post('/iletisim', async (req, res) => {
     values.phone = national.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
   }
 
-  // E-posta: isteğe bağlı, girilirse @ ve alan adı zorunlu
   if (values.email) {
     values.email = values.email.toLocaleLowerCase('tr-TR');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) {
@@ -397,32 +465,42 @@ app.post('/iletisim', async (req, res) => {
   }
 
   if (!b.kvkk) errors.kvkk = 'Aydınlatma metnini onaylamanız gerekir.';
-  if (Object.keys(errors).length) return iletisimPage(res, 400, { values, errors });
+  if (Object.keys(errors).length) return iletisimPage(req, res, 400, { values, errors });
 
   try {
-    await fs.promises.mkdir(path.join(__dirname, 'storage'), { recursive: true });
-    await fs.promises.appendFile(path.join(__dirname, 'storage', 'submissions.jsonl'),
-      JSON.stringify({ ...values, status: 'yeni', kvkkApprovedAt: new Date().toISOString(), kvkkVersion: site.legalUpdatedAt }) + '\n');
+    await appendSubmission({
+      ...values,
+      status: 'yeni',
+      source: 'web',
+      kvkkApprovedAt: new Date().toISOString(),
+      kvkkVersion: data.site.legalUpdatedAt
+    });
   } catch (err) {
     console.error('Randevu talebi kaydedilemedi:', err);
     errors.form = 'Talebiniz kaydedilemedi. Lütfen telefon veya WhatsApp üzerinden bize ulaşın.';
-    return iletisimPage(res, 500, { values, errors });
+    return iletisimPage(req, res, 500, { values, errors });
   }
   res.redirect('/iletisim?ok=1');
 });
 
-// robots.txt ve sitemap.xml
+// ---------------- robots.txt & sitemap.xml ----------------
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(
-    `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`
+    `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${siteUrl}/sitemap.xml\n`
   );
 });
+
 app.get('/sitemap.xml', (req, res) => {
+  const data = req.clinicData;
   const entries = [
-    ['/', 1, 'monthly'], ['/hakkimda', 0.8, 'monthly'], ['/uygulamalar', 0.9, 'monthly'],
-    ['/blog', 0.8, 'weekly'], ['/iletisim', 0.7, 'yearly'], ['/kvkk', 0.3, 'yearly'],
-    ...categories.map(c => ['/uygulamalar/' + c.slug, 0.8, 'monthly']),
-    ...posts.map(p => ['/blog/' + p.slug, 0.7, 'monthly', p.updated || p.date])
+    ['/', 1, 'monthly'],
+    ['/hakkimda', 0.8, 'monthly'],
+    ['/uygulamalar', 0.9, 'monthly'],
+    ['/blog', 0.8, 'weekly'],
+    ['/iletisim', 0.7, 'yearly'],
+    ['/kvkk', 0.3, 'yearly'],
+    ...data.categories.map(c => ['/uygulamalar/' + c.slug, 0.8, 'monthly']),
+    ...publishedPostsOf(data).map(p => ['/blog/' + p.slug, 0.7, 'monthly', p.updated || p.date])
   ];
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -432,19 +510,28 @@ app.get('/sitemap.xml', (req, res) => {
     ).join('\n') + '\n</urlset>';
   res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(xml);
 });
+
 app.get('/favicon.ico', (req, res) => res.redirect(301, '/favicon.svg'));
 
-app.use((req, res) => res.status(404).render('pages/404', {
-  title: t('Sayfa bulunamadı (404)'),
-  description: 'Aradığınız sayfa taşınmış, adresi değişmiş veya kaldırılmış olabilir.',
-  noindex: true
-}));
+app.use((req, res) => {
+  const data = req.clinicData || getData();
+  res.status(404).render('pages/404', {
+    title: titleWith(data, 'Sayfa bulunamadı (404)'),
+    description: 'Aradığınız sayfa taşınmış, adresi değişmiş veya kaldırılmış olabilir.',
+    noindex: true
+  });
+});
+
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   console.error(err);
-  res.status(500).render('pages/500', { title: t('Beklenmeyen bir hata oluştu'), noindex: true });
+  const data = req.clinicData || getData();
+  res.status(500).render('pages/500', {
+    title: titleWith(data, 'Beklenmeyen bir hata oluştu'),
+    noindex: true
+  });
 });
 
 const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`Site hazır: http://localhost:${port}`));
+app.listen(port, () => console.log(`Site hazır: http://localhost:${port}  |  Admin paneli: http://localhost:${port}/admin`));

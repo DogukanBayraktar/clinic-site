@@ -1,0 +1,179 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Hakkımda &amp; Özgeçmiş (CV)</h2>
+    <p>Hekim profili, biyografi, eğitim/kariyer zaman çizelgesi, ödüller, kurslar ve tüm bilimsel yayınları buradan güncelleyin.</p>
+  </div>
+  <div class="page-head__actions">
+    <a href="/hakkimda" target="_blank" rel="noopener" class="btn btn-ghost">Hakkımda Sayfasını Gör ↗</a>
+  </div>
+</div>
+
+<form method="post" action="/admin/hakkimda">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <div class="card">
+    <div class="card__head"><h3>Profil &amp; Öne Çıkanlar</h3></div>
+    <div class="card__body">
+      <div class="grid-main-side">
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="cv-title">Tam Ünvan ve İsim</label>
+              <input id="cv-title" name="fullTitle" class="input" value="<%= cv.fullTitle %>">
+            </div>
+            <div class="field">
+              <label for="cv-inst">Aktif Kurum</label>
+              <input id="cv-inst" name="currentInstitution" class="input" value="<%= cv.currentInstitution %>">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="cv-birth">Doğum Tarihi / Yeri</label>
+              <input id="cv-birth" name="birth" class="input" value="<%= cv.birth %>">
+            </div>
+            <div class="field">
+              <label for="cv-lang">Yabancı Dil</label>
+              <input id="cv-lang" name="languages" class="input" value="<%= cv.languages %>">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cv-highlights">Öne Çıkan Maddeler (Anasayfada görünür · her satıra bir madde)</label>
+            <textarea id="cv-highlights" name="highlightsText" class="textarea" rows="4"><%= (cv.highlights || []).join('\n') %></textarea>
+          </div>
+        </div>
+
+        <div class="picker" data-picker="image">
+          <label class="field__label">Doktor Fotoğrafı</label>
+          <div class="picker__preview" data-picker-preview>
+            <% if (site.doctorImage) { %><img src="<%= site.doctorImage %>" alt=""><% } else { %><span>Önizleme yok</span><% } %>
+          </div>
+          <input name="doctorImage" class="input input--sm" data-picker-input value="<%= site.doctorImage || '' %>">
+          <div class="flex-gap">
+            <input type="file" accept="image/*" class="file-input-hidden" data-picker-file>
+            <button type="button" class="btn btn-ghost btn-sm" data-picker-upload>Yükle</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-picker-open>Seç</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h3>Biyografi Paragrafları</h3></div>
+    <div class="card__body">
+      <div data-textlist-editor data-target="cv-bio-json">
+        <input type="hidden" id="cv-bio-json" name="bioJson" value="<%= JSON.stringify(cv.bio || []) %>">
+        <div class="editor-list" data-editor-list></div>
+        <div class="editor-toolbar">
+          <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Paragraf Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card__head"><h3>Eğitim ve Fellowship</h3></div>
+      <div class="card__body">
+        <div data-edu-editor data-target="cv-edu-json">
+          <input type="hidden" id="cv-edu-json" name="educationJson" value="<%= JSON.stringify(cv.education || []) %>">
+          <div class="editor-list" data-editor-list></div>
+          <div class="editor-toolbar">
+            <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Eğitim Ekle</button>
+          </div>
+        </div>
+        <div class="form-grid mt-3">
+          <div class="field">
+            <label for="cv-thesis-t">Tıpta Uzmanlık Tezi Başlığı</label>
+            <textarea id="cv-thesis-t" name="thesisTitle" class="textarea" rows="2"><%= (cv.thesis && cv.thesis.title) || '' %></textarea>
+          </div>
+          <div class="field">
+            <label for="cv-thesis-m">Tez Bilgisi (Yıl, Şehir, Danışman)</label>
+            <input id="cv-thesis-m" name="thesisMeta" class="input" value="<%= (cv.thesis && cv.thesis.meta) || '' %>">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head"><h3>Çalıştığı Kurumlar</h3></div>
+      <div class="card__body">
+        <div data-career-editor data-target="cv-career-json">
+          <input type="hidden" id="cv-career-json" name="careerJson" value="<%= JSON.stringify(cv.career || []) %>">
+          <div class="editor-list" data-editor-list></div>
+          <div class="editor-toolbar">
+            <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Kurum Ekle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <h3>Ödüller, Paneller ve Kurslar</h3>
+      <small>Her satıra bir kayıt yazın</small>
+    </div>
+    <div class="card__body form-grid">
+      <div class="field">
+        <label for="cv-awards">Ödüller (<%= (cv.awards || []).length %>)</label>
+        <textarea id="cv-awards" name="awardsText" class="textarea" rows="3"><%= (cv.awards || []).join('\n') %></textarea>
+      </div>
+      <div class="field">
+        <label for="cv-panels">Paneller ve Dersler (<%= (cv.panels || []).length %>)</label>
+        <textarea id="cv-panels" name="panelsText" class="textarea" rows="4"><%= (cv.panels || []).join('\n') %></textarea>
+      </div>
+      <div class="field">
+        <label for="cv-courses">Katıldığı Kurslar ve Eğitimler (<%= (cv.courses || []).length %>)</label>
+        <textarea id="cv-courses" name="coursesText" class="textarea" rows="5"><%= (cv.courses || []).join('\n') %></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <h3>Araştırma ve Bilimsel Yayınlar</h3>
+      <small>Her satıra bir yayın / bildiri yazın</small>
+    </div>
+    <div class="card__body form-grid">
+      <% const pub = cv.publications || {}; %>
+      <div class="field">
+        <label for="pub-sci">I. SCI Dizininde Yayımlanan Makaleler (<%= (pub.sci || []).length %>)</label>
+        <textarea id="pub-sci" name="pubSci" class="textarea textarea--mono" rows="7"><%= (pub.sci || []).join('\n') %></textarea>
+      </div>
+      <div class="field">
+        <label for="pub-int">II. Diğer Uluslararası Dergilerde Yayımlanan Makaleler (<%= (pub.international || []).length %>)</label>
+        <textarea id="pub-int" name="pubInternational" class="textarea textarea--mono" rows="4"><%= (pub.international || []).join('\n') %></textarea>
+      </div>
+      <div class="field">
+        <label for="pub-nat">III. Ulusal Dizindeki Dergilerde Yayımlanan Makaleler (<%= (pub.national || []).length %>)</label>
+        <textarea id="pub-nat" name="pubNational" class="textarea textarea--mono" rows="4"><%= (pub.national || []).join('\n') %></textarea>
+      </div>
+      <div class="field">
+        <label for="pub-chap">IV. Uluslararası Kitap Bölümleri (<%= (pub.chapters || []).length %>)</label>
+        <textarea id="pub-chap" name="pubChapters" class="textarea textarea--mono" rows="5"><%= (pub.chapters || []).join('\n') %></textarea>
+      </div>
+      <div class="field">
+        <label for="pub-cong">V. Katıldığı Sempozyum ve Kongreler (<%= (pub.congresses || []).length %>)</label>
+        <textarea id="pub-cong" name="pubCongresses" class="textarea textarea--mono" rows="6"><%= (pub.congresses || []).join('\n') %></textarea>
+      </div>
+      <div class="field">
+        <label for="pub-oral">A. Sözlü Bildiriler (<%= (pub.oral || []).length %>)</label>
+        <textarea id="pub-oral" name="pubOral" class="textarea textarea--mono" rows="6"><%= (pub.oral || []).join('\n') %></textarea>
+      </div>
+      <div class="field">
+        <label for="pub-post">B. Posterler (<%= (pub.posters || []).length %>)</label>
+        <textarea id="pub-post" name="pubPosters" class="textarea textarea--mono" rows="6"><%= (pub.posters || []).join('\n') %></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-save">
+    <span>Hakkımda ve JSON-LD Physician şeması birlikte güncellenir.</span>
+    <button type="submit" class="btn btn-primary">Özgeçmişi Kaydet</button>
+  </div>
+</form>
+
+<%- include('_foot') %>

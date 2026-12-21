@@ -1,0 +1,94 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Blog Yazıları</h2>
+    <p>Toplam <%= totalCount %> yazı · <%= publishedCount %> yayında · <%= draftCount %> taslak.</p>
+  </div>
+  <div class="page-head__actions">
+    <a href="/blog" target="_blank" rel="noopener" class="btn btn-ghost">Blog Sayfasını Gör ↗</a>
+    <a href="/admin/blog/yeni" class="btn btn-primary">+ Yeni Blog Yazısı</a>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="chips">
+    <a href="/admin/blog" class="chip <%= !activeState && !activeCategory ? 'is-on' : '' %>">Tümü <span class="chip__n"><%= totalCount %></span></a>
+    <a href="/admin/blog?durum=yayinda" class="chip <%= activeState === 'yayinda' ? 'is-on' : '' %>">Yayında <span class="chip__n"><%= publishedCount %></span></a>
+    <a href="/admin/blog?durum=taslak" class="chip <%= activeState === 'taslak' ? 'is-on' : '' %>">Taslak <span class="chip__n"><%= draftCount %></span></a>
+    <% allCategories.forEach(c => { %>
+    <a href="/admin/blog?kategori=<%= encodeURIComponent(c) %>" class="chip <%= activeCategory === c ? 'is-on' : '' %>"><%= c %></a>
+    <% }) %>
+  </div>
+
+  <form method="get" action="/admin/blog" class="search-form">
+    <input type="search" name="q" class="input input--sm" value="<%= searchQuery %>" placeholder="Başlık veya özet ara...">
+    <button type="submit" class="btn btn-ghost btn-sm">Ara</button>
+    <% if (searchQuery) { %><a href="/admin/blog" class="btn btn-ghost btn-sm">Temizle</a><% } %>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card__body card__body--flush">
+    <% if (!posts.length) { %>
+    <div class="empty">
+      <strong>Yazı bulunamadı</strong>
+      <p class="muted">Yeni bir bilgilendirme yazısı ekleyerek başlayabilirsiniz.</p>
+      <a href="/admin/blog/yeni" class="btn btn-primary mt-2">+ Yeni Blog Yazısı</a>
+    </div>
+    <% } else { %>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Kapak</th>
+            <th>Başlık</th>
+            <th>Kategori</th>
+            <th>Tarih</th>
+            <th>Durum</th>
+            <th class="text-right">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% posts.forEach(p => { %>
+          <tr>
+            <td><img src="<%= p.image || site.blogImage || '/images/blog.jpg' %>" alt="" class="tbl__thumb"></td>
+            <td>
+              <a href="/admin/blog/<%= p.slug %>" class="tbl__title"><%= p.title %></a>
+              <span class="tbl__sub">/blog/<%= p.slug %> · <%= p.minutes %> dk · <%= (p.faqs || []).length %> SSS · <%= (p.body || []).length %> blok</span>
+            </td>
+            <td><span class="badge badge--muted"><%= p.category %></span></td>
+            <td class="tbl__num"><%= p.date %></td>
+            <td>
+              <% if (p.published !== false) { %>
+              <span class="badge badge--ok">Yayında</span>
+              <% } else { %>
+              <span class="badge badge--warn">Taslak</span>
+              <% } %>
+            </td>
+            <td class="text-right">
+              <div class="tbl__actions">
+                <% if (p.published !== false) { %>
+                <a href="/blog/<%= p.slug %>" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">Görüntüle</a>
+                <% } %>
+                <form method="post" action="/admin/blog/<%= p.slug %>/durum" class="inline-form">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button type="submit" class="btn btn-ghost btn-xs"><%= p.published !== false ? 'Taslağa Al' : 'Yayınla' %></button>
+                </form>
+                <a href="/admin/blog/<%= p.slug %>" class="btn btn-primary btn-xs">Düzenle</a>
+                <form method="post" action="/admin/blog/<%= p.slug %>/sil" class="inline-form" data-confirm="“<%= p.title %>” yazısını silmek istediğinize emin misiniz?">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button type="submit" class="btn btn-danger btn-xs">Sil</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('_foot') %>

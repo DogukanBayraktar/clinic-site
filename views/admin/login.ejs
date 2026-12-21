@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= title %></title>
+  <link rel="icon" href="<%= site.faviconImage || '/favicon.svg' %>">
+  <link rel="stylesheet" href="/css/admin.css?v=<%= v %>">
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-card__logo" aria-hidden="true">
+      <% if (site.logoImage) { %><img src="<%= site.logoImage %>" alt=""><% } else { %>K<% } %>
+    </div>
+    <h1>Yönetim Paneli</h1>
+    <p class="login-card__sub"><%= site.doctor %> — <%= site.hospital %></p>
+
+    <% if (error) { %>
+    <div class="alert alert--err" role="alert">
+      <span><%= error %></span>
+    </div>
+    <% } %>
+
+    <form method="post" action="/admin/login" class="form-grid">
+      <div class="field">
+        <label for="l-user">Kullanıcı Adı</label>
+        <input id="l-user" name="username" class="input" type="text" required autocomplete="username" value="<%= username %>" placeholder="admin" autofocus>
+      </div>
+      <div class="field">
+        <label for="l-pass">Şifre</label>
+        <div class="pass-wrap">
+          <input id="l-pass" name="password" class="input" type="password" required autocomplete="current-password" placeholder="••••••••">
+          <button type="button" class="pass-toggle" data-pass-toggle>Göster</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-full mt-1">Giriş Yap</button>
+    </form>
+
+    <div class="login-card__foot">
+      <span>KVKK &amp; Oturum Korumalı</span>
+      <a href="/">← Siteye dön</a>
+    </div>
+  </div>
+  <script src="/js/admin.js?v=<%= v %>" defer></script>
+</body>
+</html>

@@ -32,7 +32,7 @@
   <div class="grid grid--posts">
     <% posts.forEach(p => { %>
     <a class="post-card" href="/blog/<%= p.slug %>">
-      <div class="ph post-card__media"><img src="/images/blog.jpg" alt=""></div>
+      <div class="ph post-card__media"><img src="<%= p.image || site.blogImage || '/images/blog.jpg' %>" alt=""></div>
       <div class="post-card__body">
         <div class="post-card__meta">
           <span class="tag"><%= p.category %></span>

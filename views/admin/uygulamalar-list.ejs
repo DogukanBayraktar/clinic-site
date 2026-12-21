@@ -1,0 +1,81 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Uygulamalar ve Tedaviler</h2>
+    <p>Anasayfadaki vitrinde, üst/alt menüde ve detay sayfalarında gösterilen <%= categories.length %> hizmet kategorisi.</p>
+  </div>
+  <div class="page-head__actions">
+    <a href="/uygulamalar" target="_blank" rel="noopener" class="btn btn-ghost">Uygulamaları Gör ↗</a>
+    <a href="/admin/uygulamalar/yeni" class="btn btn-primary">+ Yeni Uygulama Ekle</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card__body card__body--flush">
+    <% if (!categories.length) { %>
+    <div class="empty">
+      <strong>Henüz uygulama kategorisi yok</strong>
+      <a href="/admin/uygulamalar/yeni" class="btn btn-primary mt-2">+ İlk Uygulamayı Ekle</a>
+    </div>
+    <% } else { %>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Sıra</th>
+            <th>Görsel</th>
+            <th>Kategori Adı</th>
+            <th>İçerik Özeti</th>
+            <th class="text-right">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% categories.forEach((c, idx) => { %>
+          <tr>
+            <td>
+              <div class="flex-gap">
+                <form method="post" action="/admin/uygulamalar/sirala" class="inline-form">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <input type="hidden" name="slug" value="<%= c.slug %>">
+                  <input type="hidden" name="dir" value="up">
+                  <button type="submit" class="btn btn-ghost btn-xs" <%= idx === 0 ? 'disabled' : '' %> title="Yukarı taşı">↑</button>
+                </form>
+                <form method="post" action="/admin/uygulamalar/sirala" class="inline-form">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <input type="hidden" name="slug" value="<%= c.slug %>">
+                  <input type="hidden" name="dir" value="down">
+                  <button type="submit" class="btn btn-ghost btn-xs" <%= idx === categories.length - 1 ? 'disabled' : '' %> title="Aşağı taşı">↓</button>
+                </form>
+              </div>
+            </td>
+            <td><img src="<%= c.image || site.clinicImage || '/images/clinic.jpg' %>" alt="" class="tbl__thumb"></td>
+            <td>
+              <a href="/admin/uygulamalar/<%= c.slug %>" class="tbl__title"><%= c.name %></a>
+              <span class="tbl__sub">/uygulamalar/<%= c.slug %></span>
+            </td>
+            <td>
+              <span class="badge badge--muted"><%= (c.procedures || []).length %> işlem</span>
+              <span class="badge badge--muted"><%= (c.overview || []).length %> paragraf</span>
+              <span class="badge badge--muted"><%= (c.faqs || []).length %> SSS</span>
+            </td>
+            <td class="text-right">
+              <div class="tbl__actions">
+                <a href="/uygulamalar/<%= c.slug %>" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">Görüntüle</a>
+                <a href="/admin/uygulamalar/<%= c.slug %>" class="btn btn-primary btn-xs">Düzenle</a>
+                <form method="post" action="/admin/uygulamalar/<%= c.slug %>/sil" class="inline-form" data-confirm="“<%= c.name %>” kategorisini silmek istediğinize emin misiniz?">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button type="submit" class="btn btn-danger btn-xs">Sil</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('_foot') %>

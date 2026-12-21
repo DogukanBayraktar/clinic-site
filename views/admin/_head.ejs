@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="csrf-token" content="<%= csrf %>">
+  <title><%= title %></title>
+  <link rel="icon" href="<%= site.faviconImage || '/favicon.svg' %>">
+  <link rel="stylesheet" href="/css/admin.css?v=<%= v %>">
+</head>
+<body>
+<div class="adm-shell">
+  <div class="adm-backdrop" id="adm-backdrop"></div>
+  <aside class="adm-sidebar" id="adm-sidebar" aria-label="Yönetim menüsü">
+    <a href="/admin" class="adm-brand">
+      <div class="adm-brand__logo" aria-hidden="true">
+        <% if (site.logoImage) { %><img src="<%= site.logoImage %>" alt=""><% } else { %>K<% } %>
+      </div>
+      <div class="adm-brand__text">
+        <strong><%= site.doctor %></strong>
+        <small>Yönetim Paneli</small>
+      </div>
+    </a>
+
+    <nav class="adm-nav">
+      <div class="adm-nav__group">Genel</div>
+      <a href="/admin" class="adm-nav__link <%= activeNav === 'dashboard' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Genel Bakış</span>
+      </a>
+      <a href="/admin/talepler" class="adm-nav__link <%= activeNav === 'talepler' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Randevu Talepleri</span>
+        <% if (newLeadCount > 0) { %><span class="adm-nav__badge"><%= newLeadCount %></span><% } %>
+      </a>
+
+      <div class="adm-nav__group">İçerik Yönetimi</div>
+      <a href="/admin/blog" class="adm-nav__link <%= activeNav === 'blog' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>
+        <span>Blog Yazıları</span>
+      </a>
+      <a href="/admin/uygulamalar" class="adm-nav__link <%= activeNav === 'uygulamalar' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Uygulamalar</span>
+      </a>
+      <a href="/admin/anasayfa" class="adm-nav__link <%= activeNav === 'anasayfa' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Anasayfa &amp; SSS</span>
+      </a>
+      <a href="/admin/hakkimda" class="adm-nav__link <%= activeNav === 'hakkimda' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Hakkımda &amp; CV</span>
+      </a>
+
+      <div class="adm-nav__group">Medya</div>
+      <a href="/admin/galeri" class="adm-nav__link <%= activeNav === 'galeri' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Öncesi / Sonrası</span>
+      </a>
+      <a href="/admin/videolar" class="adm-nav__link <%= activeNav === 'videolar' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span>Videolar</span>
+      </a>
+      <a href="/admin/medya" class="adm-nav__link <%= activeNav === 'medya' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Medya Kütüphanesi</span>
+      </a>
+
+      <div class="adm-nav__group">Sistem</div>
+      <a href="/admin/ayarlar" class="adm-nav__link <%= activeNav === 'ayarlar' ? 'is-active' : '' %>">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Ayarlar &amp; Güvenlik</span>
+      </a>
+    </nav>
+
+    <div class="adm-sidebar__foot">
+      <div class="adm-user-mini">
+        <div class="adm-user-mini__avatar"><%= (adminUser.name || adminUser.username).slice(0, 1).toUpperCase() %></div>
+        <div>
+          <strong><%= adminUser.name || adminUser.username %></strong>
+          <small><%= adminUser.role === 'admin' ? 'Yönetici' : 'Editör' %> · @<%= adminUser.username %></small>
+        </div>
+      </div>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button type="submit" class="adm-logout-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Çıkış Yap
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="adm-main">
+    <header class="adm-topbar">
+      <div class="adm-topbar__left">
+        <button type="button" class="adm-menu-btn" id="adm-menu-btn" aria-label="Menüyü aç">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h1 class="adm-topbar__title"><%= title.replace(/\s*\|\s*Admin Paneli$/, '') %></h1>
+      </div>
+      <div class="adm-topbar__right">
+        <a href="/admin/blog/yeni" class="btn btn-primary btn-sm">+ Yeni Yazı</a>
+        <a href="/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Siteyi Gör ↗</a>
+      </div>
+    </header>
+
+    <main class="adm-content">
+      <div id="adm-toast-area">
+        <% if (flash) { %>
+        <div class="alert alert--<%= flash.type %>" role="status">
+          <span><%= flash.text %></span>
+          <button type="button" class="alert__close" data-close-alert aria-label="Kapat">×</button>
+        </div>
+        <% } %>
+        <% if (defaultPassWarning && activeNav !== 'ayarlar') { %>
+        <div class="alert alert--warn" role="alert">
+          <span><strong>Güvenlik uyarısı:</strong> Varsayılan yönetici şifresi kullanılıyor. Lütfen canlıya almadan önce <a href="/admin/ayarlar?tab=guvenlik"><u>Ayarlar &gt; Hesap ve Güvenlik</u></a> bölümünden şifrenizi değiştirin.</span>
+          <button type="button" class="alert__close" data-close-alert aria-label="Kapat">×</button>
+        </div>
+        <% } %>
+      </div>

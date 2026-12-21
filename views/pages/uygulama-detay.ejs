@@ -2,7 +2,7 @@
 <%- include('../partials/pagehead', { heading: c.name, lead: c.text }) %>
 <section class="section"><div class="container detail">
   <div class="detail__main">
-    <div class="ph"><img src="/images/clinic.jpg" alt="<%= c.name %>"></div>
+    <div class="ph"><img src="<%= c.image || site.clinicImage || '/images/clinic.jpg' %>" alt="<%= c.name %>"></div>
     <div class="prose">
       <h2><%= c.name %> hakkında</h2>
       <% (c.overview || [c.text]).forEach(par => { %>
@@ -49,7 +49,7 @@
   <div class="related">
     <% categories.filter(x => x.slug !== c.slug).slice(0, 3).forEach(x => { %>
     <a class="rel" href="/uygulamalar/<%= x.slug %>">
-      <div class="ph rel__media"><img src="/images/clinic.jpg" alt=""></div>
+      <div class="ph rel__media"><img src="<%= x.image || site.clinicImage || '/images/clinic.jpg' %>" alt=""></div>
       <div class="rel__body">
         <span class="rel__eyebrow">Uygulama</span>
         <h3><%= x.name %></h3>

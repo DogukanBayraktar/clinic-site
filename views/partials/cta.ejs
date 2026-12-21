@@ -2,8 +2,8 @@
   <div class="container">
     <div class="cta reveal">
       <div class="cta__copy">
-        <h2><%= typeof heading !== 'undefined' ? heading : 'Muayene için randevu oluşturun.' %></h2>
-        <p>Beklentilerinizi birlikte değerlendirelim; size uygun seçenekleri ve süreci açıkça konuşalım.</p>
+        <h2><%= typeof heading !== 'undefined' ? heading : (typeof home !== 'undefined' && home.ctaHeading ? home.ctaHeading : 'Muayene için randevu oluşturun.') %></h2>
+        <p><%= typeof home !== 'undefined' && home.ctaText ? home.ctaText : 'Beklentilerinizi birlikte değerlendirelim; size uygun seçenekleri ve süreci açıkça konuşalım.' %></p>
       </div>
       <div class="cta__actions">
         <a href="/iletisim#randevu" class="btn btn-primary">Randevu Al</a>

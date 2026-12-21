@@ -15,7 +15,7 @@
     </div>
 
     <div class="ph post-hero">
-      <img src="/images/blog.jpg" alt="">
+      <img src="<%= p.image || site.blogImage || '/images/blog.jpg' %>" alt="">
     </div>
 
     <div class="prose post-content">
@@ -69,7 +69,7 @@
       <div class="related">
         <% related.forEach(x => { %>
         <a class="rel" href="/blog/<%= x.slug %>">
-          <div class="ph rel__media"><img src="/images/blog.jpg" alt=""></div>
+          <div class="ph rel__media"><img src="<%= x.image || site.blogImage || '/images/blog.jpg' %>" alt=""></div>
           <div class="rel__body">
             <span class="rel__eyebrow"><%= x.category %></span>
             <h3><%= x.title %></h3>

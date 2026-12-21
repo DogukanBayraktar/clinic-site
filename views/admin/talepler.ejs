@@ -1,0 +1,158 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Randevu ve İletişim Talepleri</h2>
+    <p>Web formundan ve manuel eklenen tüm hasta taleplerini filtreleyin, durum güncelleyin veya dışa aktarın.</p>
+  </div>
+  <div class="page-head__actions">
+    <a href="/admin/talepler/export.csv" class="btn btn-ghost">CSV Dışa Aktar</a>
+    <button type="button" class="btn btn-primary" data-modal-open="new-lead-modal">+ Manuel Talep Ekle</button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="chips">
+    <a href="/admin/talepler<%= searchQuery ? '?q=' + encodeURIComponent(searchQuery) : '' %>" class="chip <%= !activeStatus ? 'is-on' : '' %>">
+      Tümü <span class="chip__n"><%= statusCounts.all || 0 %></span>
+    </a>
+    <% SUBMISSION_STATUSES.forEach(s => { %>
+    <a href="/admin/talepler?durum=<%= s.key %><%= searchQuery ? '&q=' + encodeURIComponent(searchQuery) : '' %>" class="chip <%= activeStatus === s.key ? 'is-on' : '' %>">
+      <%= s.label %> <span class="chip__n"><%= statusCounts[s.key] || 0 %></span>
+    </a>
+    <% }) %>
+  </div>
+
+  <form method="get" action="/admin/talepler" class="search-form">
+    <% if (activeStatus) { %><input type="hidden" name="durum" value="<%= activeStatus %>"><% } %>
+    <input type="search" name="q" class="input input--sm" value="<%= searchQuery %>" placeholder="Ad, telefon, konu veya mesaj ara...">
+    <button type="submit" class="btn btn-ghost btn-sm">Ara</button>
+    <% if (searchQuery) { %><a href="/admin/talepler<%= activeStatus ? '?durum=' + activeStatus : '' %>" class="btn btn-ghost btn-sm">Temizle</a><% } %>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card__body card__body--flush">
+    <% if (!items.length) { %>
+    <div class="empty">
+      <strong>Kayıt bulunamadı</strong>
+      <p class="muted">Filtreye uyan randevu talebi yok.</p>
+    </div>
+    <% } else { %>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Hasta</th>
+            <th>Telefon / E-posta</th>
+            <th>Uygulama</th>
+            <th>Tarih</th>
+            <th>Durum</th>
+            <th class="text-right">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% items.forEach(item => { const st = statusInfo(item.status); const waDigits = item.phone.replace(/\D/g, ''); const waFull = waDigits.startsWith('90') ? waDigits : (waDigits.startsWith('0') ? '9' + waDigits : '90' + waDigits); %>
+          <tr>
+            <td>
+              <a href="/admin/talepler/<%= item.id %>" class="tbl__title"><%= item.name %></a>
+              <% if (item.message) { %><span class="tbl__sub"><%= item.message.slice(0, 68) %><%= item.message.length > 68 ? '…' : '' %></span><% } %>
+              <% if (item.source === 'admin') { %><span class="badge badge--muted mt-1">Manuel</span><% } %>
+            </td>
+            <td>
+              <div><a href="tel:<%= waDigits %>"><%= item.phone %></a></div>
+              <% if (item.email) { %><span class="tbl__sub"><%= item.email %></span><% } %>
+            </td>
+            <td><%= item.topic || '—' %></td>
+            <td class="tbl__num">
+              <%= item.createdAt ? new Date(item.createdAt).toLocaleDateString('tr-TR') : '—' %>
+              <span class="tbl__sub"><%= item.createdAt ? new Date(item.createdAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : '' %></span>
+            </td>
+            <td>
+              <form method="post" action="/admin/talepler/<%= item.id %>" class="inline-form flex-gap">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input type="hidden" name="returnTo" value="list">
+                <select name="status" class="select input--sm" aria-label="Durum">
+                  <% SUBMISSION_STATUSES.forEach(s => { %>
+                  <option value="<%= s.key %>" <%= item.status === s.key ? 'selected' : '' %>><%= s.label %></option>
+                  <% }) %>
+                </select>
+                <button type="submit" class="btn btn-ghost btn-xs">Kaydet</button>
+              </form>
+            </td>
+            <td class="text-right">
+              <div class="tbl__actions">
+                <a href="https://wa.me/<%= waFull %>" target="_blank" rel="noopener" class="btn btn-wa btn-xs">WhatsApp</a>
+                <a href="/admin/talepler/<%= item.id %>" class="btn btn-ghost btn-xs">Detay</a>
+                <form method="post" action="/admin/talepler/<%= item.id %>/sil" class="inline-form" data-confirm="Bu randevu talebini kalıcı olarak silmek istediğinize emin misiniz?">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button type="submit" class="btn btn-danger btn-xs">Sil</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Manuel Talep Ekleme Modalı -->
+<div class="modal" id="new-lead-modal" hidden role="dialog" aria-modal="true" aria-labelledby="new-lead-title">
+  <div class="modal__box">
+    <div class="modal__head">
+      <h3 id="new-lead-title">Manuel Randevu Talebi Ekle</h3>
+      <button type="button" class="btn btn-ghost btn-sm" data-modal-close>Kapat</button>
+    </div>
+    <div class="modal__body">
+      <form method="post" action="/admin/talepler/ekle" class="form-grid">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="nl-name">Ad Soyad *</label>
+            <input id="nl-name" name="name" class="input" required placeholder="Ör. Ayşe Demir">
+          </div>
+          <div class="field">
+            <label for="nl-phone">Telefon *</label>
+            <input id="nl-phone" name="phone" class="input" required placeholder="555 555 55 55">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="nl-email">E-posta</label>
+            <input id="nl-email" name="email" type="email" class="input" placeholder="ornek@mail.com">
+          </div>
+          <div class="field">
+            <label for="nl-topic">İlgilendiği Uygulama</label>
+            <select id="nl-topic" name="topic" class="select">
+              <option value="">Seçiniz</option>
+              <% categories.forEach(c => { %><option value="<%= c.name %>"><%= c.name %></option><% }) %>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="nl-status">Durum</label>
+          <select id="nl-status" name="status" class="select">
+            <% SUBMISSION_STATUSES.forEach(s => { %><option value="<%= s.key %>"><%= s.label %></option><% }) %>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nl-msg">Talep / Görüşme Mesajı</label>
+          <textarea id="nl-msg" name="message" class="textarea" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="nl-notes">İç Not (Sadece panelde görünür)</label>
+          <textarea id="nl-notes" name="notes" class="textarea" rows="2"></textarea>
+        </div>
+        <div class="flex-gap">
+          <button type="submit" class="btn btn-primary">Kaydı Oluştur</button>
+          <button type="button" class="btn btn-ghost" data-modal-close>Vazgeç</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('_foot') %>

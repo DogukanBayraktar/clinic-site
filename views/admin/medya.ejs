@@ -1,0 +1,67 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Medya Kütüphanesi</h2>
+    <p><%= files.length %> dosya · <%= uploadsCount %> yüklenen · <%= themeCount %> tema görseli.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card__head">
+    <h3>Yeni Dosya Yükle</h3>
+    <small>Görseller: JPG, PNG, WebP, GIF (en fazla 6 MB) · Videolar: MP4, WebM (en fazla 30 MB)</small>
+  </div>
+  <div class="card__body">
+    <form method="post" action="/admin/medya/yukle" enctype="multipart/form-data" class="form-grid">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="dropzone" data-dropzone>
+        <input type="file" name="files" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" class="file-input-hidden">
+        <strong data-dropzone-label>Dosyaları buraya sürükleyin veya seçmek için tıklayın</strong>
+        <small>Birden fazla görsel veya video seçebilirsiniz. Güvenlik için dosya imzası (magic byte) kontrol edilir.</small>
+      </label>
+      <div>
+        <button type="submit" class="btn btn-primary">Seçili Dosyaları Yükle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="media-grid">
+  <% files.forEach(file => { %>
+  <div class="media-card">
+    <div class="media-card__thumb">
+      <span class="media-card__tag"><%= file.group === 'uploads' ? 'Yüklenen' : 'Tema' %><%= file.type === 'video' ? ' · Video' : '' %></span>
+      <% if (file.type === 'video') { %>
+      <video src="<%= file.url %>" controls preload="metadata"></video>
+      <% } else { %>
+      <img src="<%= file.url %>" alt="<%= file.name %>" loading="lazy">
+      <% } %>
+    </div>
+    <div class="media-card__body">
+      <div class="media-card__name"><%= file.name %></div>
+      <div class="media-card__meta"><%= formatBytes(file.size) %> · <%= new Date(file.mtime).toLocaleDateString('tr-TR') %></div>
+      <% if (file.usedBy.length) { %>
+      <div class="media-card__use">Kullanımda: <%= file.usedBy.slice(0, 2).join(', ') %><% if (file.usedBy.length > 2) { %> (+<%= file.usedBy.length - 2 %>)<% } %></div>
+      <% } %>
+      <div class="media-card__actions">
+        <button type="button" class="btn btn-ghost btn-xs" data-copy="<%= file.url %>">URL Kopyala</button>
+        <a href="<%= file.url %>" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">Aç</a>
+        <% if (file.deletable) {
+          const usedNote = file.usedBy.length ? ` Bu dosya şu alanlarda kullanılıyor: ${file.usedBy.slice(0, 3).join(', ')}. Silerseniz görsel kırılabilir.` : '';
+          const themeNote = file.group === 'images' ? ' (Tema görseli)' : '';
+        %>
+        <form method="post" action="/admin/medya/sil" class="inline-form" data-confirm="“<%= file.name %>”<%= themeNote %> dosyasını kalıcı olarak silmek istediğinize emin misiniz?<%= usedNote %>">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="name" value="<%= file.name %>">
+          <input type="hidden" name="group" value="<%= file.group %>">
+          <button type="submit" class="btn btn-danger btn-xs">Sil</button>
+        </form>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  <% }) %>
+</div>
+
+<%- include('_foot') %>

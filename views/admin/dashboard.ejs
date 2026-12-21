@@ -1,0 +1,201 @@
+<%- include('_head') %>
+
+<div class="page-head">
+  <div>
+    <h2>Hoş geldiniz, <%= adminUser.name || adminUser.username %></h2>
+    <p>Klinik web sitenizin içeriklerini, randevu taleplerini, medyasını ve ayarlarını tek merkezden yönetin.</p>
+  </div>
+  <div class="page-head__actions">
+    <a href="/admin/talepler" class="btn btn-ghost">Talepleri İncele</a>
+    <a href="/admin/uygulamalar/yeni" class="btn btn-ghost">+ Yeni Uygulama</a>
+    <a href="/admin/blog/yeni" class="btn btn-primary">+ Yeni Blog Yazısı</a>
+  </div>
+</div>
+
+<section class="stats-grid" aria-label="Özet metrikler">
+  <a href="/admin/talepler?durum=yeni" class="stat <%= stats.newLeads > 0 ? 'stat--warn' : 'stat--ok' %>">
+    <div>
+      <div class="stat__label">Yeni Randevu Talebi</div>
+      <div class="stat__val"><%= stats.newLeads %></div>
+      <div class="stat__sub">Toplam <%= stats.totalLeads %> kayıt</div>
+    </div>
+    <div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+  </a>
+
+  <a href="/admin/blog" class="stat">
+    <div>
+      <div class="stat__label">Blog Yazıları</div>
+      <div class="stat__val"><%= stats.posts %></div>
+      <div class="stat__sub"><%= stats.publishedPosts %> yayında · <%= stats.draftPosts %> taslak</div>
+    </div>
+    <div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+  </a>
+
+  <a href="/admin/uygulamalar" class="stat stat--purple">
+    <div>
+      <div class="stat__label">Uygulama Alanları</div>
+      <div class="stat__val"><%= stats.categories %></div>
+      <div class="stat__sub"><%= stats.faqs %> genel SSS maddesi</div>
+    </div>
+    <div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+  </a>
+
+  <a href="/admin/medya" class="stat stat--ok">
+    <div>
+      <div class="stat__label">Medya &amp; Yayın</div>
+      <div class="stat__val"><%= stats.media %></div>
+      <div class="stat__sub"><%= stats.gallery %> galeri · <%= stats.videos %> video</div>
+    </div>
+    <div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+  </a>
+</section>
+
+<div class="card">
+  <div class="card__head">
+    <h3>Hızlı İşlemler</h3>
+    <small>Son içerik güncellemesi: <%= new Date(dataUpdatedAt).toLocaleString('tr-TR') %></small>
+  </div>
+  <div class="card__body">
+    <div class="quick-grid">
+      <a href="/admin/blog/yeni" class="quick-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Yeni Blog Yazısı</a>
+      <a href="/admin/uygulamalar/yeni" class="quick-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>Uygulama Ekle</a>
+      <a href="/admin/galeri" class="quick-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Galeriye Ekle</a>
+      <a href="/admin/videolar" class="quick-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Video Ekle</a>
+      <a href="/admin/anasayfa" class="quick-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>Anasayfayı Düzenle</a>
+      <a href="/admin/hakkimda" class="quick-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Özgeçmiş &amp; Yayınlar (<%= stats.publications %>)</a>
+      <a href="/admin/talepler/export.csv" class="quick-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Talepleri CSV İndir</a>
+      <a href="/admin/ayarlar?tab=yedek" class="quick-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>Yedek Al / Yükle</a>
+    </div>
+  </div>
+</div>
+
+<div class="grid-main-side">
+  <div>
+    <div class="card">
+      <div class="card__head">
+        <h3>Son Randevu Talepleri</h3>
+        <a href="/admin/talepler" class="btn btn-ghost btn-sm">Tümünü Gör</a>
+      </div>
+      <div class="card__body card__body--flush">
+        <% if (!recentLeads.length) { %>
+        <div class="empty"><strong>Henüz randevu talebi yok</strong>İletişim formundan gelen talepler burada görünür.</div>
+        <% } else { %>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Hasta</th>
+                <th>Konu</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th class="text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentLeads.forEach(item => { const st = statusInfo(item.status); %>
+              <tr>
+                <td>
+                  <a href="/admin/talepler/<%= item.id %>" class="tbl__title"><%= item.name %></a>
+                  <span class="tbl__sub"><%= item.phone %></span>
+                </td>
+                <td><%= item.topic || '—' %></td>
+                <td class="tbl__num"><%= item.createdAt ? new Date(item.createdAt).toLocaleDateString('tr-TR') : '—' %></td>
+                <td><span class="badge badge--<%= st.color %>"><%= st.label %></span></td>
+                <td class="text-right"><a href="/admin/talepler/<%= item.id %>" class="btn btn-ghost btn-xs">Detay</a></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <h3>Son Blog Yazıları</h3>
+        <a href="/admin/blog" class="btn btn-ghost btn-sm">Tümünü Yönet</a>
+      </div>
+      <div class="card__body card__body--flush">
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Başlık</th>
+                <th>Kategori</th>
+                <th>Durum</th>
+                <th class="text-right">Düzenle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentPosts.forEach(p => { %>
+              <tr>
+                <td>
+                  <a href="/admin/blog/<%= p.slug %>" class="tbl__title"><%= p.title %></a>
+                  <span class="tbl__sub"><%= p.date %> · <%= p.minutes %> dk okuma</span>
+                </td>
+                <td><span class="badge badge--muted"><%= p.category %></span></td>
+                <td>
+                  <% if (p.published !== false) { %>
+                  <span class="badge badge--ok">Yayında</span>
+                  <% } else { %>
+                  <span class="badge badge--warn">Taslak</span>
+                  <% } %>
+                </td>
+                <td class="text-right"><a href="/admin/blog/<%= p.slug %>" class="btn btn-ghost btn-xs">Düzenle</a></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card__head">
+        <h3>Talep Durum Dağılımı</h3>
+      </div>
+      <div class="card__body">
+        <div class="dist-list">
+          <% const total = Math.max(1, stats.totalLeads); SUBMISSION_STATUSES.forEach(s => { const c = statusCounts[s.key] || 0; %>
+          <div class="dist-row">
+            <div class="dist-row__top">
+              <span><%= s.label %></span>
+              <span><%= c %></span>
+            </div>
+            <progress class="dist-progress dist-progress--<%= s.color %>" value="<%= c %>" max="<%= total %>"></progress>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head">
+        <h3>Son Yönetici Hareketleri</h3>
+        <a href="/admin/ayarlar?tab=kayitlar" class="btn btn-ghost btn-xs">Tümü</a>
+      </div>
+      <div class="card__body">
+        <% if (!audit.length) { %>
+        <p class="muted mb-0">Henüz kayıtlı işlem yok.</p>
+        <% } else { %>
+        <ul class="audit-list">
+          <% audit.forEach(a => { %>
+          <li>
+            <div>
+              <strong><%= a.action %></strong><br>
+              <span><%= a.user %><% if (a.detail) { %> · <%= a.detail %><% } %></span>
+            </div>
+            <time><%= new Date(a.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) %></time>
+          </li>
+          <% }) %>
+        </ul>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('_foot') %>

@@ -1,18 +1,14 @@
 <%- include('../partials/header') %>
 
   <section class="hero hero--dark">
-    <div class="container hero__grid">
+    <img class="hero__bg" src="<%= site.heroImage || '/images/selcuk-hero.jpg' %>" alt="" aria-hidden="true">
+    <div class="container hero__inner">
       <div class="hero__text">
         <h1 class="h2"><%= home.heroTitle %></h1>
         <p class="lead"><%= home.heroSubtitle %></p>
         <div class="btns">
           <a href="<%= home.heroPrimaryHref || '/iletisim#randevu' %>" class="btn btn-primary"><%= home.heroPrimaryText || 'Randevu Al' %></a>
           <a href="<%= home.heroSecondaryHref || '#uygulamalar' %>" class="btn btn-ghost"><%= home.heroSecondaryText || 'Uygulamaları Keşfet' %></a>
-        </div>
-      </div>
-      <div class="hero__media" data-parallax>
-        <div class="arch">
-          <div class="ph"><img src="<%= site.heroImage || '/images/selcuk-hero.jpg' %>" alt="<%= site.doctor %>"></div>
         </div>
       </div>
     </div>

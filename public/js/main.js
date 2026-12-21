@@ -113,11 +113,6 @@
     }), { threshold: .12 });
     items.forEach(el => io.observe(el));
   }
-
-  const px = document.querySelector('[data-parallax]');
-  if (px && !reduce && matchMedia('(min-width: 901px)').matches) {
-    addEventListener('scroll', () => { px.style.transform = `translateY(${Math.min(scrollY, 600) * .06}px)`; }, { passive: true });
-  }
 })();
 
 // Anasayfa uygulamalar vitrini: üzerine gelinen/odaklanılan kategori görseli açılır
@@ -218,4 +213,40 @@
 
   // Form ilk yüklendiğinde sunucudan gelen değeri de normalize et.
   if (input.value) input.value = format(input.value);
+})();
+
+(() => {
+  const details = [...document.querySelectorAll('.faq details')];
+  if (!details.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  details.forEach(d => {
+    const summary = d.querySelector(':scope > summary');
+    if (!summary || [...d.children].some(el => el.classList.contains('faq__panel'))) return;
+    const panel = document.createElement('div');
+    const inner = document.createElement('div');
+    panel.className = 'faq__panel';
+    [...d.children].filter(el => el !== summary).forEach(el => inner.appendChild(el));
+    panel.appendChild(inner);
+    d.appendChild(panel);
+    d.classList.add('js-faq');
+    d.classList.toggle('is-open', d.open);
+  });
+
+  details.forEach(d => {
+    const summary = d.querySelector(':scope > summary');
+    const panel = d.querySelector(':scope > .faq__panel');
+    if (!summary || !panel) return;
+    let timer;
+    summary.addEventListener('click', e => {
+      e.preventDefault();
+      clearTimeout(timer);
+      if (d.classList.contains('is-open')) {
+        d.classList.remove('is-open');
+        timer = setTimeout(() => { if (!d.classList.contains('is-open')) d.open = false; }, 400);
+      } else {
+        d.open = true;
+        requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('is-open')));
+      }
+    });
+  });
 })();

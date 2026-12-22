@@ -2,10 +2,13 @@
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
-      <div>
-        <% if (site.logoImage) { %><img src="<%= site.logoImage %>" alt="<%= site.doctor %>" class="footer__logo"><% } %>
-        <h3><%= site.doctor %></h3>
-        <p><%= site.specialty %><% if (site.credential) { %> <%= site.credential %><% } %></p>
+      <div class="footer__brand">
+        <% const footerLogo = site.logoImage || '/images/logo.svg'; %>
+        <a href="/" class="footer__logo-link" aria-label="<%= site.doctor %> ana sayfa">
+          <img src="<%= footerLogo %>" alt="<%= site.doctor %>" class="footer__logo">
+        </a>
+        <% if (!site.logoOnly) { %><h3 class="footer__name"><%= site.doctor %></h3><% } %>
+        <p class="footer__specialty"><%= site.specialty %><% if (site.credential) { %> <%= site.credential %><% } %></p>
       </div>
       <div>
         <h3>Hızlı bağlantılar</h3>

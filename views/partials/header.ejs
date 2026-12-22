@@ -45,8 +45,9 @@
   <header class="header">
     <div class="container header__in">
       <a href="/" class="brand">
-        <% if (site.logoImage) { %><img src="<%= site.logoImage %>" alt="<%= site.doctor %>" class="brand__logo"><% } %>
-        <% if (!site.logoImage || !site.logoOnly) { %>
+        <% const logoSrc = site.logoImage || '/images/logo.svg'; %>
+        <img src="<%= logoSrc %>" alt="<%= site.doctor %>" class="brand__logo">
+        <% if (!site.logoOnly) { %>
         <span class="brand__text"><%= site.doctor %><small>Plastik, Rekonstrüktif ve Estetik Cerrahi<%= site.credential %></small></span>
         <% } %>
       </a>

@@ -74,7 +74,9 @@ h4{font-size:1.05rem}
 .brand__logo{height:100px;width:auto;max-width:200px;object-fit:contain;flex:0 0 auto}
 .brand__text{display:block;line-height:1.2}
 .brand small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
-.footer__logo{max-height:100px;width:auto;max-width:200px;object-fit:contain;margin-bottom:var(--s2);border-radius:8px;filter: brightness(0) invert(1);}
+.footer__logo-link{display:inline-block;line-height:0;margin-bottom:var(--s3)}
+.footer__logo{display:block;height:72px;width:auto;max-width:240px;object-fit:contain;filter:brightness(0) invert(1);}
+.footer__specialty{margin-top:var(--s1);max-width:28ch}
 .nav{display:flex;align-items:center;gap:var(--s3)}
 .nav a:not(.btn){color:var(--text);font-weight:500;font-size:.95rem;transition:color .2s}
 .nav a:not(.btn):hover{color:var(--primary)}

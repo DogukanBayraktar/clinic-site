@@ -11,10 +11,10 @@
 <body class="login-page">
   <div class="login-card">
     <div class="login-card__logo" aria-hidden="true">
-      <% if (site.logoImage) { %><img src="<%= site.logoImage %>" alt=""><% } else { %>K<% } %>
+      <img src="<%= site.logoImage || '/images/logo.svg' %>" alt="">
     </div>
     <h1>Yönetim Paneli</h1>
-    <p class="login-card__sub"><%= site.doctor %> — <%= site.hospital %></p>
+    <p class="login-card__sub"><%= site.doctor %></p>
 
     <% if (error) { %>
     <div class="alert alert--err" role="alert">

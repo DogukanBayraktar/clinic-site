@@ -24,6 +24,7 @@ const site = {
 const categories = [
   {
     slug: 'burun-estetigi-rinoplasti',
+    image: '/images/burun.jpeg',
     name: 'Burun Estetiği (Rinoplasti)',
     text: 'Yüz oranlarıyla uyumlu, nefes alma fonksiyonunu koruyan fonksiyonel ve estetik burun cerrahisi.',
     seoTitle: 'Burun Estetiği (Rinoplasti) — İstanbul Küçükçekmece',
@@ -47,6 +48,7 @@ const categories = [
   },
   {
     slug: 'meme-estetigi-ve-rekonstruksiyon',
+    image: '/images/meme.jpeg',
     name: 'Meme Estetiği ve Rekonstrüksiyonu',
     text: 'Meme büyütme, küçültme, dikleştirme ile onkolojik cerrahi sonrası meme onarımı (DIEP flep ve implant yöntemleri).',
     seoTitle: 'Meme Estetiği ve Meme Rekonstrüksiyonu — İstanbul',
@@ -70,6 +72,7 @@ const categories = [
   },
   {
     slug: 'yuz-estetigi',
+    image: '/images/yuz.jpeg',
     name: 'Yüz Estetiği',
     text: 'Göz kapağı estetiği (blefaroplasti), yüz germe, kepçe kulak estetiği (otoplasti) ve bişektomi.',
     seoTitle: 'Yüz Estetiği ve Göz Kapağı Cerrahisi — Acıbadem Atakent',
@@ -93,6 +96,7 @@ const categories = [
   },
   {
     slug: 'vucut-sekillendirme',
+    image: '/images/vucud.jpeg',
     name: 'Vücut Şekillendirme',
     text: 'Karın germe (abdominoplasti), liposuction, lipödem tedavisi ve kol-bacak germe uygulamaları.',
     seoTitle: 'Vücut Şekillendirme, Karın Germe ve Liposuction — İstanbul',
@@ -116,6 +120,7 @@ const categories = [
   },
   {
     slug: 'rekonstruktif-cerrahi-ve-mikrocerrahi',
+    image: '/images/mikrocerrahi.jpeg',
     name: 'Rekonstrüktif Cerrahi ve Mikrocerrahi',
     text: 'Flep cerrahisi, el cerrahisi, sinir onarımları, deri tümörleri ve kronik yara tedavisi.',
     seoTitle: 'Rekonstrüktif Cerrahi, Mikrocerrahi ve El Cerrahisi — İstanbul',
@@ -139,6 +144,7 @@ const categories = [
   },
   {
     slug: 'medikal-estetik',
+    image: '/images/medikal.jpeg',
     name: 'Medikal Estetik',
     text: 'Cerrahi gerektirmeyen botulinum toksin, dolgu, PRP ve cilt kalitesini destekleyen hekim uygulamaları.',
     seoTitle: 'Medikal Estetik Uygulamaları (Botoks, Dolgu, PRP) — İstanbul',

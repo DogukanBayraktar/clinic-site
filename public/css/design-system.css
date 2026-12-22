@@ -94,7 +94,7 @@ h4{font-size:1.05rem}
 /* =========================================================
    Anasayfa: hero
    ========================================================= */
-.hero--dark{background:var(--primary);padding-block:var(--s5);position:relative;isolation:isolate;overflow:hidden;--hero-photo-w:min(62%,900px);--hero-photo-y:80%}
+.hero--dark{background:var(--primary);padding-block:var(--s6);position:relative;isolation:isolate;overflow:hidden;--hero-photo-w:min(62%,900px);--hero-photo-y:80%}
 .hero--dark::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--primary) 0 calc(100% - var(--hero-photo-w) - 60px),rgba(0,45,113,.96) calc(100% - var(--hero-photo-w) + 90px),rgba(0,45,113,.62) calc(100% - var(--hero-photo-w) + 320px),rgba(0,45,113,.08) calc(100% - var(--hero-photo-w) + 630px),rgba(0,45,113,0) 100%)}
 .hero__bg{position:absolute;inset:0 0 0 auto;width:var(--hero-photo-w);height:100%;object-fit:cover;object-position:center var(--hero-photo-y);z-index:-2}
 .hero__inner{position:relative;z-index:1;display:flex;align-items:center;min-height:min(52vh,480px)}
@@ -240,7 +240,7 @@ h4{font-size:1.05rem}
 .compare .ph{aspect-ratio:4/3}
 .compare figcaption{color:var(--muted);font-size:.9rem;margin-top:.25rem}
 
-.faq{display:grid;gap:var(--s1);max-width:780px}
+.faq{display:grid;gap:var(--s1);}
 .faq details{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s2) var(--s3)}
 .faq summary{cursor:pointer;font-weight:600;color:var(--primary);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
 .faq summary::-webkit-details-marker{display:none}

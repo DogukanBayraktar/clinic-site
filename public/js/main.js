@@ -191,30 +191,209 @@
   if (y) y.textContent = new Date().getFullYear();
 })();
 
-// Telefon alanı: 555 555 55 55 biçiminde otomatik formatlama.
+// İletişim formu: ülke kodu + telefon formatı, sayfa yenilenmeden doğrulama/gönderim.
 (() => {
+  const form = document.getElementById('contact-form');
   const input = document.getElementById('f-phone');
+  const dial = document.getElementById('f-dial');
+  const dialFlag = document.getElementById('f-dial-flag');
   if (!input) return;
 
-  const format = raw => {
+  const formatTR = raw => {
     let digits = raw.replace(/\D/g, '');
     if (digits.startsWith('90') && digits.length > 10) digits = digits.slice(2);
     else if (digits.startsWith('0')) digits = digits.slice(1);
     digits = digits.slice(0, 10);
-    return digits
-      .replace(/^(\d{3})(\d{0,3})(\d{0,2})(\d{0,2})$/, (m, a, b, c, d) =>
-        [a, b, c, d].filter(Boolean).join(' '))
-      .trim();
+    return digits.replace(/^(\d{3})(\d{0,3})(\d{0,2})(\d{0,2})$/, (m, a, b, c, d) =>
+      [a, b, c, d].filter(Boolean).join(' ')).trim();
+  };
+  const formatIntl = raw => {
+    const digits = raw.replace(/\D/g, '').slice(0, 15);
+    return digits.replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+  };
+  const isTR = () => (dial ? dial.value : '+90') === '+90';
+  const syncFlag = () => {
+    if (!dial || !dialFlag) return;
+    const opt = dial.options[dial.selectedIndex];
+    const code = (opt && opt.dataset.flag) || 'tr';
+    dialFlag.src = `/images/flags/${code}.png`;
+    dialFlag.alt = code.toUpperCase();
+  };
+  const formatPhone = () => {
+    const atEnd = input.selectionStart === input.value.length;
+    input.value = isTR() ? formatTR(input.value) : formatIntl(input.value);
+    if (atEnd) input.setSelectionRange(input.value.length, input.value.length);
+  };
+  const syncPhoneUi = () => {
+    syncFlag();
+    input.placeholder = isTR() ? (input.dataset.trPlaceholder || '555 555 55 55') : (input.dataset.intlPlaceholder || 'Telefon numarası');
+    input.inputMode = 'numeric';
+    input.maxLength = isTR() ? 13 : 20;
+    formatPhone();
   };
 
-  input.addEventListener('input', () => {
-    const atEnd = input.selectionStart === input.value.length;
-    input.value = format(input.value);
-    if (atEnd) input.setSelectionRange(input.value.length, input.value.length);
-  });
+  input.addEventListener('input', formatPhone);
+  if (dial) dial.addEventListener('change', () => { input.value = ''; syncPhoneUi(); input.focus(); });
+  syncPhoneUi();
+  if (input.value) formatPhone();
 
-  // Form ilk yüklendiğinde sunucudan gelen değeri de normalize et.
-  if (input.value) input.value = format(input.value);
+  if (!form) return;
+  const statusEl = document.getElementById('form-status');
+  const fieldsEl = document.getElementById('form-fields');
+  const submitBtn = document.getElementById('form-submit');
+  const csrfInput = form.querySelector('input[name="_csrf"]');
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const fieldError = (name) => form.querySelector(`#err-${name}`) || null;
+  const setFieldError = (name, msg) => {
+    const control = form.querySelector(`[name="${name}"]`);
+    let err = fieldError(name);
+    if (!msg) {
+      if (err) err.remove();
+      if (control) { control.removeAttribute('aria-invalid'); control.removeAttribute('aria-describedby'); }
+      const wrap = control && control.closest('.phone-input');
+      if (wrap) wrap.classList.remove('phone-input--invalid');
+      return;
+    }
+    if (!err) {
+      err = document.createElement('em');
+      err.id = `err-${name}`;
+      err.setAttribute('role', 'alert');
+      if (control) {
+        const phoneWrap = control.closest('.phone-input');
+        const selectWrap = control.closest('.select');
+        const target = phoneWrap ? phoneWrap.parentElement : (selectWrap ? selectWrap.parentElement : control.parentElement);
+        target.appendChild(err);
+      }
+    }
+    err.textContent = msg;
+    if (control) { control.setAttribute('aria-invalid', 'true'); control.setAttribute('aria-describedby', err.id); }
+    const phoneWrap = control && control.closest('.phone-input');
+    if (phoneWrap) phoneWrap.classList.toggle('phone-input--invalid', !!msg);
+  };
+  const clearErrors = () => {
+    ['name', 'phone', 'email', 'topic', 'kvkk', 'form'].forEach(n => setFieldError(n, ''));
+    if (statusEl) statusEl.innerHTML = '';
+  };
+  const showFormError = (msg) => {
+    if (!statusEl) return;
+    statusEl.innerHTML = msg ? `<div class="alert alert--err" role="alert">${esc(msg)}</div>` : '';
+  };
+  const showSuccess = (nextCsrf) => {
+    if (!statusEl || !fieldsEl) return;
+    statusEl.innerHTML = `
+      <div class="form-success" role="status">
+        <div class="form-success__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.8"/><path d="M7 12.5l3.2 3.2L17.5 8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="eyebrow form-success__eyebrow">Talebiniz bize ulaştı</p>
+        <h3 class="form-success__title">Teşekkür ederiz</h3>
+        <p class="form-success__text">Randevu talebinizi aldık. En kısa sürede sizinle iletişime geçeceğiz.</p>
+        <button type="button" class="btn btn-ghost btn-sm form__reset" data-form-reset>Yeni talep gönder</button>
+      </div>`;
+    fieldsEl.hidden = true;
+    form.reset();
+    if (dial) dial.value = '+90';
+    syncPhoneUi();
+    if (csrfInput && nextCsrf) csrfInput.value = nextCsrf;
+    statusEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  const resetToForm = () => {
+    if (!statusEl || !fieldsEl) return;
+    statusEl.innerHTML = '';
+    fieldsEl.hidden = false;
+    clearErrors();
+    form.reset();
+    if (dial) dial.value = '+90';
+    syncPhoneUi();
+    if (window.location.search.includes('ok=1')) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('ok');
+      history.replaceState({}, '', url.pathname + (url.search ? url.search : '') + url.hash);
+    }
+    const name = form.querySelector('[name="name"]');
+    if (name) name.focus({ preventScroll: true });
+  };
+
+  statusEl && statusEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-form-reset]');
+    if (btn) resetToForm();
+  });
+  // Sunucudan dönen ?ok=1 başarı durumunda da formu otomatik geri göster.
+  if (statusEl && statusEl.querySelector('.form-success') && fieldsEl && fieldsEl.hidden) {
+    setTimeout(() => { if (fieldsEl.hidden) resetToForm(); }, 7000);
+  }
+
+  const validate = () => {
+    const errors = {};
+    const name = form.querySelector('[name="name"]');
+    const email = form.querySelector('[name="email"]');
+    const topic = form.querySelector('[name="topic"]');
+    const kvkk = form.querySelector('[name="kvkk"]');
+    const nameVal = (name.value || '').trim();
+    const nameLetters = (nameVal.match(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]/g) || []).length;
+    if (nameVal.length < 3 || nameLetters < 2 || !/^[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû' -]+$/.test(nameVal)) {
+      errors.name = 'Ad soyadı yalnızca harflerden oluşmalıdır (en az 2 harf).';
+    }
+    const digits = (input.value || '').replace(/\D/g, '');
+    if (isTR()) {
+      const national = digits.length === 11 && digits.startsWith('0') ? digits.slice(1) : (digits.length === 12 && digits.startsWith('90') ? digits.slice(2) : digits);
+      if (!/^5\d{9}$/.test(national)) errors.phone = 'Telefon numarasını 555 555 55 55 biçiminde giriniz.';
+    } else {
+      const intl = digits.replace(/^0+/, '');
+      if (intl.length < 7 || intl.length > 15) errors.phone = 'Geçerli bir telefon numarası giriniz.';
+    }
+    const emailVal = (email.value || '').trim();
+    if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+      errors.email = 'Geçerli bir e-posta adresi giriniz (ör. ad@site.com).';
+    }
+    if (!topic.value) errors.topic = 'Lütfen ilgilendiğiniz uygulamayı seçiniz.';
+    if (!kvkk.checked) errors.kvkk = 'Aydınlatma metnini onaylamanız gerekir.';
+    return errors;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+    const errors = validate();
+    const keys = Object.keys(errors);
+    if (keys.length) {
+      keys.forEach(k => setFieldError(k, errors[k]));
+      const first = ['name', 'phone', 'email', 'topic', 'kvkk'].map(n => form.querySelector(`[name="${n}"]`)).find(el => el && el.getAttribute('aria-invalid') === 'true');
+      if (first) { first.focus({ preventScroll: false }); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      return;
+    }
+
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = 'Gönderiliyor...'; }
+    try {
+      const fd = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new URLSearchParams(fd),
+        headers: { 'Accept': 'application/json', 'X-Requested-With': 'fetch' }
+      });
+      const data = await res.json().catch(() => null);
+      if (!data) throw new Error('Geçersiz yanıt');
+      if (data.csrf && csrfInput) csrfInput.value = data.csrf;
+      if (data.ok) {
+        showSuccess(data.csrf || '');
+        return;
+      }
+      const srv = data.errors || {};
+      ['name', 'phone', 'email', 'topic', 'kvkk'].forEach(n => { if (srv[n]) setFieldError(n, srv[n]); });
+      if (srv.form) showFormError(srv.form);
+      if (data.values) {
+        if (data.values.dialCode && dial) { dial.value = data.values.dialCode; syncPhoneUi(); }
+        if (typeof data.values.phone === 'string') input.value = data.values.phone;
+      }
+      const first = ['name', 'phone', 'email', 'topic', 'kvkk'].map(n => form.querySelector(`[name="${n}"]`)).find(el => el && el.getAttribute('aria-invalid') === 'true');
+      if (first) first.focus({ preventScroll: false });
+    } catch (err) {
+      showFormError('Bağlantı hatası oluştu. Lütfen tekrar deneyin.');
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label || 'Randevu Talebi Gönder'; }
+    }
+  });
 })();
 
 (() => {

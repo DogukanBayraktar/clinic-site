@@ -260,7 +260,8 @@ h4{font-size:1.05rem}
 .faq details p{margin-top:var(--s1);color:var(--muted)}
 
 .form{display:grid;gap:var(--s2);background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s4)}
-.form label{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+.form label,.form .field{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+.field__label{font-weight:500;font-size:.95rem}
 .form input:not([type=checkbox]),.form select,.form textarea{font:400 1rem var(--font);padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--white);color:var(--text);width:100%}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--secondary);border-color:var(--primary)}
 .form .select{position:relative;display:block}
@@ -277,6 +278,24 @@ h4{font-size:1.05rem}
 .alert{padding:var(--s2) var(--s3);border-radius:var(--r-md);margin-bottom:var(--s2);font-weight:500}
 .alert--ok{background:#e7f6ee;color:#0b5d33}
 .alert--err{background:#fdecea;color:#b42318}
+.form__status:empty{display:none}
+.form__fields{display:grid;gap:var(--s2)}
+.form__fields[hidden]{display:none!important}
+.form-success{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;padding:var(--s5) var(--s4);border-radius:var(--r-lg);background:linear-gradient(180deg,#f3faf7 0%,#ffffff 100%);border:1px solid #d7ece3;box-shadow:0 10px 28px rgba(15,61,52,.06);text-align:left}
+.form-success__icon{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#e8f6f0;color:#1f7a57;border:1px solid #cfe7da}
+.form-success__eyebrow{margin:0;color:#1f7a57}
+.form-success__title{margin:0;font-size:1.7rem;color:var(--primary);line-height:1.15}
+.form-success__text{margin:0;color:var(--muted);max-width:34ch}
+.form-success .btn{margin-top:.5rem}
+.phone-input{display:flex;align-items:stretch;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--white);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.phone-input:focus-within{outline:2px solid var(--secondary);border-color:var(--primary)}
+.phone-input--invalid{border-color:#f1b3ad}
+.phone-input__dial{position:relative;display:flex;align-items:center;gap:.5rem;flex:0 0 auto;border-right:1px solid var(--border);background:var(--bg);padding-left:.75rem}
+.phone-input__flag{width:24px;height:18px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:0 0 auto}
+.phone-input__dial::after{content:"";position:absolute;right:.7rem;top:50%;width:.45rem;height:.45rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.phone-input__select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:0!important;outline:none!important;background:transparent!important;box-shadow:none!important;padding:.8rem 2rem .8rem 0!important;width:auto!important;min-width:96px;font:500 .95rem var(--font);color:var(--text);cursor:pointer;line-height:1.2}
+.phone-input input{border:0!important;outline:none!important;box-shadow:none!important;border-radius:0!important;flex:1;min-width:0}
+.btn-sm{padding:.55rem 1rem;font-size:.88rem}
 
 /* =========================================================
    Uygulamalar sayfaları

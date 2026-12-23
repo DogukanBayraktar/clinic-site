@@ -399,11 +399,11 @@ const iletisimPage = (req, res, status, extra) => {
   const { site, cv } = data;
   const mapQuery = encodeURIComponent(site.address);
   return res.status(status).render('pages/iletisim', {
-    title: titleWith(data, `İletişim ve Randevu — ${site.district}, ${site.city}`),
+    title: titleWith(data, `İletişim ve Randevu - ${site.district}, ${site.city}`),
     description: `${cv.fullTitle} randevu ve iletişim bilgileri: ${site.hospital}, ${site.address}, Telefon: ${site.phone}.`,
     schema: toJsonLd([buildPhysicianSchema(data), breadcrumbSchema([['Anasayfa', '/'], ['İletişim', '/iletisim']])]),
     errors: {},
-    values: {},
+    values: { dialCode: '+90' },
     ok: false,
     mapQuery,
     csrf: newCsrf(),
@@ -416,29 +416,51 @@ app.get('/iletisim', (req, res) => iletisimPage(req, res, 200, { ok: req.query.o
 app.post('/iletisim', async (req, res) => {
   const data = req.clinicData;
   const b = req.body || {};
-  if (b.website) return res.redirect('/iletisim?ok=1');
+  const wantsJson = req.xhr || (req.headers.accept || '').includes('application/json') || req.headers['x-requested-with'] === 'fetch';
+  const respond = (status, extra) => {
+    if (wantsJson) {
+      return res.status(status).json({
+        ok: !!extra.ok,
+        errors: extra.errors || {},
+        values: extra.values || {},
+        csrf: extra.csrf || newCsrf()
+      });
+    }
+    return iletisimPage(req, res, status, extra);
+  };
+
+  if (b.website) {
+    if (wantsJson) return res.json({ ok: true, errors: {}, values: {}, csrf: newCsrf() });
+    return res.redirect('/iletisim?ok=1');
+  }
 
   const now = Date.now();
   const list = (hits.get(req.ip) || []).filter(x => now - x < RATE_WINDOW);
   list.push(now);
   hits.set(req.ip, list);
 
+  const allowedDials = new Set(['+90', '+1', '+44', '+49', '+31', '+33', '+32', '+41', '+43', '+994', '+966', '+971', '+974', '+965', '+7', '+380', '+964']);
+  const dialCode = allowedDials.has(String(b.dialCode || '').trim()) ? String(b.dialCode || '').trim() : '+90';
+  const rawPhone = String(b.phone || '').trim().slice(0, 30);
+
   const values = {
     name: String(b.name || '').trim().slice(0, 100),
-    phone: String(b.phone || '').trim().slice(0, 30),
+    phone: rawPhone,
+    dialCode,
     email: String(b.email || '').trim().slice(0, 120),
     topic: String(b.topic || '').slice(0, 60),
-    message: String(b.message || '').trim().slice(0, 1500)
+    message: String(b.message || '').trim().slice(0, 1500),
+    kvkk: !!b.kvkk
   };
   const errors = {};
 
   if (list.length > RATE_LIMIT) {
     errors.form = 'Çok fazla deneme yaptınız. Lütfen bir saat sonra tekrar deneyin.';
-    return iletisimPage(req, res, 429, { values, errors });
+    return respond(429, { values, errors, csrf: newCsrf() });
   }
   if (!validCsrf(b._csrf)) {
     errors.form = 'Form oturumu doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin.';
-    return iletisimPage(req, res, 400, { values, errors });
+    return respond(400, { values, errors, csrf: newCsrf() });
   }
 
   const namePattern = /^[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû' -]+$/;
@@ -447,14 +469,23 @@ app.post('/iletisim', async (req, res) => {
     errors.name = 'Ad soyadı yalnızca harflerden oluşmalıdır (en az 2 harf).';
   }
 
-  const phoneDigits = values.phone.replace(/\D/g, '');
-  const national = phoneDigits.length === 12 && phoneDigits.startsWith('90')
-    ? phoneDigits.slice(2)
-    : (phoneDigits.length === 11 && phoneDigits.startsWith('0') ? phoneDigits.slice(1) : phoneDigits);
-  if (!/^5\d{9}$/.test(national)) {
-    errors.phone = 'Telefon numarasını 555 555 55 55 biçiminde giriniz.';
+  const phoneDigits = rawPhone.replace(/\D/g, '');
+  if (dialCode === '+90') {
+    const national = phoneDigits.length === 12 && phoneDigits.startsWith('90')
+      ? phoneDigits.slice(2)
+      : (phoneDigits.length === 11 && phoneDigits.startsWith('0') ? phoneDigits.slice(1) : phoneDigits);
+    if (!/^5\d{9}$/.test(national)) {
+      errors.phone = 'Telefon numarasını 555 555 55 55 biçiminde giriniz.';
+    } else {
+      values.phone = national.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+    }
   } else {
-    values.phone = national.replace(/(\d{3})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+    const intl = phoneDigits.replace(/^0+/, '').slice(0, 15);
+    if (intl.length < 7 || intl.length > 15) {
+      errors.phone = 'Geçerli bir telefon numarası giriniz.';
+    } else {
+      values.phone = intl.replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+    }
   }
 
   if (values.email) {
@@ -464,12 +495,20 @@ app.post('/iletisim', async (req, res) => {
     }
   }
 
-  if (!b.kvkk) errors.kvkk = 'Aydınlatma metnini onaylamanız gerekir.';
-  if (Object.keys(errors).length) return iletisimPage(req, res, 400, { values, errors });
+  const allowedTopics = new Set((data.categories || []).map(c => c.name));
+  if (!values.topic || !allowedTopics.has(values.topic)) {
+    errors.topic = 'Lütfen ilgilendiğiniz uygulamayı seçiniz.';
+  }
 
+  if (!b.kvkk) errors.kvkk = 'Aydınlatma metnini onaylamanız gerekir.';
+  if (Object.keys(errors).length) return respond(400, { values, errors, csrf: newCsrf() });
+
+  const storedPhone = dialCode === '+90' ? `+90 ${values.phone}` : `${dialCode} ${values.phone}`;
   try {
     await appendSubmission({
       ...values,
+      phone: storedPhone,
+      dialCode,
       status: 'yeni',
       source: 'web',
       kvkkApprovedAt: new Date().toISOString(),
@@ -478,8 +517,10 @@ app.post('/iletisim', async (req, res) => {
   } catch (err) {
     console.error('Randevu talebi kaydedilemedi:', err);
     errors.form = 'Talebiniz kaydedilemedi. Lütfen telefon veya WhatsApp üzerinden bize ulaşın.';
-    return iletisimPage(req, res, 500, { values, errors });
+    return respond(500, { values, errors, csrf: newCsrf() });
   }
+
+  if (wantsJson) return res.json({ ok: true, errors: {}, values: { dialCode: '+90' }, csrf: newCsrf() });
   res.redirect('/iletisim?ok=1');
 });
 

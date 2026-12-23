@@ -131,9 +131,6 @@
           <% gallery.forEach((g, i)=> { %>
             <figure class="compare compare-slider__item reveal" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= gallery.length %>: <%= g.category %>">
               <div class="ph"><img src="<%= g.image || site.clinicImage || '/images/clinic.jpg' %>" alt="<%= g.title || g.category %>"></div>
-              <figcaption>
-                <%= g.category %>
-              </figcaption>
             </figure>
             <% }) %>
         </div>
@@ -155,15 +152,15 @@
       <div class="slider video-slider-wrap" data-slider data-label="Bilgilendirme videoları">
         <div class="video-slider" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Bilgilendirme videoları">
           <% videos.forEach((v, i)=> { %>
-            <figure class="video-slide reveal" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= videos.length %>: <%= v.title %>">
-              <div class="video-stage">
+            <figure class="video-slide <%= v.videoUrl && !v.youtubeId ? 'video-slide--file' : '' %> reveal" role="group" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= videos.length %>: <%= v.title %>">
+              <div class="video-stage <%= v.videoUrl && !v.youtubeId ? 'video-stage--file' : '' %>">
                 <% if (v.youtubeId) { %>
                   <iframe src="https://www.youtube-nocookie.com/embed/<%= v.youtubeId %>" title="<%= v.title %>"
                     loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen></iframe>
                   <% } else if (v.videoUrl) { %>
-                    <video controls preload="metadata" src="<%= v.videoUrl %>" aria-label="<%= v.title %>"></video>
+                    <video controls playsinline preload="metadata" src="<%= v.videoUrl %>" aria-label="<%= v.title %>"></video>
                     <% } else { %>
                       <div class="video-placeholder">
                         <span class="video-placeholder__play" aria-hidden="true">▶</span>

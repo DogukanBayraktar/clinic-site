@@ -153,8 +153,10 @@
       track.setAttribute('aria-label', root.dataset.label || 'Yatay kaydırılabilir içerik');
     }
 
+    const nav = root.querySelector('.slider__nav');
     const updateButtons = () => {
       const max = track.scrollWidth - track.clientWidth;
+      if (nav) nav.hidden = max <= 1;
       if (prev) prev.disabled = track.scrollLeft <= 1;
       if (next) next.disabled = track.scrollLeft >= max - 1;
     };

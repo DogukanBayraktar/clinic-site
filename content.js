@@ -170,6 +170,7 @@ const categories = [
 const posts = [
   {
     slug: 'burun-estetigi-iyilesme-sureci',
+    image: '/images/blog/burun-estetigi.jpeg',
     title: 'Burun Estetiği Sonrası İyileşme: Hafta Hafta Ne Beklenir?',
     category: 'Burun Estetiği',
     minutes: 6,
@@ -213,6 +214,7 @@ const posts = [
   },
   {
     slug: 'blefaroplasti-goz-kapagi-estetigi',
+    image: '/images/blog/goz-kapagi.jpeg',
     title: 'Göz Kapağı Estetiği (Blefaroplasti) Kimler İçin Uygundur?',
     category: 'Yüz Estetiği',
     minutes: 5,
@@ -254,6 +256,7 @@ const posts = [
   },
   {
     slug: 'karin-germe-mi-liposuction-mi',
+    image: '/images/blog/karin-germe.jpeg',
     title: 'Karın Germe mi Liposuction mı? Hangi Durumda Hangisi?',
     category: 'Vücut Şekillendirme',
     minutes: 6,
@@ -286,6 +289,7 @@ const posts = [
   },
   {
     slug: 'diep-flep-meme-rekonstruksiyonu',
+    image: '/images/blog/diep.jpeg',
     title: 'DIEP Flep ile Meme Rekonstrüksiyonu: Kimler İçin Uygundur?',
     category: 'Meme Cerrahisi',
     minutes: 6,
@@ -324,6 +328,7 @@ const posts = [
   },
   {
     slug: 'botoks-dolgu-ilk-kez',
+    image: '/images/blog/botoks.jpeg',
     title: 'Botoks ve Dolgu: İlk Kez Yaptıracaklar İçin 8 Soru',
     category: 'Medikal Estetik',
     minutes: 5,
@@ -359,6 +364,7 @@ const posts = [
   },
   {
     slug: 'rinoplasti-fonksiyon-ve-estetik-denge',
+    image: '/images/blog/burun-dogal-gorunum.jpeg',
     title: 'Burun Estetiğinde (Rinoplasti) Fonksiyon ve Doğal Görünüm',
     category: 'Burun Estetiği',
     minutes: 4,
@@ -378,6 +384,7 @@ const posts = [
   },
   {
     slug: 'meme-estetigi-ve-rekonstruksiyon-secenekleri',
+    image: '/images/blog/meme-estetigi.jpeg',
     title: 'Meme Estetiği ve Onarım Cerrahisinde Yöntem Seçimi',
     category: 'Meme Cerrahisi',
     minutes: 5,
@@ -397,6 +404,7 @@ const posts = [
   },
   {
     slug: 'rekonstruktif-mikrocerrahi-ve-iyilesme',
+    image: '/images/blog/mikrocerrahi.jpeg',
     title: 'Rekonstrüktif Mikrocerrahi ve İyileşme Süreci',
     category: 'Mikrocerrahi',
     minutes: 4,
@@ -419,17 +427,20 @@ const posts = [
 // Blog listelemede en güncel yazı başta olacak şekilde sırala.
 posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const videos = [
-  { slug: 'estetik-ve-rekonstruktif-muayene', title: 'Plastik cerrahide ilk muayene nasıl yapılır?', category: 'Genel Bilgi', youtubeId: '', desc: 'Op. Dr. Münür Selçuk Kendir ile muayene ve planlama süreci.' },
-  { slug: 'rinoplasti-sureci-hakkinda', title: 'Rinoplasti öncesi ve sonrası merak edilenler', category: 'Burun Estetiği (Rinoplasti)', youtubeId: '', desc: 'Fonksiyonel ve estetik burun cerrahisinde iyileşme takvimi.' },
-  { slug: 'meme-onarimi-ve-estetigi', title: 'Meme estetiği ve onarım cerrahisinde seçenekler', category: 'Meme Estetiği ve Rekonstrüksiyonu', youtubeId: '', desc: 'Kişiye uygun yöntem belirlenirken dikkat edilen kriterler.' }
+  { slug: 'bilgilendirme-videosu-1', title: 'Klinikten Bilgilendirme 1', category: 'Genel Bilgi', youtubeId: '', videoUrl: '/images/videos/video-1.mp4', desc: 'Op. Dr. Münür Selçuk Kendir ile estetik ve rekonstruktif cerrahi hakkında kısa bilgilendirme.' },
+  { slug: 'bilgilendirme-videosu-2', title: 'Klinikten Bilgilendirme 2', category: 'Genel Bilgi', youtubeId: '', videoUrl: '/images/videos/video-2.mp4', desc: 'Op. Dr. Münür Selçuk Kendir ile estetik ve rekonstruktif cerrahi hakkında kısa bilgilendirme.' },
+  { slug: 'bilgilendirme-videosu-3', title: 'Klinikten Bilgilendirme 3', category: 'Genel Bilgi', youtubeId: '', videoUrl: '/images/videos/video-3.mp4', desc: 'Op. Dr. Münür Selçuk Kendir ile estetik ve rekonstruktif cerrahi hakkında kısa bilgilendirme.' },
+  { slug: 'bilgilendirme-videosu-4', title: 'Klinikten Bilgilendirme 4', category: 'Genel Bilgi', youtubeId: '', videoUrl: '/images/videos/video-4.mp4', desc: 'Op. Dr. Münür Selçuk Kendir ile estetik ve rekonstruktif cerrahi hakkında kısa bilgilendirme.' }
 ];
 const gallery = [
-  { id: 1, category: 'Burun Estetiği (Rinoplasti)' },
-  { id: 2, category: 'Meme Estetiği ve Rekonstrüksiyonu' },
-  { id: 3, category: 'Yüz Estetiği' },
-  { id: 4, category: 'Vücut Şekillendirme' },
-  { id: 5, category: 'Rekonstrüktif Cerrahi ve Mikrocerrahi' },
-  { id: 6, category: 'Medikal Estetik' }
+  { id: 1, category: 'Öncesi / Sonrası', title: 'Örnek 1', image: '/images/foto1.jpg' },
+  { id: 2, category: 'Öncesi / Sonrası', title: 'Örnek 2', image: '/images/foto2.jpg' },
+  { id: 3, category: 'Öncesi / Sonrası', title: 'Örnek 3', image: '/images/foto3.jpg' },
+  { id: 4, category: 'Öncesi / Sonrası', title: 'Örnek 4', image: '/images/foto4.jpg' },
+  { id: 5, category: 'Öncesi / Sonrası', title: 'Örnek 5', image: '/images/foto5.jpg' },
+  { id: 6, category: 'Öncesi / Sonrası', title: 'Örnek 6', image: '/images/foto6.jpg' },
+  { id: 7, category: 'Öncesi / Sonrası', title: 'Örnek 7', image: '/images/foto7.jpg' },
+  { id: 8, category: 'Öncesi / Sonrası', title: 'Örnek 8', image: '/images/foto8.jpg' }
 ];
 const journey = [
   { tag: 'Muayene', title: 'Klinik değerlendirme', text: 'Acıbadem Atakent Hastanesi’ndeki görüşmede beklentileriniz, anatomik yapınız ve sağlık öykünüz ayrıntılı incelenir.' },

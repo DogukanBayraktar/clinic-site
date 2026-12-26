@@ -197,6 +197,9 @@
   const input = document.getElementById('f-phone');
   const dial = document.getElementById('f-dial');
   const dialFlag = document.getElementById('f-dial-flag');
+  const dialCode = document.getElementById('f-dial-code');
+  const dialTrigger = document.getElementById('f-dial-trigger');
+  const dialMenu = document.getElementById('f-dial-menu');
   if (!input) return;
 
   const formatTR = raw => {
@@ -213,11 +216,16 @@
   };
   const isTR = () => (dial ? dial.value : '+90') === '+90';
   const syncFlag = () => {
-    if (!dial || !dialFlag) return;
+    if (!dial) return;
     const opt = dial.options[dial.selectedIndex];
-    const code = (opt && opt.dataset.flag) || 'tr';
-    dialFlag.src = `/images/flags/${code}.png`;
-    dialFlag.alt = code.toUpperCase();
+    const flag = (opt && opt.dataset.flag) || 'tr';
+    if (dialFlag) { dialFlag.src = `/images/flags/${flag}.png`; dialFlag.alt = flag.toUpperCase(); }
+    if (dialCode) dialCode.textContent = dial.value || '+90';
+    if (dialMenu) {
+      dialMenu.querySelectorAll('[data-code]').forEach(item => {
+        item.setAttribute('aria-selected', item.dataset.code === dial.value ? 'true' : 'false');
+      });
+    }
   };
   const formatPhone = () => {
     const atEnd = input.selectionStart === input.value.length;
@@ -231,6 +239,82 @@
     input.maxLength = isTR() ? 13 : 20;
     formatPhone();
   };
+
+  // Kapalıyken sadece bayrak + alan kodu, açıldığında ülke adı + alan kodu.
+  if (dial && dialMenu && dialTrigger) {
+    const closeMenu = () => {
+      dialMenu.hidden = true;
+      dialTrigger.setAttribute('aria-expanded', 'false');
+    };
+    const openMenu = () => {
+      dialMenu.hidden = false;
+      dialTrigger.setAttribute('aria-expanded', 'true');
+      const selected = dialMenu.querySelector('[aria-selected="true"]');
+      if (selected) selected.scrollIntoView({ block: 'nearest' });
+    };
+    const items = () => Array.from(dialMenu.querySelectorAll('.dial-menu__item'));
+    const focusItem = (li) => {
+      if (!li) return;
+      items().forEach(x => x.classList.remove('is-active'));
+      li.classList.add('is-active');
+      li.focus();
+    };
+
+    Array.from(dial.options).forEach(opt => {
+      const li = document.createElement('li');
+      li.className = 'dial-menu__item';
+      li.setAttribute('role', 'option');
+      li.tabIndex = -1;
+      li.dataset.code = opt.value;
+      li.setAttribute('aria-selected', opt.selected ? 'true' : 'false');
+      const flag = document.createElement('img');
+      flag.className = 'phone-input__flag';
+      flag.src = `/images/flags/${opt.dataset.flag || 'tr'}.png`;
+      flag.alt = '';
+      flag.width = 24;
+      flag.height = 18;
+      const name = document.createElement('span');
+      name.className = 'dial-menu__name';
+      name.textContent = opt.dataset.name || opt.textContent.trim();
+      const code = document.createElement('span');
+      code.className = 'dial-menu__code';
+      code.textContent = opt.value;
+      li.append(flag, name, code);
+      li.addEventListener('click', () => {
+        dial.value = opt.value;
+        dial.dispatchEvent(new Event('change', { bubbles: true }));
+        closeMenu();
+      });
+      dialMenu.appendChild(li);
+    });
+
+    dialTrigger.addEventListener('click', () => {
+      if (!dialMenu.hidden) { closeMenu(); return; }
+      openMenu();
+      focusItem(dialMenu.querySelector('[aria-selected="true"]') || items()[0]);
+    });
+    dialTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        openMenu();
+        const list = items();
+        const cur = list.indexOf(dialMenu.querySelector('[aria-selected="true"]'));
+        const next = cur + (e.key === 'ArrowDown' ? 1 : -1);
+        focusItem(list[Math.max(0, Math.min(list.length - 1, next))]);
+      }
+    });
+    dialMenu.addEventListener('keydown', (e) => {
+      const list = items();
+      const idx = list.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); focusItem(list[(idx + 1) % list.length]); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); focusItem(list[(idx - 1 + list.length) % list.length]); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (document.activeElement) document.activeElement.click(); }
+      else if (e.key === 'Escape' || e.key === 'Tab') closeMenu();
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!dialMenu.hidden && !e.target.closest('.phone-input-wrap')) closeMenu();
+    });
+  }
 
   input.addEventListener('input', formatPhone);
   if (dial) dial.addEventListener('change', () => { input.value = ''; syncPhoneUi(); input.focus(); });

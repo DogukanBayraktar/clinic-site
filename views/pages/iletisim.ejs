@@ -41,32 +41,40 @@
 
       <div class="field" id="phone-field">
         <label class="field__label" for="f-phone">Telefon</label>
-        <div class="phone-input<%= errors.phone ? ' phone-input--invalid' : '' %>">
-          <span class="phone-input__dial">
-            <img id="f-dial-flag" class="phone-input__flag" src="/images/flags/<%= ({'+90':'tr','+1':'us','+44':'gb','+49':'de','+31':'nl','+33':'fr','+32':'be','+41':'ch','+43':'at','+994':'az','+966':'sa','+971':'ae','+974':'qa','+965':'kw','+7':'ru','+380':'ua','+964':'iq'}[values.dialCode || '+90'] || 'tr') %>.png" alt="" width="24" height="18">
-            <select id="f-dial" name="dialCode" aria-label="Ülke telefon kodu" class="phone-input__select">
-              <% const dial = values.dialCode || '+90'; %>
-              <option value="+90" data-flag="tr" <%= dial === '+90' ? 'selected' : '' %>>TR +90</option>
-              <option value="+1" data-flag="us" <%= dial === '+1' ? 'selected' : '' %>>US +1</option>
-              <option value="+44" data-flag="gb" <%= dial === '+44' ? 'selected' : '' %>>GB +44</option>
-              <option value="+49" data-flag="de" <%= dial === '+49' ? 'selected' : '' %>>DE +49</option>
-              <option value="+31" data-flag="nl" <%= dial === '+31' ? 'selected' : '' %>>NL +31</option>
-              <option value="+33" data-flag="fr" <%= dial === '+33' ? 'selected' : '' %>>FR +33</option>
-              <option value="+32" data-flag="be" <%= dial === '+32' ? 'selected' : '' %>>BE +32</option>
-              <option value="+41" data-flag="ch" <%= dial === '+41' ? 'selected' : '' %>>CH +41</option>
-              <option value="+43" data-flag="at" <%= dial === '+43' ? 'selected' : '' %>>AT +43</option>
-              <option value="+994" data-flag="az" <%= dial === '+994' ? 'selected' : '' %>>AZ +994</option>
-              <option value="+966" data-flag="sa" <%= dial === '+966' ? 'selected' : '' %>>SA +966</option>
-              <option value="+971" data-flag="ae" <%= dial === '+971' ? 'selected' : '' %>>AE +971</option>
-              <option value="+974" data-flag="qa" <%= dial === '+974' ? 'selected' : '' %>>QA +974</option>
-              <option value="+965" data-flag="kw" <%= dial === '+965' ? 'selected' : '' %>>KW +965</option>
-              <option value="+7" data-flag="ru" <%= dial === '+7' ? 'selected' : '' %>>RU +7</option>
-              <option value="+380" data-flag="ua" <%= dial === '+380' ? 'selected' : '' %>>UA +380</option>
-              <option value="+964" data-flag="iq" <%= dial === '+964' ? 'selected' : '' %>>IQ +964</option>
-            </select></span>
-          <input id="f-phone" name="phone" type="tel" value="<%= values.phone || '' %>" required autocomplete="tel" inputmode="numeric" maxlength="20"
-            placeholder="555 555 55 55" data-tr-placeholder="555 555 55 55" data-intl-placeholder="Telefon numarası"
-            aria-invalid="<%= errors.phone ? 'true' : 'false' %>"<% if (errors.phone) { %> aria-describedby="err-phone"<% } %>>
+        <div class="phone-input-wrap">
+          <div class="phone-input<%= errors.phone ? ' phone-input--invalid' : '' %>">
+            <span class="phone-input__dial">
+              <button type="button" class="phone-input__trigger" id="f-dial-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-dial-menu" aria-label="Ülke telefon kodu">
+                <img id="f-dial-flag" class="phone-input__flag" src="/images/flags/<%= ({'+90':'tr','+1':'us','+44':'gb','+49':'de','+31':'nl','+33':'fr','+32':'be','+41':'ch','+43':'at','+994':'az','+966':'sa','+971':'ae','+974':'qa','+965':'kw','+7':'ru','+380':'ua','+964':'iq'}[values.dialCode || '+90'] || 'tr') %>.png" alt="" width="24" height="18">
+                <span id="f-dial-code" class="phone-input__code"><%= values.dialCode || '+90' %></span>
+                <span class="phone-input__chevron" aria-hidden="true"></span>
+              </button>
+              <select id="f-dial" name="dialCode" aria-label="Ülke telefon kodu" hidden>
+                <% const dial = values.dialCode || '+90'; %>
+                <option value="+90" data-flag="tr" data-name="Türkiye" <%= dial === '+90' ? 'selected' : '' %>>Türkiye +90</option>
+                <option value="+1" data-flag="us" data-name="ABD" <%= dial === '+1' ? 'selected' : '' %>>ABD +1</option>
+                <option value="+44" data-flag="gb" data-name="Birleşik Krallık" <%= dial === '+44' ? 'selected' : '' %>>Birleşik Krallık +44</option>
+                <option value="+49" data-flag="de" data-name="Almanya" <%= dial === '+49' ? 'selected' : '' %>>Almanya +49</option>
+                <option value="+31" data-flag="nl" data-name="Hollanda" <%= dial === '+31' ? 'selected' : '' %>>Hollanda +31</option>
+                <option value="+33" data-flag="fr" data-name="Fransa" <%= dial === '+33' ? 'selected' : '' %>>Fransa +33</option>
+                <option value="+32" data-flag="be" data-name="Belçika" <%= dial === '+32' ? 'selected' : '' %>>Belçika +32</option>
+                <option value="+41" data-flag="ch" data-name="İsviçre" <%= dial === '+41' ? 'selected' : '' %>>İsviçre +41</option>
+                <option value="+43" data-flag="at" data-name="Avusturya" <%= dial === '+43' ? 'selected' : '' %>>Avusturya +43</option>
+                <option value="+994" data-flag="az" data-name="Azerbaycan" <%= dial === '+994' ? 'selected' : '' %>>Azerbaycan +994</option>
+                <option value="+966" data-flag="sa" data-name="Suudi Arabistan" <%= dial === '+966' ? 'selected' : '' %>>Suudi Arabistan +966</option>
+                <option value="+971" data-flag="ae" data-name="Birleşik Arap Emirlikleri" <%= dial === '+971' ? 'selected' : '' %>>Birleşik Arap Emirlikleri +971</option>
+                <option value="+974" data-flag="qa" data-name="Katar" <%= dial === '+974' ? 'selected' : '' %>>Katar +974</option>
+                <option value="+965" data-flag="kw" data-name="Kuveyt" <%= dial === '+965' ? 'selected' : '' %>>Kuveyt +965</option>
+                <option value="+7" data-flag="ru" data-name="Rusya" <%= dial === '+7' ? 'selected' : '' %>>Rusya +7</option>
+                <option value="+380" data-flag="ua" data-name="Ukrayna" <%= dial === '+380' ? 'selected' : '' %>>Ukrayna +380</option>
+                <option value="+964" data-flag="iq" data-name="Irak" <%= dial === '+964' ? 'selected' : '' %>>Irak +964</option>
+              </select>
+            </span>
+            <input id="f-phone" name="phone" type="tel" value="<%= values.phone || '' %>" required autocomplete="tel" inputmode="numeric" maxlength="20"
+              placeholder="555 555 55 55" data-tr-placeholder="555 555 55 55" data-intl-placeholder="Telefon numarası"
+              aria-invalid="<%= errors.phone ? 'true' : 'false' %>"<% if (errors.phone) { %> aria-describedby="err-phone"<% } %>>
+          </div>
+          <ul id="f-dial-menu" class="dial-menu" role="listbox" aria-label="Ülke telefon kodları" hidden></ul>
         </div>
         <% if (errors.phone) { %><em id="err-phone" role="alert"><%= errors.phone %></em><% } %>
       </div>

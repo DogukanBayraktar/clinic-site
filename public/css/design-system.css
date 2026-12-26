@@ -290,11 +290,23 @@ h4{font-size:1.05rem}
 .phone-input{display:flex;align-items:stretch;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--white);overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .phone-input:focus-within{outline:2px solid var(--secondary);border-color:var(--primary)}
 .phone-input--invalid{border-color:#f1b3ad}
-.phone-input__dial{position:relative;display:flex;align-items:center;gap:.5rem;flex:0 0 auto;border-right:1px solid var(--border);background:var(--bg);padding-left:.75rem}
+.phone-input-wrap{position:relative}
+.phone-input__dial{display:flex;align-items:stretch;flex:0 0 auto;border-right:1px solid var(--border);background:var(--bg)}
+.phone-input__trigger{display:flex;align-items:center;gap:.5rem;border:0;background:transparent;padding:.8rem .85rem;font:500 .95rem var(--font);color:var(--text);cursor:pointer;line-height:1.2}
+.phone-input__trigger:hover{background:rgba(0,45,114,.05)}
+.phone-input__trigger:focus-visible{outline:2px solid var(--secondary);outline-offset:-2px}
 .phone-input__flag{width:24px;height:18px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:0 0 auto}
-.phone-input__dial::after{content:"";position:absolute;right:.7rem;top:50%;width:.45rem;height:.45rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.phone-input__select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:0!important;outline:none!important;background:transparent!important;box-shadow:none!important;padding:.8rem 2rem .8rem 0!important;width:auto!important;min-width:96px;font:500 .95rem var(--font);color:var(--text);cursor:pointer;line-height:1.2}
+.phone-input__code{white-space:nowrap}
+.phone-input__chevron{width:.45rem;height:.45rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-15%) rotate(45deg);margin-left:.15rem;transition:transform .2s var(--ease)}
+.phone-input__trigger[aria-expanded="true"] .phone-input__chevron{transform:translateY(15%) rotate(225deg)}
 .phone-input input{border:0!important;outline:none!important;box-shadow:none!important;border-radius:0!important;flex:1;min-width:0}
+.dial-menu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(320px,100%);max-height:260px;overflow-y:auto;list-style:none;margin:0;padding:.4rem;background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 14px 36px rgba(0,45,114,.16)}
+.dial-menu[hidden]{display:none!important}
+.dial-menu__item{display:flex;align-items:center;gap:.65rem;padding:.55rem .65rem;border-radius:var(--r-sm);font-size:.92rem;cursor:pointer}
+.dial-menu__item:hover,.dial-menu__item[aria-selected="true"]{background:rgba(0,45,114,.06)}
+.dial-menu__item[aria-selected="true"]{font-weight:600;color:var(--primary)}
+.dial-menu__name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dial-menu__code{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .btn-sm{padding:.55rem 1rem;font-size:.88rem}
 
 /* =========================================================
